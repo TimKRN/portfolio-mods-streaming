@@ -1,0 +1,1 @@
+gui/dht_window.gui = dht_config_window

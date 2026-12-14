@@ -1,0 +1,799 @@
+dht_toggle_force_trait = {
+	if = {
+		limit = { exists = dynasty }
+		dynasty = {
+			if = {
+				limit = { has_variable = $ON$ }
+				remove_variable = $ON$
+				if = {
+					limit = { has_variable = $NOPARENT$ }
+					remove_variable = $NOPARENT$
+				}
+			}
+			else = {
+				set_variable = $ON$
+				set_variable = { name = $RATE$ value = 100 }
+			}
+		}
+	}
+}
+
+dht_toggle_noparent_trait = {
+	if = {
+		limit = { exists = dynasty }
+		dynasty = {
+			if = {
+				limit = { has_variable = $NOPARENT$ }
+				remove_variable = $NOPARENT$
+			}
+			else = {
+				set_variable = $NOPARENT$
+			}
+		}
+	}
+}
+
+dht_toggle_extended = {
+	if = {
+		limit = { exists = dynasty }
+		dynasty = {
+			if = {
+				limit = { has_variable = dht_extended }
+				remove_variable = dht_extended
+			}
+			else = {
+				set_variable = dht_extended
+			}
+		}
+	}
+}
+
+# Config is stored on a dynasty. Bastards from lovers often join the mother's
+# house, not the player's — so also read real_father / father / mother dynasty.
+# Optional dht_extended: also read grandparents' dynasties (kids of daughters who married out).
+dht_try_apply_trait = {
+	if = {
+		limit = { NOT = { has_trait = $TRAIT$ } }
+
+		# 1) Biological father (lover / secret father) — covers most bastards
+		if = {
+			limit = {
+				exists = scope:real_father
+				scope:real_father = {
+					exists = dynasty
+					dynasty = {
+						has_variable = $ON$
+						has_variable = $RATE$
+					}
+				}
+				OR = {
+					scope:real_father = { dynasty = { has_variable = $NOPARENT$ } }
+					dht_parent_has_trait = { TRAIT = $TRAIT$ }
+				}
+			}
+			random = {
+				chance = scope:real_father.dynasty.var:$RATE$
+				add_trait = $TRAIT$
+			}
+		}
+		# 2) Legal father
+		else_if = {
+			limit = {
+				exists = scope:father
+				scope:father = {
+					exists = dynasty
+					dynasty = {
+						has_variable = $ON$
+						has_variable = $RATE$
+					}
+				}
+				OR = {
+					scope:father = { dynasty = { has_variable = $NOPARENT$ } }
+					dht_parent_has_trait = { TRAIT = $TRAIT$ }
+				}
+			}
+			random = {
+				chance = scope:father.dynasty.var:$RATE$
+				add_trait = $TRAIT$
+			}
+		}
+		# 3) Mother (player mother + lover, or dynasty on mother's side)
+		else_if = {
+			limit = {
+				exists = scope:mother
+				scope:mother = {
+					exists = dynasty
+					dynasty = {
+						has_variable = $ON$
+						has_variable = $RATE$
+					}
+				}
+				OR = {
+					scope:mother = { dynasty = { has_variable = $NOPARENT$ } }
+					dht_parent_has_trait = { TRAIT = $TRAIT$ }
+				}
+			}
+			random = {
+				chance = scope:mother.dynasty.var:$RATE$
+				add_trait = $TRAIT$
+			}
+		}
+		# 4) Child's own dynasty (legit births in-house)
+		else_if = {
+			limit = {
+				exists = dynasty
+				dynasty = {
+					has_variable = $ON$
+					has_variable = $RATE$
+				}
+				OR = {
+					dynasty = { has_variable = $NOPARENT$ }
+					dht_parent_has_trait = { TRAIT = $TRAIT$ }
+				}
+			}
+			random = {
+				chance = dynasty.var:$RATE$
+				add_trait = $TRAIT$
+			}
+		}
+		# 5+) Extended: grandparents still in a dynasty with DHT + dht_extended
+		else_if = {
+			limit = {
+				exists = scope:mother
+				scope:mother = {
+					exists = father
+					father = {
+						exists = dynasty
+						dynasty = {
+							has_variable = dht_extended
+							has_variable = $ON$
+							has_variable = $RATE$
+						}
+					}
+				}
+				OR = {
+					scope:mother.father.dynasty = { has_variable = $NOPARENT$ }
+					dht_parent_has_trait = { TRAIT = $TRAIT$ }
+				}
+			}
+			random = {
+				chance = scope:mother.father.dynasty.var:$RATE$
+				add_trait = $TRAIT$
+			}
+		}
+		else_if = {
+			limit = {
+				exists = scope:mother
+				scope:mother = {
+					exists = mother
+					mother = {
+						exists = dynasty
+						dynasty = {
+							has_variable = dht_extended
+							has_variable = $ON$
+							has_variable = $RATE$
+						}
+					}
+				}
+				OR = {
+					scope:mother.mother.dynasty = { has_variable = $NOPARENT$ }
+					dht_parent_has_trait = { TRAIT = $TRAIT$ }
+				}
+			}
+			random = {
+				chance = scope:mother.mother.dynasty.var:$RATE$
+				add_trait = $TRAIT$
+			}
+		}
+		else_if = {
+			limit = {
+				exists = scope:father
+				scope:father = {
+					exists = father
+					father = {
+						exists = dynasty
+						dynasty = {
+							has_variable = dht_extended
+							has_variable = $ON$
+							has_variable = $RATE$
+						}
+					}
+				}
+				OR = {
+					scope:father.father.dynasty = { has_variable = $NOPARENT$ }
+					dht_parent_has_trait = { TRAIT = $TRAIT$ }
+				}
+			}
+			random = {
+				chance = scope:father.father.dynasty.var:$RATE$
+				add_trait = $TRAIT$
+			}
+		}
+		else_if = {
+			limit = {
+				exists = scope:father
+				scope:father = {
+					exists = mother
+					mother = {
+						exists = dynasty
+						dynasty = {
+							has_variable = dht_extended
+							has_variable = $ON$
+							has_variable = $RATE$
+						}
+					}
+				}
+				OR = {
+					scope:father.mother.dynasty = { has_variable = $NOPARENT$ }
+					dht_parent_has_trait = { TRAIT = $TRAIT$ }
+				}
+			}
+			random = {
+				chance = scope:father.mother.dynasty.var:$RATE$
+				add_trait = $TRAIT$
+			}
+		}
+		else_if = {
+			limit = {
+				exists = scope:real_father
+				scope:real_father = {
+					exists = father
+					father = {
+						exists = dynasty
+						dynasty = {
+							has_variable = dht_extended
+							has_variable = $ON$
+							has_variable = $RATE$
+						}
+					}
+				}
+				OR = {
+					scope:real_father.father.dynasty = { has_variable = $NOPARENT$ }
+					dht_parent_has_trait = { TRAIT = $TRAIT$ }
+				}
+			}
+			random = {
+				chance = scope:real_father.father.dynasty.var:$RATE$
+				add_trait = $TRAIT$
+			}
+		}
+		else_if = {
+			limit = {
+				exists = scope:real_father
+				scope:real_father = {
+					exists = mother
+					mother = {
+						exists = dynasty
+						dynasty = {
+							has_variable = dht_extended
+							has_variable = $ON$
+							has_variable = $RATE$
+						}
+					}
+				}
+				OR = {
+					scope:real_father.mother.dynasty = { has_variable = $NOPARENT$ }
+					dht_parent_has_trait = { TRAIT = $TRAIT$ }
+				}
+			}
+			random = {
+				chance = scope:real_father.mother.dynasty.var:$RATE$
+				add_trait = $TRAIT$
+			}
+		}
+	}
+}
+
+dht_apply_forced_heritable_traits = {
+	dht_try_apply_trait = { TRAIT = albino ON = dht_on_albino RATE = dht_rate_albino NOPARENT = dht_np_albino }
+	dht_try_apply_trait = { TRAIT = beauty_bad_1 ON = dht_on_beauty_bad_1 RATE = dht_rate_beauty_bad_1 NOPARENT = dht_np_beauty_bad_1 }
+	dht_try_apply_trait = { TRAIT = beauty_bad_2 ON = dht_on_beauty_bad_2 RATE = dht_rate_beauty_bad_2 NOPARENT = dht_np_beauty_bad_2 }
+	dht_try_apply_trait = { TRAIT = beauty_bad_3 ON = dht_on_beauty_bad_3 RATE = dht_rate_beauty_bad_3 NOPARENT = dht_np_beauty_bad_3 }
+	dht_try_apply_trait = { TRAIT = beauty_good_1 ON = dht_on_beauty_good_1 RATE = dht_rate_beauty_good_1 NOPARENT = dht_np_beauty_good_1 }
+	dht_try_apply_trait = { TRAIT = beauty_good_2 ON = dht_on_beauty_good_2 RATE = dht_rate_beauty_good_2 NOPARENT = dht_np_beauty_good_2 }
+	dht_try_apply_trait = { TRAIT = beauty_good_3 ON = dht_on_beauty_good_3 RATE = dht_rate_beauty_good_3 NOPARENT = dht_np_beauty_good_3 }
+	dht_try_apply_trait = { TRAIT = bleeder ON = dht_on_bleeder RATE = dht_rate_bleeder NOPARENT = dht_np_bleeder }
+	dht_try_apply_trait = { TRAIT = clubfooted ON = dht_on_clubfooted RATE = dht_rate_clubfooted NOPARENT = dht_np_clubfooted }
+	dht_try_apply_trait = { TRAIT = depressed_genetic ON = dht_on_depressed_genetic RATE = dht_rate_depressed_genetic NOPARENT = dht_np_depressed_genetic }
+	dht_try_apply_trait = { TRAIT = dwarf ON = dht_on_dwarf RATE = dht_rate_dwarf NOPARENT = dht_np_dwarf }
+	dht_try_apply_trait = { TRAIT = fecund ON = dht_on_fecund RATE = dht_rate_fecund NOPARENT = dht_np_fecund }
+	dht_try_apply_trait = { TRAIT = giant ON = dht_on_giant RATE = dht_rate_giant NOPARENT = dht_np_giant }
+	dht_try_apply_trait = { TRAIT = hunchbacked ON = dht_on_hunchbacked RATE = dht_rate_hunchbacked NOPARENT = dht_np_hunchbacked }
+	dht_try_apply_trait = { TRAIT = infertile ON = dht_on_infertile RATE = dht_rate_infertile NOPARENT = dht_np_infertile }
+	dht_try_apply_trait = { TRAIT = intellect_bad_1 ON = dht_on_intellect_bad_1 RATE = dht_rate_intellect_bad_1 NOPARENT = dht_np_intellect_bad_1 }
+	dht_try_apply_trait = { TRAIT = intellect_bad_2 ON = dht_on_intellect_bad_2 RATE = dht_rate_intellect_bad_2 NOPARENT = dht_np_intellect_bad_2 }
+	dht_try_apply_trait = { TRAIT = intellect_bad_3 ON = dht_on_intellect_bad_3 RATE = dht_rate_intellect_bad_3 NOPARENT = dht_np_intellect_bad_3 }
+	dht_try_apply_trait = { TRAIT = intellect_good_1 ON = dht_on_intellect_good_1 RATE = dht_rate_intellect_good_1 NOPARENT = dht_np_intellect_good_1 }
+	dht_try_apply_trait = { TRAIT = intellect_good_2 ON = dht_on_intellect_good_2 RATE = dht_rate_intellect_good_2 NOPARENT = dht_np_intellect_good_2 }
+	dht_try_apply_trait = { TRAIT = intellect_good_3 ON = dht_on_intellect_good_3 RATE = dht_rate_intellect_good_3 NOPARENT = dht_np_intellect_good_3 }
+	dht_try_apply_trait = { TRAIT = lisping ON = dht_on_lisping RATE = dht_rate_lisping NOPARENT = dht_np_lisping }
+	dht_try_apply_trait = { TRAIT = lunatic_genetic ON = dht_on_lunatic_genetic RATE = dht_rate_lunatic_genetic NOPARENT = dht_np_lunatic_genetic }
+	dht_try_apply_trait = { TRAIT = physique_bad_1 ON = dht_on_physique_bad_1 RATE = dht_rate_physique_bad_1 NOPARENT = dht_np_physique_bad_1 }
+	dht_try_apply_trait = { TRAIT = physique_bad_2 ON = dht_on_physique_bad_2 RATE = dht_rate_physique_bad_2 NOPARENT = dht_np_physique_bad_2 }
+	dht_try_apply_trait = { TRAIT = physique_bad_3 ON = dht_on_physique_bad_3 RATE = dht_rate_physique_bad_3 NOPARENT = dht_np_physique_bad_3 }
+	dht_try_apply_trait = { TRAIT = physique_good_1 ON = dht_on_physique_good_1 RATE = dht_rate_physique_good_1 NOPARENT = dht_np_physique_good_1 }
+	dht_try_apply_trait = { TRAIT = physique_good_2 ON = dht_on_physique_good_2 RATE = dht_rate_physique_good_2 NOPARENT = dht_np_physique_good_2 }
+	dht_try_apply_trait = { TRAIT = physique_good_3 ON = dht_on_physique_good_3 RATE = dht_rate_physique_good_3 NOPARENT = dht_np_physique_good_3 }
+	dht_try_apply_trait = { TRAIT = possessed_genetic ON = dht_on_possessed_genetic RATE = dht_rate_possessed_genetic NOPARENT = dht_np_possessed_genetic }
+	dht_try_apply_trait = { TRAIT = scaly ON = dht_on_scaly RATE = dht_rate_scaly NOPARENT = dht_np_scaly }
+	dht_try_apply_trait = { TRAIT = spindly ON = dht_on_spindly RATE = dht_rate_spindly NOPARENT = dht_np_spindly }
+	dht_try_apply_trait = { TRAIT = stuttering ON = dht_on_stuttering RATE = dht_rate_stuttering NOPARENT = dht_np_stuttering }
+	dht_try_apply_trait = { TRAIT = wheezing ON = dht_on_wheezing RATE = dht_rate_wheezing NOPARENT = dht_np_wheezing }
+}
+
+dht_rate_dec_effect_albino = {
+	if = { limit = { exists = dynasty } dynasty = {
+		if = { limit = { NOT = { has_variable = dht_rate_albino } } set_variable = { name = dht_rate_albino value = 100 } }
+		change_variable = { name = dht_rate_albino subtract = 10 }
+		clamp_variable = { name = dht_rate_albino min = 0 max = 100 }
+	} }
+}
+dht_rate_inc_effect_albino = {
+	if = { limit = { exists = dynasty } dynasty = {
+		if = { limit = { NOT = { has_variable = dht_rate_albino } } set_variable = { name = dht_rate_albino value = 100 } }
+		change_variable = { name = dht_rate_albino add = 10 }
+		clamp_variable = { name = dht_rate_albino min = 0 max = 100 }
+	} }
+}
+dht_rate_dec_effect_beauty_bad_1 = {
+	if = { limit = { exists = dynasty } dynasty = {
+		if = { limit = { NOT = { has_variable = dht_rate_beauty_bad_1 } } set_variable = { name = dht_rate_beauty_bad_1 value = 100 } }
+		change_variable = { name = dht_rate_beauty_bad_1 subtract = 10 }
+		clamp_variable = { name = dht_rate_beauty_bad_1 min = 0 max = 100 }
+	} }
+}
+dht_rate_inc_effect_beauty_bad_1 = {
+	if = { limit = { exists = dynasty } dynasty = {
+		if = { limit = { NOT = { has_variable = dht_rate_beauty_bad_1 } } set_variable = { name = dht_rate_beauty_bad_1 value = 100 } }
+		change_variable = { name = dht_rate_beauty_bad_1 add = 10 }
+		clamp_variable = { name = dht_rate_beauty_bad_1 min = 0 max = 100 }
+	} }
+}
+dht_rate_dec_effect_beauty_bad_2 = {
+	if = { limit = { exists = dynasty } dynasty = {
+		if = { limit = { NOT = { has_variable = dht_rate_beauty_bad_2 } } set_variable = { name = dht_rate_beauty_bad_2 value = 100 } }
+		change_variable = { name = dht_rate_beauty_bad_2 subtract = 10 }
+		clamp_variable = { name = dht_rate_beauty_bad_2 min = 0 max = 100 }
+	} }
+}
+dht_rate_inc_effect_beauty_bad_2 = {
+	if = { limit = { exists = dynasty } dynasty = {
+		if = { limit = { NOT = { has_variable = dht_rate_beauty_bad_2 } } set_variable = { name = dht_rate_beauty_bad_2 value = 100 } }
+		change_variable = { name = dht_rate_beauty_bad_2 add = 10 }
+		clamp_variable = { name = dht_rate_beauty_bad_2 min = 0 max = 100 }
+	} }
+}
+dht_rate_dec_effect_beauty_bad_3 = {
+	if = { limit = { exists = dynasty } dynasty = {
+		if = { limit = { NOT = { has_variable = dht_rate_beauty_bad_3 } } set_variable = { name = dht_rate_beauty_bad_3 value = 100 } }
+		change_variable = { name = dht_rate_beauty_bad_3 subtract = 10 }
+		clamp_variable = { name = dht_rate_beauty_bad_3 min = 0 max = 100 }
+	} }
+}
+dht_rate_inc_effect_beauty_bad_3 = {
+	if = { limit = { exists = dynasty } dynasty = {
+		if = { limit = { NOT = { has_variable = dht_rate_beauty_bad_3 } } set_variable = { name = dht_rate_beauty_bad_3 value = 100 } }
+		change_variable = { name = dht_rate_beauty_bad_3 add = 10 }
+		clamp_variable = { name = dht_rate_beauty_bad_3 min = 0 max = 100 }
+	} }
+}
+dht_rate_dec_effect_beauty_good_1 = {
+	if = { limit = { exists = dynasty } dynasty = {
+		if = { limit = { NOT = { has_variable = dht_rate_beauty_good_1 } } set_variable = { name = dht_rate_beauty_good_1 value = 100 } }
+		change_variable = { name = dht_rate_beauty_good_1 subtract = 10 }
+		clamp_variable = { name = dht_rate_beauty_good_1 min = 0 max = 100 }
+	} }
+}
+dht_rate_inc_effect_beauty_good_1 = {
+	if = { limit = { exists = dynasty } dynasty = {
+		if = { limit = { NOT = { has_variable = dht_rate_beauty_good_1 } } set_variable = { name = dht_rate_beauty_good_1 value = 100 } }
+		change_variable = { name = dht_rate_beauty_good_1 add = 10 }
+		clamp_variable = { name = dht_rate_beauty_good_1 min = 0 max = 100 }
+	} }
+}
+dht_rate_dec_effect_beauty_good_2 = {
+	if = { limit = { exists = dynasty } dynasty = {
+		if = { limit = { NOT = { has_variable = dht_rate_beauty_good_2 } } set_variable = { name = dht_rate_beauty_good_2 value = 100 } }
+		change_variable = { name = dht_rate_beauty_good_2 subtract = 10 }
+		clamp_variable = { name = dht_rate_beauty_good_2 min = 0 max = 100 }
+	} }
+}
+dht_rate_inc_effect_beauty_good_2 = {
+	if = { limit = { exists = dynasty } dynasty = {
+		if = { limit = { NOT = { has_variable = dht_rate_beauty_good_2 } } set_variable = { name = dht_rate_beauty_good_2 value = 100 } }
+		change_variable = { name = dht_rate_beauty_good_2 add = 10 }
+		clamp_variable = { name = dht_rate_beauty_good_2 min = 0 max = 100 }
+	} }
+}
+dht_rate_dec_effect_beauty_good_3 = {
+	if = { limit = { exists = dynasty } dynasty = {
+		if = { limit = { NOT = { has_variable = dht_rate_beauty_good_3 } } set_variable = { name = dht_rate_beauty_good_3 value = 100 } }
+		change_variable = { name = dht_rate_beauty_good_3 subtract = 10 }
+		clamp_variable = { name = dht_rate_beauty_good_3 min = 0 max = 100 }
+	} }
+}
+dht_rate_inc_effect_beauty_good_3 = {
+	if = { limit = { exists = dynasty } dynasty = {
+		if = { limit = { NOT = { has_variable = dht_rate_beauty_good_3 } } set_variable = { name = dht_rate_beauty_good_3 value = 100 } }
+		change_variable = { name = dht_rate_beauty_good_3 add = 10 }
+		clamp_variable = { name = dht_rate_beauty_good_3 min = 0 max = 100 }
+	} }
+}
+dht_rate_dec_effect_bleeder = {
+	if = { limit = { exists = dynasty } dynasty = {
+		if = { limit = { NOT = { has_variable = dht_rate_bleeder } } set_variable = { name = dht_rate_bleeder value = 100 } }
+		change_variable = { name = dht_rate_bleeder subtract = 10 }
+		clamp_variable = { name = dht_rate_bleeder min = 0 max = 100 }
+	} }
+}
+dht_rate_inc_effect_bleeder = {
+	if = { limit = { exists = dynasty } dynasty = {
+		if = { limit = { NOT = { has_variable = dht_rate_bleeder } } set_variable = { name = dht_rate_bleeder value = 100 } }
+		change_variable = { name = dht_rate_bleeder add = 10 }
+		clamp_variable = { name = dht_rate_bleeder min = 0 max = 100 }
+	} }
+}
+dht_rate_dec_effect_clubfooted = {
+	if = { limit = { exists = dynasty } dynasty = {
+		if = { limit = { NOT = { has_variable = dht_rate_clubfooted } } set_variable = { name = dht_rate_clubfooted value = 100 } }
+		change_variable = { name = dht_rate_clubfooted subtract = 10 }
+		clamp_variable = { name = dht_rate_clubfooted min = 0 max = 100 }
+	} }
+}
+dht_rate_inc_effect_clubfooted = {
+	if = { limit = { exists = dynasty } dynasty = {
+		if = { limit = { NOT = { has_variable = dht_rate_clubfooted } } set_variable = { name = dht_rate_clubfooted value = 100 } }
+		change_variable = { name = dht_rate_clubfooted add = 10 }
+		clamp_variable = { name = dht_rate_clubfooted min = 0 max = 100 }
+	} }
+}
+dht_rate_dec_effect_depressed_genetic = {
+	if = { limit = { exists = dynasty } dynasty = {
+		if = { limit = { NOT = { has_variable = dht_rate_depressed_genetic } } set_variable = { name = dht_rate_depressed_genetic value = 100 } }
+		change_variable = { name = dht_rate_depressed_genetic subtract = 10 }
+		clamp_variable = { name = dht_rate_depressed_genetic min = 0 max = 100 }
+	} }
+}
+dht_rate_inc_effect_depressed_genetic = {
+	if = { limit = { exists = dynasty } dynasty = {
+		if = { limit = { NOT = { has_variable = dht_rate_depressed_genetic } } set_variable = { name = dht_rate_depressed_genetic value = 100 } }
+		change_variable = { name = dht_rate_depressed_genetic add = 10 }
+		clamp_variable = { name = dht_rate_depressed_genetic min = 0 max = 100 }
+	} }
+}
+dht_rate_dec_effect_dwarf = {
+	if = { limit = { exists = dynasty } dynasty = {
+		if = { limit = { NOT = { has_variable = dht_rate_dwarf } } set_variable = { name = dht_rate_dwarf value = 100 } }
+		change_variable = { name = dht_rate_dwarf subtract = 10 }
+		clamp_variable = { name = dht_rate_dwarf min = 0 max = 100 }
+	} }
+}
+dht_rate_inc_effect_dwarf = {
+	if = { limit = { exists = dynasty } dynasty = {
+		if = { limit = { NOT = { has_variable = dht_rate_dwarf } } set_variable = { name = dht_rate_dwarf value = 100 } }
+		change_variable = { name = dht_rate_dwarf add = 10 }
+		clamp_variable = { name = dht_rate_dwarf min = 0 max = 100 }
+	} }
+}
+dht_rate_dec_effect_fecund = {
+	if = { limit = { exists = dynasty } dynasty = {
+		if = { limit = { NOT = { has_variable = dht_rate_fecund } } set_variable = { name = dht_rate_fecund value = 100 } }
+		change_variable = { name = dht_rate_fecund subtract = 10 }
+		clamp_variable = { name = dht_rate_fecund min = 0 max = 100 }
+	} }
+}
+dht_rate_inc_effect_fecund = {
+	if = { limit = { exists = dynasty } dynasty = {
+		if = { limit = { NOT = { has_variable = dht_rate_fecund } } set_variable = { name = dht_rate_fecund value = 100 } }
+		change_variable = { name = dht_rate_fecund add = 10 }
+		clamp_variable = { name = dht_rate_fecund min = 0 max = 100 }
+	} }
+}
+dht_rate_dec_effect_giant = {
+	if = { limit = { exists = dynasty } dynasty = {
+		if = { limit = { NOT = { has_variable = dht_rate_giant } } set_variable = { name = dht_rate_giant value = 100 } }
+		change_variable = { name = dht_rate_giant subtract = 10 }
+		clamp_variable = { name = dht_rate_giant min = 0 max = 100 }
+	} }
+}
+dht_rate_inc_effect_giant = {
+	if = { limit = { exists = dynasty } dynasty = {
+		if = { limit = { NOT = { has_variable = dht_rate_giant } } set_variable = { name = dht_rate_giant value = 100 } }
+		change_variable = { name = dht_rate_giant add = 10 }
+		clamp_variable = { name = dht_rate_giant min = 0 max = 100 }
+	} }
+}
+dht_rate_dec_effect_hunchbacked = {
+	if = { limit = { exists = dynasty } dynasty = {
+		if = { limit = { NOT = { has_variable = dht_rate_hunchbacked } } set_variable = { name = dht_rate_hunchbacked value = 100 } }
+		change_variable = { name = dht_rate_hunchbacked subtract = 10 }
+		clamp_variable = { name = dht_rate_hunchbacked min = 0 max = 100 }
+	} }
+}
+dht_rate_inc_effect_hunchbacked = {
+	if = { limit = { exists = dynasty } dynasty = {
+		if = { limit = { NOT = { has_variable = dht_rate_hunchbacked } } set_variable = { name = dht_rate_hunchbacked value = 100 } }
+		change_variable = { name = dht_rate_hunchbacked add = 10 }
+		clamp_variable = { name = dht_rate_hunchbacked min = 0 max = 100 }
+	} }
+}
+dht_rate_dec_effect_infertile = {
+	if = { limit = { exists = dynasty } dynasty = {
+		if = { limit = { NOT = { has_variable = dht_rate_infertile } } set_variable = { name = dht_rate_infertile value = 100 } }
+		change_variable = { name = dht_rate_infertile subtract = 10 }
+		clamp_variable = { name = dht_rate_infertile min = 0 max = 100 }
+	} }
+}
+dht_rate_inc_effect_infertile = {
+	if = { limit = { exists = dynasty } dynasty = {
+		if = { limit = { NOT = { has_variable = dht_rate_infertile } } set_variable = { name = dht_rate_infertile value = 100 } }
+		change_variable = { name = dht_rate_infertile add = 10 }
+		clamp_variable = { name = dht_rate_infertile min = 0 max = 100 }
+	} }
+}
+dht_rate_dec_effect_intellect_bad_1 = {
+	if = { limit = { exists = dynasty } dynasty = {
+		if = { limit = { NOT = { has_variable = dht_rate_intellect_bad_1 } } set_variable = { name = dht_rate_intellect_bad_1 value = 100 } }
+		change_variable = { name = dht_rate_intellect_bad_1 subtract = 10 }
+		clamp_variable = { name = dht_rate_intellect_bad_1 min = 0 max = 100 }
+	} }
+}
+dht_rate_inc_effect_intellect_bad_1 = {
+	if = { limit = { exists = dynasty } dynasty = {
+		if = { limit = { NOT = { has_variable = dht_rate_intellect_bad_1 } } set_variable = { name = dht_rate_intellect_bad_1 value = 100 } }
+		change_variable = { name = dht_rate_intellect_bad_1 add = 10 }
+		clamp_variable = { name = dht_rate_intellect_bad_1 min = 0 max = 100 }
+	} }
+}
+dht_rate_dec_effect_intellect_bad_2 = {
+	if = { limit = { exists = dynasty } dynasty = {
+		if = { limit = { NOT = { has_variable = dht_rate_intellect_bad_2 } } set_variable = { name = dht_rate_intellect_bad_2 value = 100 } }
+		change_variable = { name = dht_rate_intellect_bad_2 subtract = 10 }
+		clamp_variable = { name = dht_rate_intellect_bad_2 min = 0 max = 100 }
+	} }
+}
+dht_rate_inc_effect_intellect_bad_2 = {
+	if = { limit = { exists = dynasty } dynasty = {
+		if = { limit = { NOT = { has_variable = dht_rate_intellect_bad_2 } } set_variable = { name = dht_rate_intellect_bad_2 value = 100 } }
+		change_variable = { name = dht_rate_intellect_bad_2 add = 10 }
+		clamp_variable = { name = dht_rate_intellect_bad_2 min = 0 max = 100 }
+	} }
+}
+dht_rate_dec_effect_intellect_bad_3 = {
+	if = { limit = { exists = dynasty } dynasty = {
+		if = { limit = { NOT = { has_variable = dht_rate_intellect_bad_3 } } set_variable = { name = dht_rate_intellect_bad_3 value = 100 } }
+		change_variable = { name = dht_rate_intellect_bad_3 subtract = 10 }
+		clamp_variable = { name = dht_rate_intellect_bad_3 min = 0 max = 100 }
+	} }
+}
+dht_rate_inc_effect_intellect_bad_3 = {
+	if = { limit = { exists = dynasty } dynasty = {
+		if = { limit = { NOT = { has_variable = dht_rate_intellect_bad_3 } } set_variable = { name = dht_rate_intellect_bad_3 value = 100 } }
+		change_variable = { name = dht_rate_intellect_bad_3 add = 10 }
+		clamp_variable = { name = dht_rate_intellect_bad_3 min = 0 max = 100 }
+	} }
+}
+dht_rate_dec_effect_intellect_good_1 = {
+	if = { limit = { exists = dynasty } dynasty = {
+		if = { limit = { NOT = { has_variable = dht_rate_intellect_good_1 } } set_variable = { name = dht_rate_intellect_good_1 value = 100 } }
+		change_variable = { name = dht_rate_intellect_good_1 subtract = 10 }
+		clamp_variable = { name = dht_rate_intellect_good_1 min = 0 max = 100 }
+	} }
+}
+dht_rate_inc_effect_intellect_good_1 = {
+	if = { limit = { exists = dynasty } dynasty = {
+		if = { limit = { NOT = { has_variable = dht_rate_intellect_good_1 } } set_variable = { name = dht_rate_intellect_good_1 value = 100 } }
+		change_variable = { name = dht_rate_intellect_good_1 add = 10 }
+		clamp_variable = { name = dht_rate_intellect_good_1 min = 0 max = 100 }
+	} }
+}
+dht_rate_dec_effect_intellect_good_2 = {
+	if = { limit = { exists = dynasty } dynasty = {
+		if = { limit = { NOT = { has_variable = dht_rate_intellect_good_2 } } set_variable = { name = dht_rate_intellect_good_2 value = 100 } }
+		change_variable = { name = dht_rate_intellect_good_2 subtract = 10 }
+		clamp_variable = { name = dht_rate_intellect_good_2 min = 0 max = 100 }
+	} }
+}
+dht_rate_inc_effect_intellect_good_2 = {
+	if = { limit = { exists = dynasty } dynasty = {
+		if = { limit = { NOT = { has_variable = dht_rate_intellect_good_2 } } set_variable = { name = dht_rate_intellect_good_2 value = 100 } }
+		change_variable = { name = dht_rate_intellect_good_2 add = 10 }
+		clamp_variable = { name = dht_rate_intellect_good_2 min = 0 max = 100 }
+	} }
+}
+dht_rate_dec_effect_intellect_good_3 = {
+	if = { limit = { exists = dynasty } dynasty = {
+		if = { limit = { NOT = { has_variable = dht_rate_intellect_good_3 } } set_variable = { name = dht_rate_intellect_good_3 value = 100 } }
+		change_variable = { name = dht_rate_intellect_good_3 subtract = 10 }
+		clamp_variable = { name = dht_rate_intellect_good_3 min = 0 max = 100 }
+	} }
+}
+dht_rate_inc_effect_intellect_good_3 = {
+	if = { limit = { exists = dynasty } dynasty = {
+		if = { limit = { NOT = { has_variable = dht_rate_intellect_good_3 } } set_variable = { name = dht_rate_intellect_good_3 value = 100 } }
+		change_variable = { name = dht_rate_intellect_good_3 add = 10 }
+		clamp_variable = { name = dht_rate_intellect_good_3 min = 0 max = 100 }
+	} }
+}
+dht_rate_dec_effect_lisping = {
+	if = { limit = { exists = dynasty } dynasty = {
+		if = { limit = { NOT = { has_variable = dht_rate_lisping } } set_variable = { name = dht_rate_lisping value = 100 } }
+		change_variable = { name = dht_rate_lisping subtract = 10 }
+		clamp_variable = { name = dht_rate_lisping min = 0 max = 100 }
+	} }
+}
+dht_rate_inc_effect_lisping = {
+	if = { limit = { exists = dynasty } dynasty = {
+		if = { limit = { NOT = { has_variable = dht_rate_lisping } } set_variable = { name = dht_rate_lisping value = 100 } }
+		change_variable = { name = dht_rate_lisping add = 10 }
+		clamp_variable = { name = dht_rate_lisping min = 0 max = 100 }
+	} }
+}
+dht_rate_dec_effect_lunatic_genetic = {
+	if = { limit = { exists = dynasty } dynasty = {
+		if = { limit = { NOT = { has_variable = dht_rate_lunatic_genetic } } set_variable = { name = dht_rate_lunatic_genetic value = 100 } }
+		change_variable = { name = dht_rate_lunatic_genetic subtract = 10 }
+		clamp_variable = { name = dht_rate_lunatic_genetic min = 0 max = 100 }
+	} }
+}
+dht_rate_inc_effect_lunatic_genetic = {
+	if = { limit = { exists = dynasty } dynasty = {
+		if = { limit = { NOT = { has_variable = dht_rate_lunatic_genetic } } set_variable = { name = dht_rate_lunatic_genetic value = 100 } }
+		change_variable = { name = dht_rate_lunatic_genetic add = 10 }
+		clamp_variable = { name = dht_rate_lunatic_genetic min = 0 max = 100 }
+	} }
+}
+dht_rate_dec_effect_physique_bad_1 = {
+	if = { limit = { exists = dynasty } dynasty = {
+		if = { limit = { NOT = { has_variable = dht_rate_physique_bad_1 } } set_variable = { name = dht_rate_physique_bad_1 value = 100 } }
+		change_variable = { name = dht_rate_physique_bad_1 subtract = 10 }
+		clamp_variable = { name = dht_rate_physique_bad_1 min = 0 max = 100 }
+	} }
+}
+dht_rate_inc_effect_physique_bad_1 = {
+	if = { limit = { exists = dynasty } dynasty = {
+		if = { limit = { NOT = { has_variable = dht_rate_physique_bad_1 } } set_variable = { name = dht_rate_physique_bad_1 value = 100 } }
+		change_variable = { name = dht_rate_physique_bad_1 add = 10 }
+		clamp_variable = { name = dht_rate_physique_bad_1 min = 0 max = 100 }
+	} }
+}
+dht_rate_dec_effect_physique_bad_2 = {
+	if = { limit = { exists = dynasty } dynasty = {
+		if = { limit = { NOT = { has_variable = dht_rate_physique_bad_2 } } set_variable = { name = dht_rate_physique_bad_2 value = 100 } }
+		change_variable = { name = dht_rate_physique_bad_2 subtract = 10 }
+		clamp_variable = { name = dht_rate_physique_bad_2 min = 0 max = 100 }
+	} }
+}
+dht_rate_inc_effect_physique_bad_2 = {
+	if = { limit = { exists = dynasty } dynasty = {
+		if = { limit = { NOT = { has_variable = dht_rate_physique_bad_2 } } set_variable = { name = dht_rate_physique_bad_2 value = 100 } }
+		change_variable = { name = dht_rate_physique_bad_2 add = 10 }
+		clamp_variable = { name = dht_rate_physique_bad_2 min = 0 max = 100 }
+	} }
+}
+dht_rate_dec_effect_physique_bad_3 = {
+	if = { limit = { exists = dynasty } dynasty = {
+		if = { limit = { NOT = { has_variable = dht_rate_physique_bad_3 } } set_variable = { name = dht_rate_physique_bad_3 value = 100 } }
+		change_variable = { name = dht_rate_physique_bad_3 subtract = 10 }
+		clamp_variable = { name = dht_rate_physique_bad_3 min = 0 max = 100 }
+	} }
+}
+dht_rate_inc_effect_physique_bad_3 = {
+	if = { limit = { exists = dynasty } dynasty = {
+		if = { limit = { NOT = { has_variable = dht_rate_physique_bad_3 } } set_variable = { name = dht_rate_physique_bad_3 value = 100 } }
+		change_variable = { name = dht_rate_physique_bad_3 add = 10 }
+		clamp_variable = { name = dht_rate_physique_bad_3 min = 0 max = 100 }
+	} }
+}
+dht_rate_dec_effect_physique_good_1 = {
+	if = { limit = { exists = dynasty } dynasty = {
+		if = { limit = { NOT = { has_variable = dht_rate_physique_good_1 } } set_variable = { name = dht_rate_physique_good_1 value = 100 } }
+		change_variable = { name = dht_rate_physique_good_1 subtract = 10 }
+		clamp_variable = { name = dht_rate_physique_good_1 min = 0 max = 100 }
+	} }
+}
+dht_rate_inc_effect_physique_good_1 = {
+	if = { limit = { exists = dynasty } dynasty = {
+		if = { limit = { NOT = { has_variable = dht_rate_physique_good_1 } } set_variable = { name = dht_rate_physique_good_1 value = 100 } }
+		change_variable = { name = dht_rate_physique_good_1 add = 10 }
+		clamp_variable = { name = dht_rate_physique_good_1 min = 0 max = 100 }
+	} }
+}
+dht_rate_dec_effect_physique_good_2 = {
+	if = { limit = { exists = dynasty } dynasty = {
+		if = { limit = { NOT = { has_variable = dht_rate_physique_good_2 } } set_variable = { name = dht_rate_physique_good_2 value = 100 } }
+		change_variable = { name = dht_rate_physique_good_2 subtract = 10 }
+		clamp_variable = { name = dht_rate_physique_good_2 min = 0 max = 100 }
+	} }
+}
+dht_rate_inc_effect_physique_good_2 = {
+	if = { limit = { exists = dynasty } dynasty = {
+		if = { limit = { NOT = { has_variable = dht_rate_physique_good_2 } } set_variable = { name = dht_rate_physique_good_2 value = 100 } }
+		change_variable = { name = dht_rate_physique_good_2 add = 10 }
+		clamp_variable = { name = dht_rate_physique_good_2 min = 0 max = 100 }
+	} }
+}
+dht_rate_dec_effect_physique_good_3 = {
+	if = { limit = { exists = dynasty } dynasty = {
+		if = { limit = { NOT = { has_variable = dht_rate_physique_good_3 } } set_variable = { name = dht_rate_physique_good_3 value = 100 } }
+		change_variable = { name = dht_rate_physique_good_3 subtract = 10 }
+		clamp_variable = { name = dht_rate_physique_good_3 min = 0 max = 100 }
+	} }
+}
+dht_rate_inc_effect_physique_good_3 = {
+	if = { limit = { exists = dynasty } dynasty = {
+		if = { limit = { NOT = { has_variable = dht_rate_physique_good_3 } } set_variable = { name = dht_rate_physique_good_3 value = 100 } }
+		change_variable = { name = dht_rate_physique_good_3 add = 10 }
+		clamp_variable = { name = dht_rate_physique_good_3 min = 0 max = 100 }
+	} }
+}
+dht_rate_dec_effect_possessed_genetic = {
+	if = { limit = { exists = dynasty } dynasty = {
+		if = { limit = { NOT = { has_variable = dht_rate_possessed_genetic } } set_variable = { name = dht_rate_possessed_genetic value = 100 } }
+		change_variable = { name = dht_rate_possessed_genetic subtract = 10 }
+		clamp_variable = { name = dht_rate_possessed_genetic min = 0 max = 100 }
+	} }
+}
+dht_rate_inc_effect_possessed_genetic = {
+	if = { limit = { exists = dynasty } dynasty = {
+		if = { limit = { NOT = { has_variable = dht_rate_possessed_genetic } } set_variable = { name = dht_rate_possessed_genetic value = 100 } }
+		change_variable = { name = dht_rate_possessed_genetic add = 10 }
+		clamp_variable = { name = dht_rate_possessed_genetic min = 0 max = 100 }
+	} }
+}
+dht_rate_dec_effect_scaly = {
+	if = { limit = { exists = dynasty } dynasty = {
+		if = { limit = { NOT = { has_variable = dht_rate_scaly } } set_variable = { name = dht_rate_scaly value = 100 } }
+		change_variable = { name = dht_rate_scaly subtract = 10 }
+		clamp_variable = { name = dht_rate_scaly min = 0 max = 100 }
+	} }
+}
+dht_rate_inc_effect_scaly = {
+	if = { limit = { exists = dynasty } dynasty = {
+		if = { limit = { NOT = { has_variable = dht_rate_scaly } } set_variable = { name = dht_rate_scaly value = 100 } }
+		change_variable = { name = dht_rate_scaly add = 10 }
+		clamp_variable = { name = dht_rate_scaly min = 0 max = 100 }
+	} }
+}
+dht_rate_dec_effect_spindly = {
+	if = { limit = { exists = dynasty } dynasty = {
+		if = { limit = { NOT = { has_variable = dht_rate_spindly } } set_variable = { name = dht_rate_spindly value = 100 } }
+		change_variable = { name = dht_rate_spindly subtract = 10 }
+		clamp_variable = { name = dht_rate_spindly min = 0 max = 100 }
+	} }
+}
+dht_rate_inc_effect_spindly = {
+	if = { limit = { exists = dynasty } dynasty = {
+		if = { limit = { NOT = { has_variable = dht_rate_spindly } } set_variable = { name = dht_rate_spindly value = 100 } }
+		change_variable = { name = dht_rate_spindly add = 10 }
+		clamp_variable = { name = dht_rate_spindly min = 0 max = 100 }
+	} }
+}
+dht_rate_dec_effect_stuttering = {
+	if = { limit = { exists = dynasty } dynasty = {
+		if = { limit = { NOT = { has_variable = dht_rate_stuttering } } set_variable = { name = dht_rate_stuttering value = 100 } }
+		change_variable = { name = dht_rate_stuttering subtract = 10 }
+		clamp_variable = { name = dht_rate_stuttering min = 0 max = 100 }
+	} }
+}
+dht_rate_inc_effect_stuttering = {
+	if = { limit = { exists = dynasty } dynasty = {
+		if = { limit = { NOT = { has_variable = dht_rate_stuttering } } set_variable = { name = dht_rate_stuttering value = 100 } }
+		change_variable = { name = dht_rate_stuttering add = 10 }
+		clamp_variable = { name = dht_rate_stuttering min = 0 max = 100 }
+	} }
+}
+dht_rate_dec_effect_wheezing = {
+	if = { limit = { exists = dynasty } dynasty = {
+		if = { limit = { NOT = { has_variable = dht_rate_wheezing } } set_variable = { name = dht_rate_wheezing value = 100 } }
+		change_variable = { name = dht_rate_wheezing subtract = 10 }
+		clamp_variable = { name = dht_rate_wheezing min = 0 max = 100 }
+	} }
+}
+dht_rate_inc_effect_wheezing = {
+	if = { limit = { exists = dynasty } dynasty = {
+		if = { limit = { NOT = { has_variable = dht_rate_wheezing } } set_variable = { name = dht_rate_wheezing value = 100 } }
+		change_variable = { name = dht_rate_wheezing add = 10 }
+		clamp_variable = { name = dht_rate_wheezing min = 0 max = 100 }
+	} }
+}

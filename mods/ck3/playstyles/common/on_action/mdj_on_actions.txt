@@ -1,0 +1,120 @@
+﻿on_death = {
+	on_actions = {
+		mdj_on_death
+	}
+}
+
+mdj_on_death = {
+	effect = {
+		mdj_torturer_on_execution = yes
+		# Ensure archive story exists before engine wipes living lists
+		if = {
+			limit = {
+				OR = {
+					list_size:mdj_lovers_list > 0
+					list_size:mdj_bastards_list > 0
+					list_size:mdj_exec_list > 0
+					list_size:mdj_murder_list > 0
+					list_size:mdj_abduct_list > 0
+					has_variable = mdj_seducer_on
+				}
+			}
+			mdj_ensure_history_story = yes
+		}
+	}
+}
+
+murder_success_pre_filter_on_action = {
+	on_actions = {
+		mdj_on_murder_success
+	}
+}
+
+mdj_on_murder_success = {
+	effect = {
+		mdj_conspirator_on_murder = yes
+	}
+}
+
+abduct_succeeded = {
+	on_actions = {
+		mdj_on_abduct_succeeded
+	}
+}
+
+mdj_on_abduct_succeeded = {
+	effect = {
+		mdj_conspirator_on_abduct = yes
+	}
+}
+
+on_set_relation_lover = {
+	on_actions = {
+		mdj_on_set_relation_lover
+	}
+}
+
+mdj_on_set_relation_lover = {
+	effect = {
+		# Skip if seduce option effects already paid for this target
+		if = {
+			limit = {
+				exists = scope:target
+				scope:target = { NOT = { has_variable = mdj_lover_rewarded } }
+			}
+			mdj_seducer_on_new_lover = yes
+		}
+	}
+}
+
+# Do NOT redefine seduce_success — any touch breaks / conflicts with vanilla
+# first_valid events (lover vs ONS). ONS/lover pay is in scripted_effects instead.
+
+on_birth_child = {
+	on_actions = {
+		mdj_on_birth_child
+	}
+}
+
+mdj_on_birth_child = {
+	effect = {
+		mdj_seducer_on_birth_child = yes
+	}
+}
+
+on_trait_gained = {
+	on_actions = {
+		mdj_on_trait_gained
+	}
+}
+
+mdj_on_trait_gained = {
+	effect = {
+		mdj_seducer_on_trait_gained = yes
+	}
+}
+
+# Catch-up if a bastard became public without firing our birth/trait hooks cleanly.
+yearly_playable_pulse = {
+	on_actions = {
+		mdj_yearly_playable_pulse
+	}
+}
+
+mdj_yearly_playable_pulse = {
+	effect = {
+		mdj_seducer_bastard_catchup = yes
+	}
+}
+
+quarterly_playable_pulse = {
+	on_actions = {
+		mdj_quarterly_playable_pulse
+	}
+}
+
+mdj_quarterly_playable_pulse = {
+	effect = {
+		mdj_seducer_bastard_catchup = yes
+	}
+}

@@ -1,0 +1,11 @@
+{
+  "maxChars": 120,
+  "userCooldownSeconds": 90,
+  "globalCooldownSeconds": 8,
+  "maxPerUserPerHour": 6,
+  "blockUrls": true,
+  "blockRepeatedChars": true,
+  "maxSameCharInARow": 4,
+  "exemptUsers": ["tiimrk"],
+  "audioDeviceContains": "Arctis Nova 7"
+}

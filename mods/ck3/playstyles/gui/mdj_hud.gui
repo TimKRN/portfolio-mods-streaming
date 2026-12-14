@@ -1,0 +1,26 @@
+# Only visible while the Lifestyle window is open (not on the main map).
+button_standard = {
+	name = "mdj_hud_open_button"
+	layer = top
+	parentanchor = top|hcenter
+	position = { 455 46 }
+	size = { 150 36 }
+	visible = "[And( GetPlayer.IsValid, IsGameViewOpen( 'lifestyle' ) )]"
+	visible_at_creation = no
+	alwaystransparent = no
+	filter_mouse = all
+	text = "mdj_hud_button"
+	tooltip = "mdj_hud_button_tt"
+	onclick = "[GetScriptedGui('mdj_prepare_config').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+	onclick = "[GetVariableSystem.Set( 'mdj_cfg_filter', 'seducer' )]"
+	onclick = "[GetVariableSystem.Toggle( 'mdj_show_config' )]"
+	down = "[GetVariableSystem.Exists( 'mdj_show_config' )]"
+
+	icon = {
+		parentanchor = left|vcenter
+		position = { 8 0 }
+		size = { 28 28 }
+		texture = "gfx/interface/icons/mdj_menu_icon.dds"
+		alwaystransparent = yes
+	}
+}

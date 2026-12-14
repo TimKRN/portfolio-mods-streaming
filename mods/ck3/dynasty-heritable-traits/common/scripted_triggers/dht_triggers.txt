@@ -1,0 +1,20 @@
+dht_has_dynasty = {
+	exists = dynasty
+}
+
+dht_parent_has_trait = {
+	OR = {
+		AND = {
+			exists = scope:mother
+			scope:mother = { has_trait = $TRAIT$ }
+		}
+		AND = {
+			exists = scope:father
+			scope:father = { has_trait = $TRAIT$ }
+		}
+		AND = {
+			exists = scope:real_father
+			scope:real_father = { has_trait = $TRAIT$ }
+		}
+	}
+}

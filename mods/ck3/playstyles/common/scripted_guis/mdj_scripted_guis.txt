@@ -1,0 +1,162 @@
+﻿mdj_prepare_config = {
+	scope = character
+	is_shown = { always = yes }
+	effect = {
+		mdj_rebuild_history_lists = yes
+	}
+}
+
+mdj_rebuild_lists = {
+	scope = character
+	is_shown = { always = yes }
+	effect = {
+		mdj_rebuild_history_lists = yes
+	}
+}
+
+mdj_prepare_view_lists = {
+	scope = character
+	is_shown = { always = yes }
+	effect = {
+		mdj_prepare_view_lists = yes
+	}
+}
+
+mdj_toggle_seducer = {
+	scope = character
+	is_shown = { always = yes }
+	effect = { mdj_toggle_seducer_effect = yes }
+}
+
+mdj_toggle_torturer = {
+	scope = character
+	is_shown = { always = yes }
+	effect = { mdj_toggle_torturer_effect = yes }
+}
+
+mdj_toggle_conspirator = {
+	scope = character
+	is_shown = { always = yes }
+	effect = { mdj_toggle_conspirator_effect = yes }
+}
+
+mdj_toggle_currency = {
+	scope = character
+	is_shown = { always = yes }
+	is_valid = {
+		OR = {
+			has_variable = mdj_seducer_on
+			has_variable = mdj_torturer_on
+			has_variable = mdj_conspirator_on
+		}
+	}
+	effect = { mdj_toggle_currency_effect = yes }
+}
+
+mdj_dec_base_unlanded = { scope = character is_shown = { always = yes } is_valid = { has_variable = mdj_seducer_on } effect = { mdj_config_dec_effect = { VAR = mdj_base_unlanded STEP = 5 } } }
+mdj_inc_base_unlanded = { scope = character is_shown = { always = yes } is_valid = { has_variable = mdj_seducer_on } effect = { mdj_config_inc_effect = { VAR = mdj_base_unlanded STEP = 5 } } }
+mdj_dec_base_baron = { scope = character is_shown = { always = yes } is_valid = { has_variable = mdj_seducer_on } effect = { mdj_config_dec_effect = { VAR = mdj_base_baron STEP = 5 } } }
+mdj_inc_base_baron = { scope = character is_shown = { always = yes } is_valid = { has_variable = mdj_seducer_on } effect = { mdj_config_inc_effect = { VAR = mdj_base_baron STEP = 5 } } }
+mdj_dec_base_count = { scope = character is_shown = { always = yes } is_valid = { has_variable = mdj_seducer_on } effect = { mdj_config_dec_effect = { VAR = mdj_base_count STEP = 5 } } }
+mdj_inc_base_count = { scope = character is_shown = { always = yes } is_valid = { has_variable = mdj_seducer_on } effect = { mdj_config_inc_effect = { VAR = mdj_base_count STEP = 5 } } }
+mdj_dec_base_duke = { scope = character is_shown = { always = yes } is_valid = { has_variable = mdj_seducer_on } effect = { mdj_config_dec_effect = { VAR = mdj_base_duke STEP = 5 } } }
+mdj_inc_base_duke = { scope = character is_shown = { always = yes } is_valid = { has_variable = mdj_seducer_on } effect = { mdj_config_inc_effect = { VAR = mdj_base_duke STEP = 5 } } }
+mdj_dec_base_king = { scope = character is_shown = { always = yes } is_valid = { has_variable = mdj_seducer_on } effect = { mdj_config_dec_effect = { VAR = mdj_base_king STEP = 5 } } }
+mdj_inc_base_king = { scope = character is_shown = { always = yes } is_valid = { has_variable = mdj_seducer_on } effect = { mdj_config_inc_effect = { VAR = mdj_base_king STEP = 5 } } }
+mdj_dec_base_emperor = { scope = character is_shown = { always = yes } is_valid = { has_variable = mdj_seducer_on } effect = { mdj_config_dec_effect = { VAR = mdj_base_emperor STEP = 5 } } }
+mdj_inc_base_emperor = { scope = character is_shown = { always = yes } is_valid = { has_variable = mdj_seducer_on } effect = { mdj_config_inc_effect = { VAR = mdj_base_emperor STEP = 5 } } }
+
+mdj_dec_bonus_married = { scope = character is_shown = { always = yes } is_valid = { has_variable = mdj_seducer_on } effect = { mdj_config_dec_effect = { VAR = mdj_bonus_married STEP = 5 } } }
+mdj_inc_bonus_married = { scope = character is_shown = { always = yes } is_valid = { has_variable = mdj_seducer_on } effect = { mdj_config_inc_effect = { VAR = mdj_bonus_married STEP = 5 } } }
+mdj_dec_bonus_rival_spouse = { scope = character is_shown = { always = yes } is_valid = { has_variable = mdj_seducer_on } effect = { mdj_config_dec_effect = { VAR = mdj_bonus_rival_spouse STEP = 5 } } }
+mdj_inc_bonus_rival_spouse = { scope = character is_shown = { always = yes } is_valid = { has_variable = mdj_seducer_on } effect = { mdj_config_inc_effect = { VAR = mdj_bonus_rival_spouse STEP = 5 } } }
+mdj_dec_bonus_rival_close = { scope = character is_shown = { always = yes } is_valid = { has_variable = mdj_seducer_on } effect = { mdj_config_dec_effect = { VAR = mdj_bonus_rival_close STEP = 5 } } }
+mdj_inc_bonus_rival_close = { scope = character is_shown = { always = yes } is_valid = { has_variable = mdj_seducer_on } effect = { mdj_config_inc_effect = { VAR = mdj_bonus_rival_close STEP = 5 } } }
+mdj_dec_bonus_my_close_spouse = { scope = character is_shown = { always = yes } is_valid = { has_variable = mdj_seducer_on } effect = { mdj_config_dec_effect = { VAR = mdj_bonus_my_close_spouse STEP = 5 } } }
+mdj_inc_bonus_my_close_spouse = { scope = character is_shown = { always = yes } is_valid = { has_variable = mdj_seducer_on } effect = { mdj_config_inc_effect = { VAR = mdj_bonus_my_close_spouse STEP = 5 } } }
+mdj_dec_bonus_my_ext_spouse = { scope = character is_shown = { always = yes } is_valid = { has_variable = mdj_seducer_on } effect = { mdj_config_dec_effect = { VAR = mdj_bonus_my_ext_spouse STEP = 5 } } }
+mdj_inc_bonus_my_ext_spouse = { scope = character is_shown = { always = yes } is_valid = { has_variable = mdj_seducer_on } effect = { mdj_config_inc_effect = { VAR = mdj_bonus_my_ext_spouse STEP = 5 } } }
+mdj_dec_bonus_rival_direct = { scope = character is_shown = { always = yes } is_valid = { has_variable = mdj_seducer_on } effect = { mdj_config_dec_effect = { VAR = mdj_bonus_rival_direct STEP = 5 } } }
+mdj_inc_bonus_rival_direct = { scope = character is_shown = { always = yes } is_valid = { has_variable = mdj_seducer_on } effect = { mdj_config_inc_effect = { VAR = mdj_bonus_rival_direct STEP = 5 } } }
+
+mdj_dec_bast_unlanded = { scope = character is_shown = { always = yes } is_valid = { has_variable = mdj_seducer_on } effect = { mdj_config_dec_effect = { VAR = mdj_bast_unlanded STEP = 5 } } }
+mdj_inc_bast_unlanded = { scope = character is_shown = { always = yes } is_valid = { has_variable = mdj_seducer_on } effect = { mdj_config_inc_effect = { VAR = mdj_bast_unlanded STEP = 5 } } }
+mdj_dec_bast_baron = { scope = character is_shown = { always = yes } is_valid = { has_variable = mdj_seducer_on } effect = { mdj_config_dec_effect = { VAR = mdj_bast_baron STEP = 5 } } }
+mdj_inc_bast_baron = { scope = character is_shown = { always = yes } is_valid = { has_variable = mdj_seducer_on } effect = { mdj_config_inc_effect = { VAR = mdj_bast_baron STEP = 5 } } }
+mdj_dec_bast_count = { scope = character is_shown = { always = yes } is_valid = { has_variable = mdj_seducer_on } effect = { mdj_config_dec_effect = { VAR = mdj_bast_count STEP = 5 } } }
+mdj_inc_bast_count = { scope = character is_shown = { always = yes } is_valid = { has_variable = mdj_seducer_on } effect = { mdj_config_inc_effect = { VAR = mdj_bast_count STEP = 5 } } }
+mdj_dec_bast_duke = { scope = character is_shown = { always = yes } is_valid = { has_variable = mdj_seducer_on } effect = { mdj_config_dec_effect = { VAR = mdj_bast_duke STEP = 5 } } }
+mdj_inc_bast_duke = { scope = character is_shown = { always = yes } is_valid = { has_variable = mdj_seducer_on } effect = { mdj_config_inc_effect = { VAR = mdj_bast_duke STEP = 5 } } }
+mdj_dec_bast_king = { scope = character is_shown = { always = yes } is_valid = { has_variable = mdj_seducer_on } effect = { mdj_config_dec_effect = { VAR = mdj_bast_king STEP = 5 } } }
+mdj_inc_bast_king = { scope = character is_shown = { always = yes } is_valid = { has_variable = mdj_seducer_on } effect = { mdj_config_inc_effect = { VAR = mdj_bast_king STEP = 5 } } }
+mdj_dec_bast_emperor = { scope = character is_shown = { always = yes } is_valid = { has_variable = mdj_seducer_on } effect = { mdj_config_dec_effect = { VAR = mdj_bast_emperor STEP = 5 } } }
+mdj_inc_bast_emperor = { scope = character is_shown = { always = yes } is_valid = { has_variable = mdj_seducer_on } effect = { mdj_config_inc_effect = { VAR = mdj_bast_emperor STEP = 5 } } }
+
+mdj_dec_tx_base_unlanded = { scope = character is_shown = { always = yes } is_valid = { has_variable = mdj_torturer_on } effect = { mdj_tx_config_dec_effect = { VAR = mdj_tx_base_unlanded STEP = 5 } } }
+mdj_inc_tx_base_unlanded = { scope = character is_shown = { always = yes } is_valid = { has_variable = mdj_torturer_on } effect = { mdj_tx_config_inc_effect = { VAR = mdj_tx_base_unlanded STEP = 5 } } }
+mdj_dec_tx_base_baron = { scope = character is_shown = { always = yes } is_valid = { has_variable = mdj_torturer_on } effect = { mdj_tx_config_dec_effect = { VAR = mdj_tx_base_baron STEP = 5 } } }
+mdj_inc_tx_base_baron = { scope = character is_shown = { always = yes } is_valid = { has_variable = mdj_torturer_on } effect = { mdj_tx_config_inc_effect = { VAR = mdj_tx_base_baron STEP = 5 } } }
+mdj_dec_tx_base_count = { scope = character is_shown = { always = yes } is_valid = { has_variable = mdj_torturer_on } effect = { mdj_tx_config_dec_effect = { VAR = mdj_tx_base_count STEP = 5 } } }
+mdj_inc_tx_base_count = { scope = character is_shown = { always = yes } is_valid = { has_variable = mdj_torturer_on } effect = { mdj_tx_config_inc_effect = { VAR = mdj_tx_base_count STEP = 5 } } }
+mdj_dec_tx_base_duke = { scope = character is_shown = { always = yes } is_valid = { has_variable = mdj_torturer_on } effect = { mdj_tx_config_dec_effect = { VAR = mdj_tx_base_duke STEP = 5 } } }
+mdj_inc_tx_base_duke = { scope = character is_shown = { always = yes } is_valid = { has_variable = mdj_torturer_on } effect = { mdj_tx_config_inc_effect = { VAR = mdj_tx_base_duke STEP = 5 } } }
+mdj_dec_tx_base_king = { scope = character is_shown = { always = yes } is_valid = { has_variable = mdj_torturer_on } effect = { mdj_tx_config_dec_effect = { VAR = mdj_tx_base_king STEP = 5 } } }
+mdj_inc_tx_base_king = { scope = character is_shown = { always = yes } is_valid = { has_variable = mdj_torturer_on } effect = { mdj_tx_config_inc_effect = { VAR = mdj_tx_base_king STEP = 5 } } }
+mdj_dec_tx_base_emperor = { scope = character is_shown = { always = yes } is_valid = { has_variable = mdj_torturer_on } effect = { mdj_tx_config_dec_effect = { VAR = mdj_tx_base_emperor STEP = 5 } } }
+mdj_inc_tx_base_emperor = { scope = character is_shown = { always = yes } is_valid = { has_variable = mdj_torturer_on } effect = { mdj_tx_config_inc_effect = { VAR = mdj_tx_base_emperor STEP = 5 } } }
+
+mdj_dec_tx_bonus_rival = { scope = character is_shown = { always = yes } is_valid = { has_variable = mdj_torturer_on } effect = { mdj_tx_config_dec_effect = { VAR = mdj_tx_bonus_rival STEP = 5 } } }
+mdj_inc_tx_bonus_rival = { scope = character is_shown = { always = yes } is_valid = { has_variable = mdj_torturer_on } effect = { mdj_tx_config_inc_effect = { VAR = mdj_tx_bonus_rival STEP = 5 } } }
+mdj_dec_tx_bonus_rival_spouse = { scope = character is_shown = { always = yes } is_valid = { has_variable = mdj_torturer_on } effect = { mdj_tx_config_dec_effect = { VAR = mdj_tx_bonus_rival_spouse STEP = 5 } } }
+mdj_inc_tx_bonus_rival_spouse = { scope = character is_shown = { always = yes } is_valid = { has_variable = mdj_torturer_on } effect = { mdj_tx_config_inc_effect = { VAR = mdj_tx_bonus_rival_spouse STEP = 5 } } }
+mdj_dec_tx_bonus_rival_close = { scope = character is_shown = { always = yes } is_valid = { has_variable = mdj_torturer_on } effect = { mdj_tx_config_dec_effect = { VAR = mdj_tx_bonus_rival_close STEP = 5 } } }
+mdj_inc_tx_bonus_rival_close = { scope = character is_shown = { always = yes } is_valid = { has_variable = mdj_torturer_on } effect = { mdj_tx_config_inc_effect = { VAR = mdj_tx_bonus_rival_close STEP = 5 } } }
+mdj_dec_tx_bonus_torture = { scope = character is_shown = { always = yes } is_valid = { has_variable = mdj_torturer_on } effect = { mdj_tx_config_dec_effect = { VAR = mdj_tx_bonus_torture STEP = 5 } } }
+mdj_inc_tx_bonus_torture = { scope = character is_shown = { always = yes } is_valid = { has_variable = mdj_torturer_on } effect = { mdj_tx_config_inc_effect = { VAR = mdj_tx_bonus_torture STEP = 5 } } }
+
+mdj_dec_cp_mur_unlanded = { scope = character is_shown = { always = yes } is_valid = { has_variable = mdj_conspirator_on } effect = { mdj_cp_config_dec_effect = { VAR = mdj_cp_mur_unlanded STEP = 5 } } }
+mdj_inc_cp_mur_unlanded = { scope = character is_shown = { always = yes } is_valid = { has_variable = mdj_conspirator_on } effect = { mdj_cp_config_inc_effect = { VAR = mdj_cp_mur_unlanded STEP = 5 } } }
+mdj_dec_cp_mur_baron = { scope = character is_shown = { always = yes } is_valid = { has_variable = mdj_conspirator_on } effect = { mdj_cp_config_dec_effect = { VAR = mdj_cp_mur_baron STEP = 5 } } }
+mdj_inc_cp_mur_baron = { scope = character is_shown = { always = yes } is_valid = { has_variable = mdj_conspirator_on } effect = { mdj_cp_config_inc_effect = { VAR = mdj_cp_mur_baron STEP = 5 } } }
+mdj_dec_cp_mur_count = { scope = character is_shown = { always = yes } is_valid = { has_variable = mdj_conspirator_on } effect = { mdj_cp_config_dec_effect = { VAR = mdj_cp_mur_count STEP = 5 } } }
+mdj_inc_cp_mur_count = { scope = character is_shown = { always = yes } is_valid = { has_variable = mdj_conspirator_on } effect = { mdj_cp_config_inc_effect = { VAR = mdj_cp_mur_count STEP = 5 } } }
+mdj_dec_cp_mur_duke = { scope = character is_shown = { always = yes } is_valid = { has_variable = mdj_conspirator_on } effect = { mdj_cp_config_dec_effect = { VAR = mdj_cp_mur_duke STEP = 5 } } }
+mdj_inc_cp_mur_duke = { scope = character is_shown = { always = yes } is_valid = { has_variable = mdj_conspirator_on } effect = { mdj_cp_config_inc_effect = { VAR = mdj_cp_mur_duke STEP = 5 } } }
+mdj_dec_cp_mur_king = { scope = character is_shown = { always = yes } is_valid = { has_variable = mdj_conspirator_on } effect = { mdj_cp_config_dec_effect = { VAR = mdj_cp_mur_king STEP = 5 } } }
+mdj_inc_cp_mur_king = { scope = character is_shown = { always = yes } is_valid = { has_variable = mdj_conspirator_on } effect = { mdj_cp_config_inc_effect = { VAR = mdj_cp_mur_king STEP = 5 } } }
+mdj_dec_cp_mur_emperor = { scope = character is_shown = { always = yes } is_valid = { has_variable = mdj_conspirator_on } effect = { mdj_cp_config_dec_effect = { VAR = mdj_cp_mur_emperor STEP = 5 } } }
+mdj_inc_cp_mur_emperor = { scope = character is_shown = { always = yes } is_valid = { has_variable = mdj_conspirator_on } effect = { mdj_cp_config_inc_effect = { VAR = mdj_cp_mur_emperor STEP = 5 } } }
+
+mdj_dec_cp_abd_unlanded = { scope = character is_shown = { always = yes } is_valid = { has_variable = mdj_conspirator_on } effect = { mdj_cp_config_dec_effect = { VAR = mdj_cp_abd_unlanded STEP = 5 } } }
+mdj_inc_cp_abd_unlanded = { scope = character is_shown = { always = yes } is_valid = { has_variable = mdj_conspirator_on } effect = { mdj_cp_config_inc_effect = { VAR = mdj_cp_abd_unlanded STEP = 5 } } }
+mdj_dec_cp_abd_baron = { scope = character is_shown = { always = yes } is_valid = { has_variable = mdj_conspirator_on } effect = { mdj_cp_config_dec_effect = { VAR = mdj_cp_abd_baron STEP = 5 } } }
+mdj_inc_cp_abd_baron = { scope = character is_shown = { always = yes } is_valid = { has_variable = mdj_conspirator_on } effect = { mdj_cp_config_inc_effect = { VAR = mdj_cp_abd_baron STEP = 5 } } }
+mdj_dec_cp_abd_count = { scope = character is_shown = { always = yes } is_valid = { has_variable = mdj_conspirator_on } effect = { mdj_cp_config_dec_effect = { VAR = mdj_cp_abd_count STEP = 5 } } }
+mdj_inc_cp_abd_count = { scope = character is_shown = { always = yes } is_valid = { has_variable = mdj_conspirator_on } effect = { mdj_cp_config_inc_effect = { VAR = mdj_cp_abd_count STEP = 5 } } }
+mdj_dec_cp_abd_duke = { scope = character is_shown = { always = yes } is_valid = { has_variable = mdj_conspirator_on } effect = { mdj_cp_config_dec_effect = { VAR = mdj_cp_abd_duke STEP = 5 } } }
+mdj_inc_cp_abd_duke = { scope = character is_shown = { always = yes } is_valid = { has_variable = mdj_conspirator_on } effect = { mdj_cp_config_inc_effect = { VAR = mdj_cp_abd_duke STEP = 5 } } }
+mdj_dec_cp_abd_king = { scope = character is_shown = { always = yes } is_valid = { has_variable = mdj_conspirator_on } effect = { mdj_cp_config_dec_effect = { VAR = mdj_cp_abd_king STEP = 5 } } }
+mdj_inc_cp_abd_king = { scope = character is_shown = { always = yes } is_valid = { has_variable = mdj_conspirator_on } effect = { mdj_cp_config_inc_effect = { VAR = mdj_cp_abd_king STEP = 5 } } }
+mdj_dec_cp_abd_emperor = { scope = character is_shown = { always = yes } is_valid = { has_variable = mdj_conspirator_on } effect = { mdj_cp_config_dec_effect = { VAR = mdj_cp_abd_emperor STEP = 5 } } }
+mdj_inc_cp_abd_emperor = { scope = character is_shown = { always = yes } is_valid = { has_variable = mdj_conspirator_on } effect = { mdj_cp_config_inc_effect = { VAR = mdj_cp_abd_emperor STEP = 5 } } }
+
+mdj_dec_cp_mur_rival = { scope = character is_shown = { always = yes } is_valid = { has_variable = mdj_conspirator_on } effect = { mdj_cp_config_dec_effect = { VAR = mdj_cp_mur_rival STEP = 5 } } }
+mdj_inc_cp_mur_rival = { scope = character is_shown = { always = yes } is_valid = { has_variable = mdj_conspirator_on } effect = { mdj_cp_config_inc_effect = { VAR = mdj_cp_mur_rival STEP = 5 } } }
+mdj_dec_cp_mur_rival_spouse = { scope = character is_shown = { always = yes } is_valid = { has_variable = mdj_conspirator_on } effect = { mdj_cp_config_dec_effect = { VAR = mdj_cp_mur_rival_spouse STEP = 5 } } }
+mdj_inc_cp_mur_rival_spouse = { scope = character is_shown = { always = yes } is_valid = { has_variable = mdj_conspirator_on } effect = { mdj_cp_config_inc_effect = { VAR = mdj_cp_mur_rival_spouse STEP = 5 } } }
+mdj_dec_cp_mur_rival_close = { scope = character is_shown = { always = yes } is_valid = { has_variable = mdj_conspirator_on } effect = { mdj_cp_config_dec_effect = { VAR = mdj_cp_mur_rival_close STEP = 5 } } }
+mdj_inc_cp_mur_rival_close = { scope = character is_shown = { always = yes } is_valid = { has_variable = mdj_conspirator_on } effect = { mdj_cp_config_inc_effect = { VAR = mdj_cp_mur_rival_close STEP = 5 } } }
+mdj_dec_cp_mur_secret = { scope = character is_shown = { always = yes } is_valid = { has_variable = mdj_conspirator_on } effect = { mdj_cp_config_dec_effect = { VAR = mdj_cp_mur_secret STEP = 5 } } }
+mdj_inc_cp_mur_secret = { scope = character is_shown = { always = yes } is_valid = { has_variable = mdj_conspirator_on } effect = { mdj_cp_config_inc_effect = { VAR = mdj_cp_mur_secret STEP = 5 } } }
+mdj_dec_cp_abd_rival = { scope = character is_shown = { always = yes } is_valid = { has_variable = mdj_conspirator_on } effect = { mdj_cp_config_dec_effect = { VAR = mdj_cp_abd_rival STEP = 5 } } }
+mdj_inc_cp_abd_rival = { scope = character is_shown = { always = yes } is_valid = { has_variable = mdj_conspirator_on } effect = { mdj_cp_config_inc_effect = { VAR = mdj_cp_abd_rival STEP = 5 } } }
+mdj_dec_cp_abd_rival_spouse = { scope = character is_shown = { always = yes } is_valid = { has_variable = mdj_conspirator_on } effect = { mdj_cp_config_dec_effect = { VAR = mdj_cp_abd_rival_spouse STEP = 5 } } }
+mdj_inc_cp_abd_rival_spouse = { scope = character is_shown = { always = yes } is_valid = { has_variable = mdj_conspirator_on } effect = { mdj_cp_config_inc_effect = { VAR = mdj_cp_abd_rival_spouse STEP = 5 } } }
+mdj_dec_cp_abd_rival_close = { scope = character is_shown = { always = yes } is_valid = { has_variable = mdj_conspirator_on } effect = { mdj_cp_config_dec_effect = { VAR = mdj_cp_abd_rival_close STEP = 5 } } }
+mdj_inc_cp_abd_rival_close = { scope = character is_shown = { always = yes } is_valid = { has_variable = mdj_conspirator_on } effect = { mdj_cp_config_inc_effect = { VAR = mdj_cp_abd_rival_close STEP = 5 } } }
+mdj_dec_cp_abd_secret = { scope = character is_shown = { always = yes } is_valid = { has_variable = mdj_conspirator_on } effect = { mdj_cp_config_dec_effect = { VAR = mdj_cp_abd_secret STEP = 5 } } }
+mdj_inc_cp_abd_secret = { scope = character is_shown = { always = yes } is_valid = { has_variable = mdj_conspirator_on } effect = { mdj_cp_config_inc_effect = { VAR = mdj_cp_abd_secret STEP = 5 } } }
+mdj_dec_cp_court_pct = { scope = character is_shown = { always = yes } is_valid = { has_variable = mdj_conspirator_on } effect = { mdj_cp_config_dec_effect = { VAR = mdj_cp_court_pct STEP = 5 } } }
+mdj_inc_cp_court_pct = { scope = character is_shown = { always = yes } is_valid = { has_variable = mdj_conspirator_on } effect = { mdj_cp_config_inc_effect = { VAR = mdj_cp_court_pct STEP = 5 } } }
+mdj_dec_cp_exposed_pct = { scope = character is_shown = { always = yes } is_valid = { has_variable = mdj_conspirator_on } effect = { mdj_cp_config_dec_effect = { VAR = mdj_cp_exposed_pct STEP = 5 } } }
+mdj_inc_cp_exposed_pct = { scope = character is_shown = { always = yes } is_valid = { has_variable = mdj_conspirator_on } effect = { mdj_cp_config_inc_effect = { VAR = mdj_cp_exposed_pct STEP = 5 } } }

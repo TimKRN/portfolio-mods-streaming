@@ -1,0 +1,2638 @@
+window = {
+	name = "dht_config_window"
+	layer = top
+	parentanchor = center
+	size = { 760 640 }
+	visible = "[And( GetPlayer.IsValid, GetVariableSystem.Exists( 'dht_show_config' ) )]"
+	visible_at_creation = no
+	alwaystransparent = no
+	filter_mouse = all
+	using = Window_Background
+	using = Window_Movable
+	using = Animation_ShowHide_Standard
+
+	vbox = {
+		using = Window_Margins
+		spacing = 4
+		layoutpolicy_horizontal = expanding
+		layoutpolicy_vertical = expanding
+
+		header_pattern = {
+			layoutpolicy_horizontal = expanding
+			blockoverride "header_text" { text = "dht_window_title" }
+			blockoverride "button_close" {
+				onclick = "[GetVariableSystem.Clear( 'dht_show_config' )]"
+			}
+		}
+
+		text_single = {
+			text = "dht_window_scope"
+			default_format = "#high"
+			tooltip = "dht_window_desc"
+		}
+
+		hbox = {
+			spacing = 8
+			button_checkbox = {
+				size = { 28 28 }
+				checked = "[GetPlayer.GetDynasty.MakeScope.Var('dht_extended').IsSet]"
+				onclick = "[GetScriptedGui('dht_toggle_extended').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+				tooltip = "dht_extended_tt"
+				enabled = "[GetPlayer.GetDynasty.IsValid]"
+			}
+			text_single = {
+				text = "dht_extended_label"
+				tooltip = "dht_extended_tt"
+			}
+		}
+
+		hbox = {
+			spacing = 6
+			text_single = { text = "dht_filter_label" min_width = 70 }
+			button_standard = {
+				size = { 80 32 }
+				text = "dht_filter_all"
+				onclick = "[GetVariableSystem.Clear( 'dht_f_bonus' )]"
+				onclick = "[GetVariableSystem.Clear( 'dht_f_malus' )]"
+				onclick = "[GetVariableSystem.Clear( 'dht_f_parents' )]"
+				down = "[And( And( Not(GetVariableSystem.Exists('dht_f_bonus')), Not(GetVariableSystem.Exists('dht_f_malus')) ), Not(GetVariableSystem.Exists('dht_f_parents')) )]"
+			}
+			button_standard = {
+				size = { 80 32 }
+				text = "dht_filter_bonus"
+				onclick = "[GetVariableSystem.Set( 'dht_f_bonus', '1' )]"
+				onclick = "[GetVariableSystem.Clear( 'dht_f_malus' )]"
+				onclick = "[GetVariableSystem.Clear( 'dht_f_parents' )]"
+				down = "[GetVariableSystem.Exists( 'dht_f_bonus' )]"
+			}
+			button_standard = {
+				size = { 80 32 }
+				text = "dht_filter_malus"
+				onclick = "[GetVariableSystem.Set( 'dht_f_malus', '1' )]"
+				onclick = "[GetVariableSystem.Clear( 'dht_f_bonus' )]"
+				onclick = "[GetVariableSystem.Clear( 'dht_f_parents' )]"
+				down = "[GetVariableSystem.Exists( 'dht_f_malus' )]"
+			}
+			button_standard = {
+				size = { 140 32 }
+				text = "dht_filter_parents"
+				tooltip = "dht_filter_parents_tt"
+				onclick = "[GetVariableSystem.Set( 'dht_f_parents', '1' )]"
+				onclick = "[GetVariableSystem.Clear( 'dht_f_bonus' )]"
+				onclick = "[GetVariableSystem.Clear( 'dht_f_malus' )]"
+				down = "[GetVariableSystem.Exists( 'dht_f_parents' )]"
+			}
+		}
+
+		hbox = {
+			spacing = 6
+			text_single = { text = "dht_search_label" min_width = 70 }
+			button_standard = {
+				size = { 80 32 }
+				text = "dht_cat_all"
+				onclick = "[GetVariableSystem.Clear( 'dht_c_beauty' )]"
+				onclick = "[GetVariableSystem.Clear( 'dht_c_intellect' )]"
+				onclick = "[GetVariableSystem.Clear( 'dht_c_physique' )]"
+				onclick = "[GetVariableSystem.Clear( 'dht_c_other' )]"
+				down = "[And( And( And( Not(GetVariableSystem.Exists('dht_c_beauty')), Not(GetVariableSystem.Exists('dht_c_intellect')) ), Not(GetVariableSystem.Exists('dht_c_physique')) ), Not(GetVariableSystem.Exists('dht_c_other')) )]"
+			}
+			button_standard = {
+				size = { 100 32 }
+				text = "dht_cat_beauty"
+				onclick = "[GetVariableSystem.Set( 'dht_c_beauty', '1' )]"
+				onclick = "[GetVariableSystem.Clear( 'dht_c_intellect' )]"
+				onclick = "[GetVariableSystem.Clear( 'dht_c_physique' )]"
+				onclick = "[GetVariableSystem.Clear( 'dht_c_other' )]"
+				down = "[GetVariableSystem.Exists( 'dht_c_beauty' )]"
+			}
+			button_standard = {
+				size = { 100 32 }
+				text = "dht_cat_intellect"
+				onclick = "[GetVariableSystem.Set( 'dht_c_intellect', '1' )]"
+				onclick = "[GetVariableSystem.Clear( 'dht_c_beauty' )]"
+				onclick = "[GetVariableSystem.Clear( 'dht_c_physique' )]"
+				onclick = "[GetVariableSystem.Clear( 'dht_c_other' )]"
+				down = "[GetVariableSystem.Exists( 'dht_c_intellect' )]"
+			}
+			button_standard = {
+				size = { 100 32 }
+				text = "dht_cat_physique"
+				onclick = "[GetVariableSystem.Set( 'dht_c_physique', '1' )]"
+				onclick = "[GetVariableSystem.Clear( 'dht_c_beauty' )]"
+				onclick = "[GetVariableSystem.Clear( 'dht_c_intellect' )]"
+				onclick = "[GetVariableSystem.Clear( 'dht_c_other' )]"
+				down = "[GetVariableSystem.Exists( 'dht_c_physique' )]"
+			}
+			button_standard = {
+				size = { 100 32 }
+				text = "dht_cat_other"
+				onclick = "[GetVariableSystem.Set( 'dht_c_other', '1' )]"
+				onclick = "[GetVariableSystem.Clear( 'dht_c_beauty' )]"
+				onclick = "[GetVariableSystem.Clear( 'dht_c_intellect' )]"
+				onclick = "[GetVariableSystem.Clear( 'dht_c_physique' )]"
+				down = "[GetVariableSystem.Exists( 'dht_c_other' )]"
+			}
+		}
+
+		hbox = {
+			spacing = 8
+			margin_right = 20
+			icon = { size = { 36 26 } }
+			text_single = {
+				text = "dht_col_trait"
+				min_width = 260
+				max_width = 260
+			}
+			text_single = {
+				text = "dht_col_toggle"
+				min_width = 72
+				max_width = 72
+				align = center
+			}
+			text_single = {
+				text = "dht_col_noparent"
+				min_width = 110
+				max_width = 110
+				align = center
+			}
+			text_single = {
+				text = "dht_col_rate"
+				min_width = 128
+				max_width = 128
+				align = center
+			}
+		}
+
+		scrollarea = {
+			layoutpolicy_horizontal = expanding
+			layoutpolicy_vertical = expanding
+			minimumsize = { 0 360 }
+			scrollbarpolicy_horizontal = always_off
+			scrollbarpolicy_vertical = always_on
+			scissor = yes
+			scrollbar_vertical = { using = Scrollbar_Vertical }
+
+			scrollwidget = {
+				vbox = {
+					spacing = 4
+					ignoreinvisible = yes
+
+hbox = {
+						name = "dht_row_albino"
+						spacing = 8
+						ignoreinvisible = yes
+						visible = "[And( And( Or( And( Not(GetVariableSystem.Exists('dht_f_bonus')), Not(GetVariableSystem.Exists('dht_f_malus')) ), GetVariableSystem.Exists('dht_f_malus') ), Or( And( And( And( Not(GetVariableSystem.Exists('dht_c_beauty')), Not(GetVariableSystem.Exists('dht_c_intellect')) ), Not(GetVariableSystem.Exists('dht_c_physique')) ), Not(GetVariableSystem.Exists('dht_c_other')) ), GetVariableSystem.Exists('dht_c_other') ) ), Or( Not(GetVariableSystem.Exists('dht_f_parents')), Or( GetPlayer.HasTrait( GetTrait( 'albino' ) ), And( GetPlayer.GetPrimarySpouse.IsValid, GetPlayer.GetPrimarySpouse.HasTrait( GetTrait( 'albino' ) ) ) ) ) )]"
+
+						icon = {
+							size = { 36 36 }
+							datacontext = "[GetTrait( 'albino' )]"
+							datacontext = "[GetPlayer]"
+							texture = "[Trait.GetIcon(Character.Self)]"
+							using = tooltip_se
+							tooltipwidget = { using = character_trait_tooltip }
+						}
+						text_single = {
+							datacontext = "[GetTrait( 'albino' )]"
+							datacontext = "[GetPlayer]"
+							text = "[Trait.GetNameNoTooltipWithDefault( Character.Self )]"
+							max_width = 260
+							min_width = 260
+							elide = right
+							using = tooltip_se
+							tooltipwidget = { using = character_trait_tooltip }
+						}
+						button_checkbox = {
+							size = { 28 28 }
+							margin_left = 22
+							margin_right = 22
+							checked = "[GetPlayer.GetDynasty.MakeScope.Var('dht_on_albino').IsSet]"
+							onclick = "[GetScriptedGui('dht_toggle_albino').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+							tooltip = "dht_toggle_tt"
+							enabled = "[GetPlayer.GetDynasty.IsValid]"
+						}
+						button_checkbox = {
+							size = { 28 28 }
+							margin_left = 41
+							margin_right = 41
+							checked = "[GetPlayer.GetDynasty.MakeScope.Var('dht_np_albino').IsSet]"
+							onclick = "[GetScriptedGui('dht_toggle_np_albino').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+							tooltip = "dht_noparent_tt"
+							enabled = "[And( GetPlayer.GetDynasty.IsValid, GetPlayer.GetDynasty.MakeScope.Var('dht_on_albino').IsSet )]"
+						}
+						button_standard = {
+							size = { 28 28 }
+							raw_text = "-"
+							tooltip = "dht_rate_dec_tt"
+							onclick = "[GetScriptedGui('dht_rate_dec_albino').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+							enabled = "[GetPlayer.GetDynasty.MakeScope.Var('dht_on_albino').IsSet]"
+						}
+						text_single = {
+							min_width = 56
+							max_width = 56
+							align = center
+							visible = "[GetPlayer.GetDynasty.MakeScope.Var('dht_on_albino').IsSet]"
+							raw_text = "[GetPlayer.GetDynasty.MakeScope.Var('dht_rate_albino').GetValue]%"
+						}
+						text_single = {
+							min_width = 56
+							max_width = 56
+							align = center
+							default_format = "#weak"
+							text = "dht_rate_na"
+							visible = "[Not( GetPlayer.GetDynasty.MakeScope.Var('dht_on_albino').IsSet )]"
+						}
+						button_standard = {
+							size = { 28 28 }
+							raw_text = "+"
+							tooltip = "dht_rate_inc_tt"
+							onclick = "[GetScriptedGui('dht_rate_inc_albino').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+							enabled = "[GetPlayer.GetDynasty.MakeScope.Var('dht_on_albino').IsSet]"
+						}
+					}
+					hbox = {
+						name = "dht_row_beauty_bad_1"
+						spacing = 8
+						ignoreinvisible = yes
+						visible = "[And( And( Or( And( Not(GetVariableSystem.Exists('dht_f_bonus')), Not(GetVariableSystem.Exists('dht_f_malus')) ), GetVariableSystem.Exists('dht_f_malus') ), Or( And( And( And( Not(GetVariableSystem.Exists('dht_c_beauty')), Not(GetVariableSystem.Exists('dht_c_intellect')) ), Not(GetVariableSystem.Exists('dht_c_physique')) ), Not(GetVariableSystem.Exists('dht_c_other')) ), GetVariableSystem.Exists('dht_c_beauty') ) ), Or( Not(GetVariableSystem.Exists('dht_f_parents')), Or( GetPlayer.HasTrait( GetTrait( 'beauty_bad_1' ) ), And( GetPlayer.GetPrimarySpouse.IsValid, GetPlayer.GetPrimarySpouse.HasTrait( GetTrait( 'beauty_bad_1' ) ) ) ) ) )]"
+
+						icon = {
+							size = { 36 36 }
+							datacontext = "[GetTrait( 'beauty_bad_1' )]"
+							datacontext = "[GetPlayer]"
+							texture = "[Trait.GetIcon(Character.Self)]"
+							using = tooltip_se
+							tooltipwidget = { using = character_trait_tooltip }
+						}
+						text_single = {
+							datacontext = "[GetTrait( 'beauty_bad_1' )]"
+							datacontext = "[GetPlayer]"
+							text = "[Trait.GetNameNoTooltipWithDefault( Character.Self )]"
+							max_width = 260
+							min_width = 260
+							elide = right
+							using = tooltip_se
+							tooltipwidget = { using = character_trait_tooltip }
+						}
+						button_checkbox = {
+							size = { 28 28 }
+							margin_left = 22
+							margin_right = 22
+							checked = "[GetPlayer.GetDynasty.MakeScope.Var('dht_on_beauty_bad_1').IsSet]"
+							onclick = "[GetScriptedGui('dht_toggle_beauty_bad_1').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+							tooltip = "dht_toggle_tt"
+							enabled = "[GetPlayer.GetDynasty.IsValid]"
+						}
+						button_checkbox = {
+							size = { 28 28 }
+							margin_left = 41
+							margin_right = 41
+							checked = "[GetPlayer.GetDynasty.MakeScope.Var('dht_np_beauty_bad_1').IsSet]"
+							onclick = "[GetScriptedGui('dht_toggle_np_beauty_bad_1').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+							tooltip = "dht_noparent_tt"
+							enabled = "[And( GetPlayer.GetDynasty.IsValid, GetPlayer.GetDynasty.MakeScope.Var('dht_on_beauty_bad_1').IsSet )]"
+						}
+						button_standard = {
+							size = { 28 28 }
+							raw_text = "-"
+							tooltip = "dht_rate_dec_tt"
+							onclick = "[GetScriptedGui('dht_rate_dec_beauty_bad_1').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+							enabled = "[GetPlayer.GetDynasty.MakeScope.Var('dht_on_beauty_bad_1').IsSet]"
+						}
+						text_single = {
+							min_width = 56
+							max_width = 56
+							align = center
+							visible = "[GetPlayer.GetDynasty.MakeScope.Var('dht_on_beauty_bad_1').IsSet]"
+							raw_text = "[GetPlayer.GetDynasty.MakeScope.Var('dht_rate_beauty_bad_1').GetValue]%"
+						}
+						text_single = {
+							min_width = 56
+							max_width = 56
+							align = center
+							default_format = "#weak"
+							text = "dht_rate_na"
+							visible = "[Not( GetPlayer.GetDynasty.MakeScope.Var('dht_on_beauty_bad_1').IsSet )]"
+						}
+						button_standard = {
+							size = { 28 28 }
+							raw_text = "+"
+							tooltip = "dht_rate_inc_tt"
+							onclick = "[GetScriptedGui('dht_rate_inc_beauty_bad_1').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+							enabled = "[GetPlayer.GetDynasty.MakeScope.Var('dht_on_beauty_bad_1').IsSet]"
+						}
+					}
+					hbox = {
+						name = "dht_row_beauty_bad_2"
+						spacing = 8
+						ignoreinvisible = yes
+						visible = "[And( And( Or( And( Not(GetVariableSystem.Exists('dht_f_bonus')), Not(GetVariableSystem.Exists('dht_f_malus')) ), GetVariableSystem.Exists('dht_f_malus') ), Or( And( And( And( Not(GetVariableSystem.Exists('dht_c_beauty')), Not(GetVariableSystem.Exists('dht_c_intellect')) ), Not(GetVariableSystem.Exists('dht_c_physique')) ), Not(GetVariableSystem.Exists('dht_c_other')) ), GetVariableSystem.Exists('dht_c_beauty') ) ), Or( Not(GetVariableSystem.Exists('dht_f_parents')), Or( GetPlayer.HasTrait( GetTrait( 'beauty_bad_2' ) ), And( GetPlayer.GetPrimarySpouse.IsValid, GetPlayer.GetPrimarySpouse.HasTrait( GetTrait( 'beauty_bad_2' ) ) ) ) ) )]"
+
+						icon = {
+							size = { 36 36 }
+							datacontext = "[GetTrait( 'beauty_bad_2' )]"
+							datacontext = "[GetPlayer]"
+							texture = "[Trait.GetIcon(Character.Self)]"
+							using = tooltip_se
+							tooltipwidget = { using = character_trait_tooltip }
+						}
+						text_single = {
+							datacontext = "[GetTrait( 'beauty_bad_2' )]"
+							datacontext = "[GetPlayer]"
+							text = "[Trait.GetNameNoTooltipWithDefault( Character.Self )]"
+							max_width = 260
+							min_width = 260
+							elide = right
+							using = tooltip_se
+							tooltipwidget = { using = character_trait_tooltip }
+						}
+						button_checkbox = {
+							size = { 28 28 }
+							margin_left = 22
+							margin_right = 22
+							checked = "[GetPlayer.GetDynasty.MakeScope.Var('dht_on_beauty_bad_2').IsSet]"
+							onclick = "[GetScriptedGui('dht_toggle_beauty_bad_2').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+							tooltip = "dht_toggle_tt"
+							enabled = "[GetPlayer.GetDynasty.IsValid]"
+						}
+						button_checkbox = {
+							size = { 28 28 }
+							margin_left = 41
+							margin_right = 41
+							checked = "[GetPlayer.GetDynasty.MakeScope.Var('dht_np_beauty_bad_2').IsSet]"
+							onclick = "[GetScriptedGui('dht_toggle_np_beauty_bad_2').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+							tooltip = "dht_noparent_tt"
+							enabled = "[And( GetPlayer.GetDynasty.IsValid, GetPlayer.GetDynasty.MakeScope.Var('dht_on_beauty_bad_2').IsSet )]"
+						}
+						button_standard = {
+							size = { 28 28 }
+							raw_text = "-"
+							tooltip = "dht_rate_dec_tt"
+							onclick = "[GetScriptedGui('dht_rate_dec_beauty_bad_2').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+							enabled = "[GetPlayer.GetDynasty.MakeScope.Var('dht_on_beauty_bad_2').IsSet]"
+						}
+						text_single = {
+							min_width = 56
+							max_width = 56
+							align = center
+							visible = "[GetPlayer.GetDynasty.MakeScope.Var('dht_on_beauty_bad_2').IsSet]"
+							raw_text = "[GetPlayer.GetDynasty.MakeScope.Var('dht_rate_beauty_bad_2').GetValue]%"
+						}
+						text_single = {
+							min_width = 56
+							max_width = 56
+							align = center
+							default_format = "#weak"
+							text = "dht_rate_na"
+							visible = "[Not( GetPlayer.GetDynasty.MakeScope.Var('dht_on_beauty_bad_2').IsSet )]"
+						}
+						button_standard = {
+							size = { 28 28 }
+							raw_text = "+"
+							tooltip = "dht_rate_inc_tt"
+							onclick = "[GetScriptedGui('dht_rate_inc_beauty_bad_2').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+							enabled = "[GetPlayer.GetDynasty.MakeScope.Var('dht_on_beauty_bad_2').IsSet]"
+						}
+					}
+					hbox = {
+						name = "dht_row_beauty_bad_3"
+						spacing = 8
+						ignoreinvisible = yes
+						visible = "[And( And( Or( And( Not(GetVariableSystem.Exists('dht_f_bonus')), Not(GetVariableSystem.Exists('dht_f_malus')) ), GetVariableSystem.Exists('dht_f_malus') ), Or( And( And( And( Not(GetVariableSystem.Exists('dht_c_beauty')), Not(GetVariableSystem.Exists('dht_c_intellect')) ), Not(GetVariableSystem.Exists('dht_c_physique')) ), Not(GetVariableSystem.Exists('dht_c_other')) ), GetVariableSystem.Exists('dht_c_beauty') ) ), Or( Not(GetVariableSystem.Exists('dht_f_parents')), Or( GetPlayer.HasTrait( GetTrait( 'beauty_bad_3' ) ), And( GetPlayer.GetPrimarySpouse.IsValid, GetPlayer.GetPrimarySpouse.HasTrait( GetTrait( 'beauty_bad_3' ) ) ) ) ) )]"
+
+						icon = {
+							size = { 36 36 }
+							datacontext = "[GetTrait( 'beauty_bad_3' )]"
+							datacontext = "[GetPlayer]"
+							texture = "[Trait.GetIcon(Character.Self)]"
+							using = tooltip_se
+							tooltipwidget = { using = character_trait_tooltip }
+						}
+						text_single = {
+							datacontext = "[GetTrait( 'beauty_bad_3' )]"
+							datacontext = "[GetPlayer]"
+							text = "[Trait.GetNameNoTooltipWithDefault( Character.Self )]"
+							max_width = 260
+							min_width = 260
+							elide = right
+							using = tooltip_se
+							tooltipwidget = { using = character_trait_tooltip }
+						}
+						button_checkbox = {
+							size = { 28 28 }
+							margin_left = 22
+							margin_right = 22
+							checked = "[GetPlayer.GetDynasty.MakeScope.Var('dht_on_beauty_bad_3').IsSet]"
+							onclick = "[GetScriptedGui('dht_toggle_beauty_bad_3').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+							tooltip = "dht_toggle_tt"
+							enabled = "[GetPlayer.GetDynasty.IsValid]"
+						}
+						button_checkbox = {
+							size = { 28 28 }
+							margin_left = 41
+							margin_right = 41
+							checked = "[GetPlayer.GetDynasty.MakeScope.Var('dht_np_beauty_bad_3').IsSet]"
+							onclick = "[GetScriptedGui('dht_toggle_np_beauty_bad_3').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+							tooltip = "dht_noparent_tt"
+							enabled = "[And( GetPlayer.GetDynasty.IsValid, GetPlayer.GetDynasty.MakeScope.Var('dht_on_beauty_bad_3').IsSet )]"
+						}
+						button_standard = {
+							size = { 28 28 }
+							raw_text = "-"
+							tooltip = "dht_rate_dec_tt"
+							onclick = "[GetScriptedGui('dht_rate_dec_beauty_bad_3').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+							enabled = "[GetPlayer.GetDynasty.MakeScope.Var('dht_on_beauty_bad_3').IsSet]"
+						}
+						text_single = {
+							min_width = 56
+							max_width = 56
+							align = center
+							visible = "[GetPlayer.GetDynasty.MakeScope.Var('dht_on_beauty_bad_3').IsSet]"
+							raw_text = "[GetPlayer.GetDynasty.MakeScope.Var('dht_rate_beauty_bad_3').GetValue]%"
+						}
+						text_single = {
+							min_width = 56
+							max_width = 56
+							align = center
+							default_format = "#weak"
+							text = "dht_rate_na"
+							visible = "[Not( GetPlayer.GetDynasty.MakeScope.Var('dht_on_beauty_bad_3').IsSet )]"
+						}
+						button_standard = {
+							size = { 28 28 }
+							raw_text = "+"
+							tooltip = "dht_rate_inc_tt"
+							onclick = "[GetScriptedGui('dht_rate_inc_beauty_bad_3').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+							enabled = "[GetPlayer.GetDynasty.MakeScope.Var('dht_on_beauty_bad_3').IsSet]"
+						}
+					}
+					hbox = {
+						name = "dht_row_beauty_good_1"
+						spacing = 8
+						ignoreinvisible = yes
+						visible = "[And( And( Or( And( Not(GetVariableSystem.Exists('dht_f_bonus')), Not(GetVariableSystem.Exists('dht_f_malus')) ), GetVariableSystem.Exists('dht_f_bonus') ), Or( And( And( And( Not(GetVariableSystem.Exists('dht_c_beauty')), Not(GetVariableSystem.Exists('dht_c_intellect')) ), Not(GetVariableSystem.Exists('dht_c_physique')) ), Not(GetVariableSystem.Exists('dht_c_other')) ), GetVariableSystem.Exists('dht_c_beauty') ) ), Or( Not(GetVariableSystem.Exists('dht_f_parents')), Or( GetPlayer.HasTrait( GetTrait( 'beauty_good_1' ) ), And( GetPlayer.GetPrimarySpouse.IsValid, GetPlayer.GetPrimarySpouse.HasTrait( GetTrait( 'beauty_good_1' ) ) ) ) ) )]"
+
+						icon = {
+							size = { 36 36 }
+							datacontext = "[GetTrait( 'beauty_good_1' )]"
+							datacontext = "[GetPlayer]"
+							texture = "[Trait.GetIcon(Character.Self)]"
+							using = tooltip_se
+							tooltipwidget = { using = character_trait_tooltip }
+						}
+						text_single = {
+							datacontext = "[GetTrait( 'beauty_good_1' )]"
+							datacontext = "[GetPlayer]"
+							text = "[Trait.GetNameNoTooltipWithDefault( Character.Self )]"
+							max_width = 260
+							min_width = 260
+							elide = right
+							using = tooltip_se
+							tooltipwidget = { using = character_trait_tooltip }
+						}
+						button_checkbox = {
+							size = { 28 28 }
+							margin_left = 22
+							margin_right = 22
+							checked = "[GetPlayer.GetDynasty.MakeScope.Var('dht_on_beauty_good_1').IsSet]"
+							onclick = "[GetScriptedGui('dht_toggle_beauty_good_1').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+							tooltip = "dht_toggle_tt"
+							enabled = "[GetPlayer.GetDynasty.IsValid]"
+						}
+						button_checkbox = {
+							size = { 28 28 }
+							margin_left = 41
+							margin_right = 41
+							checked = "[GetPlayer.GetDynasty.MakeScope.Var('dht_np_beauty_good_1').IsSet]"
+							onclick = "[GetScriptedGui('dht_toggle_np_beauty_good_1').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+							tooltip = "dht_noparent_tt"
+							enabled = "[And( GetPlayer.GetDynasty.IsValid, GetPlayer.GetDynasty.MakeScope.Var('dht_on_beauty_good_1').IsSet )]"
+						}
+						button_standard = {
+							size = { 28 28 }
+							raw_text = "-"
+							tooltip = "dht_rate_dec_tt"
+							onclick = "[GetScriptedGui('dht_rate_dec_beauty_good_1').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+							enabled = "[GetPlayer.GetDynasty.MakeScope.Var('dht_on_beauty_good_1').IsSet]"
+						}
+						text_single = {
+							min_width = 56
+							max_width = 56
+							align = center
+							visible = "[GetPlayer.GetDynasty.MakeScope.Var('dht_on_beauty_good_1').IsSet]"
+							raw_text = "[GetPlayer.GetDynasty.MakeScope.Var('dht_rate_beauty_good_1').GetValue]%"
+						}
+						text_single = {
+							min_width = 56
+							max_width = 56
+							align = center
+							default_format = "#weak"
+							text = "dht_rate_na"
+							visible = "[Not( GetPlayer.GetDynasty.MakeScope.Var('dht_on_beauty_good_1').IsSet )]"
+						}
+						button_standard = {
+							size = { 28 28 }
+							raw_text = "+"
+							tooltip = "dht_rate_inc_tt"
+							onclick = "[GetScriptedGui('dht_rate_inc_beauty_good_1').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+							enabled = "[GetPlayer.GetDynasty.MakeScope.Var('dht_on_beauty_good_1').IsSet]"
+						}
+					}
+					hbox = {
+						name = "dht_row_beauty_good_2"
+						spacing = 8
+						ignoreinvisible = yes
+						visible = "[And( And( Or( And( Not(GetVariableSystem.Exists('dht_f_bonus')), Not(GetVariableSystem.Exists('dht_f_malus')) ), GetVariableSystem.Exists('dht_f_bonus') ), Or( And( And( And( Not(GetVariableSystem.Exists('dht_c_beauty')), Not(GetVariableSystem.Exists('dht_c_intellect')) ), Not(GetVariableSystem.Exists('dht_c_physique')) ), Not(GetVariableSystem.Exists('dht_c_other')) ), GetVariableSystem.Exists('dht_c_beauty') ) ), Or( Not(GetVariableSystem.Exists('dht_f_parents')), Or( GetPlayer.HasTrait( GetTrait( 'beauty_good_2' ) ), And( GetPlayer.GetPrimarySpouse.IsValid, GetPlayer.GetPrimarySpouse.HasTrait( GetTrait( 'beauty_good_2' ) ) ) ) ) )]"
+
+						icon = {
+							size = { 36 36 }
+							datacontext = "[GetTrait( 'beauty_good_2' )]"
+							datacontext = "[GetPlayer]"
+							texture = "[Trait.GetIcon(Character.Self)]"
+							using = tooltip_se
+							tooltipwidget = { using = character_trait_tooltip }
+						}
+						text_single = {
+							datacontext = "[GetTrait( 'beauty_good_2' )]"
+							datacontext = "[GetPlayer]"
+							text = "[Trait.GetNameNoTooltipWithDefault( Character.Self )]"
+							max_width = 260
+							min_width = 260
+							elide = right
+							using = tooltip_se
+							tooltipwidget = { using = character_trait_tooltip }
+						}
+						button_checkbox = {
+							size = { 28 28 }
+							margin_left = 22
+							margin_right = 22
+							checked = "[GetPlayer.GetDynasty.MakeScope.Var('dht_on_beauty_good_2').IsSet]"
+							onclick = "[GetScriptedGui('dht_toggle_beauty_good_2').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+							tooltip = "dht_toggle_tt"
+							enabled = "[GetPlayer.GetDynasty.IsValid]"
+						}
+						button_checkbox = {
+							size = { 28 28 }
+							margin_left = 41
+							margin_right = 41
+							checked = "[GetPlayer.GetDynasty.MakeScope.Var('dht_np_beauty_good_2').IsSet]"
+							onclick = "[GetScriptedGui('dht_toggle_np_beauty_good_2').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+							tooltip = "dht_noparent_tt"
+							enabled = "[And( GetPlayer.GetDynasty.IsValid, GetPlayer.GetDynasty.MakeScope.Var('dht_on_beauty_good_2').IsSet )]"
+						}
+						button_standard = {
+							size = { 28 28 }
+							raw_text = "-"
+							tooltip = "dht_rate_dec_tt"
+							onclick = "[GetScriptedGui('dht_rate_dec_beauty_good_2').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+							enabled = "[GetPlayer.GetDynasty.MakeScope.Var('dht_on_beauty_good_2').IsSet]"
+						}
+						text_single = {
+							min_width = 56
+							max_width = 56
+							align = center
+							visible = "[GetPlayer.GetDynasty.MakeScope.Var('dht_on_beauty_good_2').IsSet]"
+							raw_text = "[GetPlayer.GetDynasty.MakeScope.Var('dht_rate_beauty_good_2').GetValue]%"
+						}
+						text_single = {
+							min_width = 56
+							max_width = 56
+							align = center
+							default_format = "#weak"
+							text = "dht_rate_na"
+							visible = "[Not( GetPlayer.GetDynasty.MakeScope.Var('dht_on_beauty_good_2').IsSet )]"
+						}
+						button_standard = {
+							size = { 28 28 }
+							raw_text = "+"
+							tooltip = "dht_rate_inc_tt"
+							onclick = "[GetScriptedGui('dht_rate_inc_beauty_good_2').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+							enabled = "[GetPlayer.GetDynasty.MakeScope.Var('dht_on_beauty_good_2').IsSet]"
+						}
+					}
+					hbox = {
+						name = "dht_row_beauty_good_3"
+						spacing = 8
+						ignoreinvisible = yes
+						visible = "[And( And( Or( And( Not(GetVariableSystem.Exists('dht_f_bonus')), Not(GetVariableSystem.Exists('dht_f_malus')) ), GetVariableSystem.Exists('dht_f_bonus') ), Or( And( And( And( Not(GetVariableSystem.Exists('dht_c_beauty')), Not(GetVariableSystem.Exists('dht_c_intellect')) ), Not(GetVariableSystem.Exists('dht_c_physique')) ), Not(GetVariableSystem.Exists('dht_c_other')) ), GetVariableSystem.Exists('dht_c_beauty') ) ), Or( Not(GetVariableSystem.Exists('dht_f_parents')), Or( GetPlayer.HasTrait( GetTrait( 'beauty_good_3' ) ), And( GetPlayer.GetPrimarySpouse.IsValid, GetPlayer.GetPrimarySpouse.HasTrait( GetTrait( 'beauty_good_3' ) ) ) ) ) )]"
+
+						icon = {
+							size = { 36 36 }
+							datacontext = "[GetTrait( 'beauty_good_3' )]"
+							datacontext = "[GetPlayer]"
+							texture = "[Trait.GetIcon(Character.Self)]"
+							using = tooltip_se
+							tooltipwidget = { using = character_trait_tooltip }
+						}
+						text_single = {
+							datacontext = "[GetTrait( 'beauty_good_3' )]"
+							datacontext = "[GetPlayer]"
+							text = "[Trait.GetNameNoTooltipWithDefault( Character.Self )]"
+							max_width = 260
+							min_width = 260
+							elide = right
+							using = tooltip_se
+							tooltipwidget = { using = character_trait_tooltip }
+						}
+						button_checkbox = {
+							size = { 28 28 }
+							margin_left = 22
+							margin_right = 22
+							checked = "[GetPlayer.GetDynasty.MakeScope.Var('dht_on_beauty_good_3').IsSet]"
+							onclick = "[GetScriptedGui('dht_toggle_beauty_good_3').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+							tooltip = "dht_toggle_tt"
+							enabled = "[GetPlayer.GetDynasty.IsValid]"
+						}
+						button_checkbox = {
+							size = { 28 28 }
+							margin_left = 41
+							margin_right = 41
+							checked = "[GetPlayer.GetDynasty.MakeScope.Var('dht_np_beauty_good_3').IsSet]"
+							onclick = "[GetScriptedGui('dht_toggle_np_beauty_good_3').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+							tooltip = "dht_noparent_tt"
+							enabled = "[And( GetPlayer.GetDynasty.IsValid, GetPlayer.GetDynasty.MakeScope.Var('dht_on_beauty_good_3').IsSet )]"
+						}
+						button_standard = {
+							size = { 28 28 }
+							raw_text = "-"
+							tooltip = "dht_rate_dec_tt"
+							onclick = "[GetScriptedGui('dht_rate_dec_beauty_good_3').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+							enabled = "[GetPlayer.GetDynasty.MakeScope.Var('dht_on_beauty_good_3').IsSet]"
+						}
+						text_single = {
+							min_width = 56
+							max_width = 56
+							align = center
+							visible = "[GetPlayer.GetDynasty.MakeScope.Var('dht_on_beauty_good_3').IsSet]"
+							raw_text = "[GetPlayer.GetDynasty.MakeScope.Var('dht_rate_beauty_good_3').GetValue]%"
+						}
+						text_single = {
+							min_width = 56
+							max_width = 56
+							align = center
+							default_format = "#weak"
+							text = "dht_rate_na"
+							visible = "[Not( GetPlayer.GetDynasty.MakeScope.Var('dht_on_beauty_good_3').IsSet )]"
+						}
+						button_standard = {
+							size = { 28 28 }
+							raw_text = "+"
+							tooltip = "dht_rate_inc_tt"
+							onclick = "[GetScriptedGui('dht_rate_inc_beauty_good_3').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+							enabled = "[GetPlayer.GetDynasty.MakeScope.Var('dht_on_beauty_good_3').IsSet]"
+						}
+					}
+					hbox = {
+						name = "dht_row_bleeder"
+						spacing = 8
+						ignoreinvisible = yes
+						visible = "[And( And( Or( And( Not(GetVariableSystem.Exists('dht_f_bonus')), Not(GetVariableSystem.Exists('dht_f_malus')) ), GetVariableSystem.Exists('dht_f_malus') ), Or( And( And( And( Not(GetVariableSystem.Exists('dht_c_beauty')), Not(GetVariableSystem.Exists('dht_c_intellect')) ), Not(GetVariableSystem.Exists('dht_c_physique')) ), Not(GetVariableSystem.Exists('dht_c_other')) ), GetVariableSystem.Exists('dht_c_other') ) ), Or( Not(GetVariableSystem.Exists('dht_f_parents')), Or( GetPlayer.HasTrait( GetTrait( 'bleeder' ) ), And( GetPlayer.GetPrimarySpouse.IsValid, GetPlayer.GetPrimarySpouse.HasTrait( GetTrait( 'bleeder' ) ) ) ) ) )]"
+
+						icon = {
+							size = { 36 36 }
+							datacontext = "[GetTrait( 'bleeder' )]"
+							datacontext = "[GetPlayer]"
+							texture = "[Trait.GetIcon(Character.Self)]"
+							using = tooltip_se
+							tooltipwidget = { using = character_trait_tooltip }
+						}
+						text_single = {
+							datacontext = "[GetTrait( 'bleeder' )]"
+							datacontext = "[GetPlayer]"
+							text = "[Trait.GetNameNoTooltipWithDefault( Character.Self )]"
+							max_width = 260
+							min_width = 260
+							elide = right
+							using = tooltip_se
+							tooltipwidget = { using = character_trait_tooltip }
+						}
+						button_checkbox = {
+							size = { 28 28 }
+							margin_left = 22
+							margin_right = 22
+							checked = "[GetPlayer.GetDynasty.MakeScope.Var('dht_on_bleeder').IsSet]"
+							onclick = "[GetScriptedGui('dht_toggle_bleeder').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+							tooltip = "dht_toggle_tt"
+							enabled = "[GetPlayer.GetDynasty.IsValid]"
+						}
+						button_checkbox = {
+							size = { 28 28 }
+							margin_left = 41
+							margin_right = 41
+							checked = "[GetPlayer.GetDynasty.MakeScope.Var('dht_np_bleeder').IsSet]"
+							onclick = "[GetScriptedGui('dht_toggle_np_bleeder').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+							tooltip = "dht_noparent_tt"
+							enabled = "[And( GetPlayer.GetDynasty.IsValid, GetPlayer.GetDynasty.MakeScope.Var('dht_on_bleeder').IsSet )]"
+						}
+						button_standard = {
+							size = { 28 28 }
+							raw_text = "-"
+							tooltip = "dht_rate_dec_tt"
+							onclick = "[GetScriptedGui('dht_rate_dec_bleeder').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+							enabled = "[GetPlayer.GetDynasty.MakeScope.Var('dht_on_bleeder').IsSet]"
+						}
+						text_single = {
+							min_width = 56
+							max_width = 56
+							align = center
+							visible = "[GetPlayer.GetDynasty.MakeScope.Var('dht_on_bleeder').IsSet]"
+							raw_text = "[GetPlayer.GetDynasty.MakeScope.Var('dht_rate_bleeder').GetValue]%"
+						}
+						text_single = {
+							min_width = 56
+							max_width = 56
+							align = center
+							default_format = "#weak"
+							text = "dht_rate_na"
+							visible = "[Not( GetPlayer.GetDynasty.MakeScope.Var('dht_on_bleeder').IsSet )]"
+						}
+						button_standard = {
+							size = { 28 28 }
+							raw_text = "+"
+							tooltip = "dht_rate_inc_tt"
+							onclick = "[GetScriptedGui('dht_rate_inc_bleeder').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+							enabled = "[GetPlayer.GetDynasty.MakeScope.Var('dht_on_bleeder').IsSet]"
+						}
+					}
+					hbox = {
+						name = "dht_row_clubfooted"
+						spacing = 8
+						ignoreinvisible = yes
+						visible = "[And( And( Or( And( Not(GetVariableSystem.Exists('dht_f_bonus')), Not(GetVariableSystem.Exists('dht_f_malus')) ), GetVariableSystem.Exists('dht_f_malus') ), Or( And( And( And( Not(GetVariableSystem.Exists('dht_c_beauty')), Not(GetVariableSystem.Exists('dht_c_intellect')) ), Not(GetVariableSystem.Exists('dht_c_physique')) ), Not(GetVariableSystem.Exists('dht_c_other')) ), GetVariableSystem.Exists('dht_c_other') ) ), Or( Not(GetVariableSystem.Exists('dht_f_parents')), Or( GetPlayer.HasTrait( GetTrait( 'clubfooted' ) ), And( GetPlayer.GetPrimarySpouse.IsValid, GetPlayer.GetPrimarySpouse.HasTrait( GetTrait( 'clubfooted' ) ) ) ) ) )]"
+
+						icon = {
+							size = { 36 36 }
+							datacontext = "[GetTrait( 'clubfooted' )]"
+							datacontext = "[GetPlayer]"
+							texture = "[Trait.GetIcon(Character.Self)]"
+							using = tooltip_se
+							tooltipwidget = { using = character_trait_tooltip }
+						}
+						text_single = {
+							datacontext = "[GetTrait( 'clubfooted' )]"
+							datacontext = "[GetPlayer]"
+							text = "[Trait.GetNameNoTooltipWithDefault( Character.Self )]"
+							max_width = 260
+							min_width = 260
+							elide = right
+							using = tooltip_se
+							tooltipwidget = { using = character_trait_tooltip }
+						}
+						button_checkbox = {
+							size = { 28 28 }
+							margin_left = 22
+							margin_right = 22
+							checked = "[GetPlayer.GetDynasty.MakeScope.Var('dht_on_clubfooted').IsSet]"
+							onclick = "[GetScriptedGui('dht_toggle_clubfooted').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+							tooltip = "dht_toggle_tt"
+							enabled = "[GetPlayer.GetDynasty.IsValid]"
+						}
+						button_checkbox = {
+							size = { 28 28 }
+							margin_left = 41
+							margin_right = 41
+							checked = "[GetPlayer.GetDynasty.MakeScope.Var('dht_np_clubfooted').IsSet]"
+							onclick = "[GetScriptedGui('dht_toggle_np_clubfooted').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+							tooltip = "dht_noparent_tt"
+							enabled = "[And( GetPlayer.GetDynasty.IsValid, GetPlayer.GetDynasty.MakeScope.Var('dht_on_clubfooted').IsSet )]"
+						}
+						button_standard = {
+							size = { 28 28 }
+							raw_text = "-"
+							tooltip = "dht_rate_dec_tt"
+							onclick = "[GetScriptedGui('dht_rate_dec_clubfooted').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+							enabled = "[GetPlayer.GetDynasty.MakeScope.Var('dht_on_clubfooted').IsSet]"
+						}
+						text_single = {
+							min_width = 56
+							max_width = 56
+							align = center
+							visible = "[GetPlayer.GetDynasty.MakeScope.Var('dht_on_clubfooted').IsSet]"
+							raw_text = "[GetPlayer.GetDynasty.MakeScope.Var('dht_rate_clubfooted').GetValue]%"
+						}
+						text_single = {
+							min_width = 56
+							max_width = 56
+							align = center
+							default_format = "#weak"
+							text = "dht_rate_na"
+							visible = "[Not( GetPlayer.GetDynasty.MakeScope.Var('dht_on_clubfooted').IsSet )]"
+						}
+						button_standard = {
+							size = { 28 28 }
+							raw_text = "+"
+							tooltip = "dht_rate_inc_tt"
+							onclick = "[GetScriptedGui('dht_rate_inc_clubfooted').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+							enabled = "[GetPlayer.GetDynasty.MakeScope.Var('dht_on_clubfooted').IsSet]"
+						}
+					}
+					hbox = {
+						name = "dht_row_depressed_genetic"
+						spacing = 8
+						ignoreinvisible = yes
+						visible = "[And( And( Or( And( Not(GetVariableSystem.Exists('dht_f_bonus')), Not(GetVariableSystem.Exists('dht_f_malus')) ), GetVariableSystem.Exists('dht_f_malus') ), Or( And( And( And( Not(GetVariableSystem.Exists('dht_c_beauty')), Not(GetVariableSystem.Exists('dht_c_intellect')) ), Not(GetVariableSystem.Exists('dht_c_physique')) ), Not(GetVariableSystem.Exists('dht_c_other')) ), GetVariableSystem.Exists('dht_c_other') ) ), Or( Not(GetVariableSystem.Exists('dht_f_parents')), Or( GetPlayer.HasTrait( GetTrait( 'depressed_genetic' ) ), And( GetPlayer.GetPrimarySpouse.IsValid, GetPlayer.GetPrimarySpouse.HasTrait( GetTrait( 'depressed_genetic' ) ) ) ) ) )]"
+
+						icon = {
+							size = { 36 36 }
+							datacontext = "[GetTrait( 'depressed_genetic' )]"
+							datacontext = "[GetPlayer]"
+							texture = "[Trait.GetIcon(Character.Self)]"
+							using = tooltip_se
+							tooltipwidget = { using = character_trait_tooltip }
+						}
+						text_single = {
+							datacontext = "[GetTrait( 'depressed_genetic' )]"
+							datacontext = "[GetPlayer]"
+							text = "[Trait.GetNameNoTooltipWithDefault( Character.Self )]"
+							max_width = 260
+							min_width = 260
+							elide = right
+							using = tooltip_se
+							tooltipwidget = { using = character_trait_tooltip }
+						}
+						button_checkbox = {
+							size = { 28 28 }
+							margin_left = 22
+							margin_right = 22
+							checked = "[GetPlayer.GetDynasty.MakeScope.Var('dht_on_depressed_genetic').IsSet]"
+							onclick = "[GetScriptedGui('dht_toggle_depressed_genetic').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+							tooltip = "dht_toggle_tt"
+							enabled = "[GetPlayer.GetDynasty.IsValid]"
+						}
+						button_checkbox = {
+							size = { 28 28 }
+							margin_left = 41
+							margin_right = 41
+							checked = "[GetPlayer.GetDynasty.MakeScope.Var('dht_np_depressed_genetic').IsSet]"
+							onclick = "[GetScriptedGui('dht_toggle_np_depressed_genetic').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+							tooltip = "dht_noparent_tt"
+							enabled = "[And( GetPlayer.GetDynasty.IsValid, GetPlayer.GetDynasty.MakeScope.Var('dht_on_depressed_genetic').IsSet )]"
+						}
+						button_standard = {
+							size = { 28 28 }
+							raw_text = "-"
+							tooltip = "dht_rate_dec_tt"
+							onclick = "[GetScriptedGui('dht_rate_dec_depressed_genetic').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+							enabled = "[GetPlayer.GetDynasty.MakeScope.Var('dht_on_depressed_genetic').IsSet]"
+						}
+						text_single = {
+							min_width = 56
+							max_width = 56
+							align = center
+							visible = "[GetPlayer.GetDynasty.MakeScope.Var('dht_on_depressed_genetic').IsSet]"
+							raw_text = "[GetPlayer.GetDynasty.MakeScope.Var('dht_rate_depressed_genetic').GetValue]%"
+						}
+						text_single = {
+							min_width = 56
+							max_width = 56
+							align = center
+							default_format = "#weak"
+							text = "dht_rate_na"
+							visible = "[Not( GetPlayer.GetDynasty.MakeScope.Var('dht_on_depressed_genetic').IsSet )]"
+						}
+						button_standard = {
+							size = { 28 28 }
+							raw_text = "+"
+							tooltip = "dht_rate_inc_tt"
+							onclick = "[GetScriptedGui('dht_rate_inc_depressed_genetic').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+							enabled = "[GetPlayer.GetDynasty.MakeScope.Var('dht_on_depressed_genetic').IsSet]"
+						}
+					}
+					hbox = {
+						name = "dht_row_dwarf"
+						spacing = 8
+						ignoreinvisible = yes
+						visible = "[And( And( Or( And( Not(GetVariableSystem.Exists('dht_f_bonus')), Not(GetVariableSystem.Exists('dht_f_malus')) ), GetVariableSystem.Exists('dht_f_malus') ), Or( And( And( And( Not(GetVariableSystem.Exists('dht_c_beauty')), Not(GetVariableSystem.Exists('dht_c_intellect')) ), Not(GetVariableSystem.Exists('dht_c_physique')) ), Not(GetVariableSystem.Exists('dht_c_other')) ), GetVariableSystem.Exists('dht_c_other') ) ), Or( Not(GetVariableSystem.Exists('dht_f_parents')), Or( GetPlayer.HasTrait( GetTrait( 'dwarf' ) ), And( GetPlayer.GetPrimarySpouse.IsValid, GetPlayer.GetPrimarySpouse.HasTrait( GetTrait( 'dwarf' ) ) ) ) ) )]"
+
+						icon = {
+							size = { 36 36 }
+							datacontext = "[GetTrait( 'dwarf' )]"
+							datacontext = "[GetPlayer]"
+							texture = "[Trait.GetIcon(Character.Self)]"
+							using = tooltip_se
+							tooltipwidget = { using = character_trait_tooltip }
+						}
+						text_single = {
+							datacontext = "[GetTrait( 'dwarf' )]"
+							datacontext = "[GetPlayer]"
+							text = "[Trait.GetNameNoTooltipWithDefault( Character.Self )]"
+							max_width = 260
+							min_width = 260
+							elide = right
+							using = tooltip_se
+							tooltipwidget = { using = character_trait_tooltip }
+						}
+						button_checkbox = {
+							size = { 28 28 }
+							margin_left = 22
+							margin_right = 22
+							checked = "[GetPlayer.GetDynasty.MakeScope.Var('dht_on_dwarf').IsSet]"
+							onclick = "[GetScriptedGui('dht_toggle_dwarf').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+							tooltip = "dht_toggle_tt"
+							enabled = "[GetPlayer.GetDynasty.IsValid]"
+						}
+						button_checkbox = {
+							size = { 28 28 }
+							margin_left = 41
+							margin_right = 41
+							checked = "[GetPlayer.GetDynasty.MakeScope.Var('dht_np_dwarf').IsSet]"
+							onclick = "[GetScriptedGui('dht_toggle_np_dwarf').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+							tooltip = "dht_noparent_tt"
+							enabled = "[And( GetPlayer.GetDynasty.IsValid, GetPlayer.GetDynasty.MakeScope.Var('dht_on_dwarf').IsSet )]"
+						}
+						button_standard = {
+							size = { 28 28 }
+							raw_text = "-"
+							tooltip = "dht_rate_dec_tt"
+							onclick = "[GetScriptedGui('dht_rate_dec_dwarf').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+							enabled = "[GetPlayer.GetDynasty.MakeScope.Var('dht_on_dwarf').IsSet]"
+						}
+						text_single = {
+							min_width = 56
+							max_width = 56
+							align = center
+							visible = "[GetPlayer.GetDynasty.MakeScope.Var('dht_on_dwarf').IsSet]"
+							raw_text = "[GetPlayer.GetDynasty.MakeScope.Var('dht_rate_dwarf').GetValue]%"
+						}
+						text_single = {
+							min_width = 56
+							max_width = 56
+							align = center
+							default_format = "#weak"
+							text = "dht_rate_na"
+							visible = "[Not( GetPlayer.GetDynasty.MakeScope.Var('dht_on_dwarf').IsSet )]"
+						}
+						button_standard = {
+							size = { 28 28 }
+							raw_text = "+"
+							tooltip = "dht_rate_inc_tt"
+							onclick = "[GetScriptedGui('dht_rate_inc_dwarf').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+							enabled = "[GetPlayer.GetDynasty.MakeScope.Var('dht_on_dwarf').IsSet]"
+						}
+					}
+					hbox = {
+						name = "dht_row_fecund"
+						spacing = 8
+						ignoreinvisible = yes
+						visible = "[And( And( Or( And( Not(GetVariableSystem.Exists('dht_f_bonus')), Not(GetVariableSystem.Exists('dht_f_malus')) ), GetVariableSystem.Exists('dht_f_bonus') ), Or( And( And( And( Not(GetVariableSystem.Exists('dht_c_beauty')), Not(GetVariableSystem.Exists('dht_c_intellect')) ), Not(GetVariableSystem.Exists('dht_c_physique')) ), Not(GetVariableSystem.Exists('dht_c_other')) ), GetVariableSystem.Exists('dht_c_other') ) ), Or( Not(GetVariableSystem.Exists('dht_f_parents')), Or( GetPlayer.HasTrait( GetTrait( 'fecund' ) ), And( GetPlayer.GetPrimarySpouse.IsValid, GetPlayer.GetPrimarySpouse.HasTrait( GetTrait( 'fecund' ) ) ) ) ) )]"
+
+						icon = {
+							size = { 36 36 }
+							datacontext = "[GetTrait( 'fecund' )]"
+							datacontext = "[GetPlayer]"
+							texture = "[Trait.GetIcon(Character.Self)]"
+							using = tooltip_se
+							tooltipwidget = { using = character_trait_tooltip }
+						}
+						text_single = {
+							datacontext = "[GetTrait( 'fecund' )]"
+							datacontext = "[GetPlayer]"
+							text = "[Trait.GetNameNoTooltipWithDefault( Character.Self )]"
+							max_width = 260
+							min_width = 260
+							elide = right
+							using = tooltip_se
+							tooltipwidget = { using = character_trait_tooltip }
+						}
+						button_checkbox = {
+							size = { 28 28 }
+							margin_left = 22
+							margin_right = 22
+							checked = "[GetPlayer.GetDynasty.MakeScope.Var('dht_on_fecund').IsSet]"
+							onclick = "[GetScriptedGui('dht_toggle_fecund').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+							tooltip = "dht_toggle_tt"
+							enabled = "[GetPlayer.GetDynasty.IsValid]"
+						}
+						button_checkbox = {
+							size = { 28 28 }
+							margin_left = 41
+							margin_right = 41
+							checked = "[GetPlayer.GetDynasty.MakeScope.Var('dht_np_fecund').IsSet]"
+							onclick = "[GetScriptedGui('dht_toggle_np_fecund').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+							tooltip = "dht_noparent_tt"
+							enabled = "[And( GetPlayer.GetDynasty.IsValid, GetPlayer.GetDynasty.MakeScope.Var('dht_on_fecund').IsSet )]"
+						}
+						button_standard = {
+							size = { 28 28 }
+							raw_text = "-"
+							tooltip = "dht_rate_dec_tt"
+							onclick = "[GetScriptedGui('dht_rate_dec_fecund').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+							enabled = "[GetPlayer.GetDynasty.MakeScope.Var('dht_on_fecund').IsSet]"
+						}
+						text_single = {
+							min_width = 56
+							max_width = 56
+							align = center
+							visible = "[GetPlayer.GetDynasty.MakeScope.Var('dht_on_fecund').IsSet]"
+							raw_text = "[GetPlayer.GetDynasty.MakeScope.Var('dht_rate_fecund').GetValue]%"
+						}
+						text_single = {
+							min_width = 56
+							max_width = 56
+							align = center
+							default_format = "#weak"
+							text = "dht_rate_na"
+							visible = "[Not( GetPlayer.GetDynasty.MakeScope.Var('dht_on_fecund').IsSet )]"
+						}
+						button_standard = {
+							size = { 28 28 }
+							raw_text = "+"
+							tooltip = "dht_rate_inc_tt"
+							onclick = "[GetScriptedGui('dht_rate_inc_fecund').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+							enabled = "[GetPlayer.GetDynasty.MakeScope.Var('dht_on_fecund').IsSet]"
+						}
+					}
+					hbox = {
+						name = "dht_row_giant"
+						spacing = 8
+						ignoreinvisible = yes
+						visible = "[And( And( Or( And( Not(GetVariableSystem.Exists('dht_f_bonus')), Not(GetVariableSystem.Exists('dht_f_malus')) ), GetVariableSystem.Exists('dht_f_malus') ), Or( And( And( And( Not(GetVariableSystem.Exists('dht_c_beauty')), Not(GetVariableSystem.Exists('dht_c_intellect')) ), Not(GetVariableSystem.Exists('dht_c_physique')) ), Not(GetVariableSystem.Exists('dht_c_other')) ), GetVariableSystem.Exists('dht_c_other') ) ), Or( Not(GetVariableSystem.Exists('dht_f_parents')), Or( GetPlayer.HasTrait( GetTrait( 'giant' ) ), And( GetPlayer.GetPrimarySpouse.IsValid, GetPlayer.GetPrimarySpouse.HasTrait( GetTrait( 'giant' ) ) ) ) ) )]"
+
+						icon = {
+							size = { 36 36 }
+							datacontext = "[GetTrait( 'giant' )]"
+							datacontext = "[GetPlayer]"
+							texture = "[Trait.GetIcon(Character.Self)]"
+							using = tooltip_se
+							tooltipwidget = { using = character_trait_tooltip }
+						}
+						text_single = {
+							datacontext = "[GetTrait( 'giant' )]"
+							datacontext = "[GetPlayer]"
+							text = "[Trait.GetNameNoTooltipWithDefault( Character.Self )]"
+							max_width = 260
+							min_width = 260
+							elide = right
+							using = tooltip_se
+							tooltipwidget = { using = character_trait_tooltip }
+						}
+						button_checkbox = {
+							size = { 28 28 }
+							margin_left = 22
+							margin_right = 22
+							checked = "[GetPlayer.GetDynasty.MakeScope.Var('dht_on_giant').IsSet]"
+							onclick = "[GetScriptedGui('dht_toggle_giant').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+							tooltip = "dht_toggle_tt"
+							enabled = "[GetPlayer.GetDynasty.IsValid]"
+						}
+						button_checkbox = {
+							size = { 28 28 }
+							margin_left = 41
+							margin_right = 41
+							checked = "[GetPlayer.GetDynasty.MakeScope.Var('dht_np_giant').IsSet]"
+							onclick = "[GetScriptedGui('dht_toggle_np_giant').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+							tooltip = "dht_noparent_tt"
+							enabled = "[And( GetPlayer.GetDynasty.IsValid, GetPlayer.GetDynasty.MakeScope.Var('dht_on_giant').IsSet )]"
+						}
+						button_standard = {
+							size = { 28 28 }
+							raw_text = "-"
+							tooltip = "dht_rate_dec_tt"
+							onclick = "[GetScriptedGui('dht_rate_dec_giant').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+							enabled = "[GetPlayer.GetDynasty.MakeScope.Var('dht_on_giant').IsSet]"
+						}
+						text_single = {
+							min_width = 56
+							max_width = 56
+							align = center
+							visible = "[GetPlayer.GetDynasty.MakeScope.Var('dht_on_giant').IsSet]"
+							raw_text = "[GetPlayer.GetDynasty.MakeScope.Var('dht_rate_giant').GetValue]%"
+						}
+						text_single = {
+							min_width = 56
+							max_width = 56
+							align = center
+							default_format = "#weak"
+							text = "dht_rate_na"
+							visible = "[Not( GetPlayer.GetDynasty.MakeScope.Var('dht_on_giant').IsSet )]"
+						}
+						button_standard = {
+							size = { 28 28 }
+							raw_text = "+"
+							tooltip = "dht_rate_inc_tt"
+							onclick = "[GetScriptedGui('dht_rate_inc_giant').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+							enabled = "[GetPlayer.GetDynasty.MakeScope.Var('dht_on_giant').IsSet]"
+						}
+					}
+					hbox = {
+						name = "dht_row_hunchbacked"
+						spacing = 8
+						ignoreinvisible = yes
+						visible = "[And( And( Or( And( Not(GetVariableSystem.Exists('dht_f_bonus')), Not(GetVariableSystem.Exists('dht_f_malus')) ), GetVariableSystem.Exists('dht_f_malus') ), Or( And( And( And( Not(GetVariableSystem.Exists('dht_c_beauty')), Not(GetVariableSystem.Exists('dht_c_intellect')) ), Not(GetVariableSystem.Exists('dht_c_physique')) ), Not(GetVariableSystem.Exists('dht_c_other')) ), GetVariableSystem.Exists('dht_c_other') ) ), Or( Not(GetVariableSystem.Exists('dht_f_parents')), Or( GetPlayer.HasTrait( GetTrait( 'hunchbacked' ) ), And( GetPlayer.GetPrimarySpouse.IsValid, GetPlayer.GetPrimarySpouse.HasTrait( GetTrait( 'hunchbacked' ) ) ) ) ) )]"
+
+						icon = {
+							size = { 36 36 }
+							datacontext = "[GetTrait( 'hunchbacked' )]"
+							datacontext = "[GetPlayer]"
+							texture = "[Trait.GetIcon(Character.Self)]"
+							using = tooltip_se
+							tooltipwidget = { using = character_trait_tooltip }
+						}
+						text_single = {
+							datacontext = "[GetTrait( 'hunchbacked' )]"
+							datacontext = "[GetPlayer]"
+							text = "[Trait.GetNameNoTooltipWithDefault( Character.Self )]"
+							max_width = 260
+							min_width = 260
+							elide = right
+							using = tooltip_se
+							tooltipwidget = { using = character_trait_tooltip }
+						}
+						button_checkbox = {
+							size = { 28 28 }
+							margin_left = 22
+							margin_right = 22
+							checked = "[GetPlayer.GetDynasty.MakeScope.Var('dht_on_hunchbacked').IsSet]"
+							onclick = "[GetScriptedGui('dht_toggle_hunchbacked').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+							tooltip = "dht_toggle_tt"
+							enabled = "[GetPlayer.GetDynasty.IsValid]"
+						}
+						button_checkbox = {
+							size = { 28 28 }
+							margin_left = 41
+							margin_right = 41
+							checked = "[GetPlayer.GetDynasty.MakeScope.Var('dht_np_hunchbacked').IsSet]"
+							onclick = "[GetScriptedGui('dht_toggle_np_hunchbacked').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+							tooltip = "dht_noparent_tt"
+							enabled = "[And( GetPlayer.GetDynasty.IsValid, GetPlayer.GetDynasty.MakeScope.Var('dht_on_hunchbacked').IsSet )]"
+						}
+						button_standard = {
+							size = { 28 28 }
+							raw_text = "-"
+							tooltip = "dht_rate_dec_tt"
+							onclick = "[GetScriptedGui('dht_rate_dec_hunchbacked').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+							enabled = "[GetPlayer.GetDynasty.MakeScope.Var('dht_on_hunchbacked').IsSet]"
+						}
+						text_single = {
+							min_width = 56
+							max_width = 56
+							align = center
+							visible = "[GetPlayer.GetDynasty.MakeScope.Var('dht_on_hunchbacked').IsSet]"
+							raw_text = "[GetPlayer.GetDynasty.MakeScope.Var('dht_rate_hunchbacked').GetValue]%"
+						}
+						text_single = {
+							min_width = 56
+							max_width = 56
+							align = center
+							default_format = "#weak"
+							text = "dht_rate_na"
+							visible = "[Not( GetPlayer.GetDynasty.MakeScope.Var('dht_on_hunchbacked').IsSet )]"
+						}
+						button_standard = {
+							size = { 28 28 }
+							raw_text = "+"
+							tooltip = "dht_rate_inc_tt"
+							onclick = "[GetScriptedGui('dht_rate_inc_hunchbacked').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+							enabled = "[GetPlayer.GetDynasty.MakeScope.Var('dht_on_hunchbacked').IsSet]"
+						}
+					}
+					hbox = {
+						name = "dht_row_infertile"
+						spacing = 8
+						ignoreinvisible = yes
+						visible = "[And( And( Or( And( Not(GetVariableSystem.Exists('dht_f_bonus')), Not(GetVariableSystem.Exists('dht_f_malus')) ), GetVariableSystem.Exists('dht_f_malus') ), Or( And( And( And( Not(GetVariableSystem.Exists('dht_c_beauty')), Not(GetVariableSystem.Exists('dht_c_intellect')) ), Not(GetVariableSystem.Exists('dht_c_physique')) ), Not(GetVariableSystem.Exists('dht_c_other')) ), GetVariableSystem.Exists('dht_c_other') ) ), Or( Not(GetVariableSystem.Exists('dht_f_parents')), Or( GetPlayer.HasTrait( GetTrait( 'infertile' ) ), And( GetPlayer.GetPrimarySpouse.IsValid, GetPlayer.GetPrimarySpouse.HasTrait( GetTrait( 'infertile' ) ) ) ) ) )]"
+
+						icon = {
+							size = { 36 36 }
+							datacontext = "[GetTrait( 'infertile' )]"
+							datacontext = "[GetPlayer]"
+							texture = "[Trait.GetIcon(Character.Self)]"
+							using = tooltip_se
+							tooltipwidget = { using = character_trait_tooltip }
+						}
+						text_single = {
+							datacontext = "[GetTrait( 'infertile' )]"
+							datacontext = "[GetPlayer]"
+							text = "[Trait.GetNameNoTooltipWithDefault( Character.Self )]"
+							max_width = 260
+							min_width = 260
+							elide = right
+							using = tooltip_se
+							tooltipwidget = { using = character_trait_tooltip }
+						}
+						button_checkbox = {
+							size = { 28 28 }
+							margin_left = 22
+							margin_right = 22
+							checked = "[GetPlayer.GetDynasty.MakeScope.Var('dht_on_infertile').IsSet]"
+							onclick = "[GetScriptedGui('dht_toggle_infertile').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+							tooltip = "dht_toggle_tt"
+							enabled = "[GetPlayer.GetDynasty.IsValid]"
+						}
+						button_checkbox = {
+							size = { 28 28 }
+							margin_left = 41
+							margin_right = 41
+							checked = "[GetPlayer.GetDynasty.MakeScope.Var('dht_np_infertile').IsSet]"
+							onclick = "[GetScriptedGui('dht_toggle_np_infertile').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+							tooltip = "dht_noparent_tt"
+							enabled = "[And( GetPlayer.GetDynasty.IsValid, GetPlayer.GetDynasty.MakeScope.Var('dht_on_infertile').IsSet )]"
+						}
+						button_standard = {
+							size = { 28 28 }
+							raw_text = "-"
+							tooltip = "dht_rate_dec_tt"
+							onclick = "[GetScriptedGui('dht_rate_dec_infertile').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+							enabled = "[GetPlayer.GetDynasty.MakeScope.Var('dht_on_infertile').IsSet]"
+						}
+						text_single = {
+							min_width = 56
+							max_width = 56
+							align = center
+							visible = "[GetPlayer.GetDynasty.MakeScope.Var('dht_on_infertile').IsSet]"
+							raw_text = "[GetPlayer.GetDynasty.MakeScope.Var('dht_rate_infertile').GetValue]%"
+						}
+						text_single = {
+							min_width = 56
+							max_width = 56
+							align = center
+							default_format = "#weak"
+							text = "dht_rate_na"
+							visible = "[Not( GetPlayer.GetDynasty.MakeScope.Var('dht_on_infertile').IsSet )]"
+						}
+						button_standard = {
+							size = { 28 28 }
+							raw_text = "+"
+							tooltip = "dht_rate_inc_tt"
+							onclick = "[GetScriptedGui('dht_rate_inc_infertile').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+							enabled = "[GetPlayer.GetDynasty.MakeScope.Var('dht_on_infertile').IsSet]"
+						}
+					}
+					hbox = {
+						name = "dht_row_intellect_bad_1"
+						spacing = 8
+						ignoreinvisible = yes
+						visible = "[And( And( Or( And( Not(GetVariableSystem.Exists('dht_f_bonus')), Not(GetVariableSystem.Exists('dht_f_malus')) ), GetVariableSystem.Exists('dht_f_malus') ), Or( And( And( And( Not(GetVariableSystem.Exists('dht_c_beauty')), Not(GetVariableSystem.Exists('dht_c_intellect')) ), Not(GetVariableSystem.Exists('dht_c_physique')) ), Not(GetVariableSystem.Exists('dht_c_other')) ), GetVariableSystem.Exists('dht_c_intellect') ) ), Or( Not(GetVariableSystem.Exists('dht_f_parents')), Or( GetPlayer.HasTrait( GetTrait( 'intellect_bad_1' ) ), And( GetPlayer.GetPrimarySpouse.IsValid, GetPlayer.GetPrimarySpouse.HasTrait( GetTrait( 'intellect_bad_1' ) ) ) ) ) )]"
+
+						icon = {
+							size = { 36 36 }
+							datacontext = "[GetTrait( 'intellect_bad_1' )]"
+							datacontext = "[GetPlayer]"
+							texture = "[Trait.GetIcon(Character.Self)]"
+							using = tooltip_se
+							tooltipwidget = { using = character_trait_tooltip }
+						}
+						text_single = {
+							datacontext = "[GetTrait( 'intellect_bad_1' )]"
+							datacontext = "[GetPlayer]"
+							text = "[Trait.GetNameNoTooltipWithDefault( Character.Self )]"
+							max_width = 260
+							min_width = 260
+							elide = right
+							using = tooltip_se
+							tooltipwidget = { using = character_trait_tooltip }
+						}
+						button_checkbox = {
+							size = { 28 28 }
+							margin_left = 22
+							margin_right = 22
+							checked = "[GetPlayer.GetDynasty.MakeScope.Var('dht_on_intellect_bad_1').IsSet]"
+							onclick = "[GetScriptedGui('dht_toggle_intellect_bad_1').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+							tooltip = "dht_toggle_tt"
+							enabled = "[GetPlayer.GetDynasty.IsValid]"
+						}
+						button_checkbox = {
+							size = { 28 28 }
+							margin_left = 41
+							margin_right = 41
+							checked = "[GetPlayer.GetDynasty.MakeScope.Var('dht_np_intellect_bad_1').IsSet]"
+							onclick = "[GetScriptedGui('dht_toggle_np_intellect_bad_1').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+							tooltip = "dht_noparent_tt"
+							enabled = "[And( GetPlayer.GetDynasty.IsValid, GetPlayer.GetDynasty.MakeScope.Var('dht_on_intellect_bad_1').IsSet )]"
+						}
+						button_standard = {
+							size = { 28 28 }
+							raw_text = "-"
+							tooltip = "dht_rate_dec_tt"
+							onclick = "[GetScriptedGui('dht_rate_dec_intellect_bad_1').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+							enabled = "[GetPlayer.GetDynasty.MakeScope.Var('dht_on_intellect_bad_1').IsSet]"
+						}
+						text_single = {
+							min_width = 56
+							max_width = 56
+							align = center
+							visible = "[GetPlayer.GetDynasty.MakeScope.Var('dht_on_intellect_bad_1').IsSet]"
+							raw_text = "[GetPlayer.GetDynasty.MakeScope.Var('dht_rate_intellect_bad_1').GetValue]%"
+						}
+						text_single = {
+							min_width = 56
+							max_width = 56
+							align = center
+							default_format = "#weak"
+							text = "dht_rate_na"
+							visible = "[Not( GetPlayer.GetDynasty.MakeScope.Var('dht_on_intellect_bad_1').IsSet )]"
+						}
+						button_standard = {
+							size = { 28 28 }
+							raw_text = "+"
+							tooltip = "dht_rate_inc_tt"
+							onclick = "[GetScriptedGui('dht_rate_inc_intellect_bad_1').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+							enabled = "[GetPlayer.GetDynasty.MakeScope.Var('dht_on_intellect_bad_1').IsSet]"
+						}
+					}
+					hbox = {
+						name = "dht_row_intellect_bad_2"
+						spacing = 8
+						ignoreinvisible = yes
+						visible = "[And( And( Or( And( Not(GetVariableSystem.Exists('dht_f_bonus')), Not(GetVariableSystem.Exists('dht_f_malus')) ), GetVariableSystem.Exists('dht_f_malus') ), Or( And( And( And( Not(GetVariableSystem.Exists('dht_c_beauty')), Not(GetVariableSystem.Exists('dht_c_intellect')) ), Not(GetVariableSystem.Exists('dht_c_physique')) ), Not(GetVariableSystem.Exists('dht_c_other')) ), GetVariableSystem.Exists('dht_c_intellect') ) ), Or( Not(GetVariableSystem.Exists('dht_f_parents')), Or( GetPlayer.HasTrait( GetTrait( 'intellect_bad_2' ) ), And( GetPlayer.GetPrimarySpouse.IsValid, GetPlayer.GetPrimarySpouse.HasTrait( GetTrait( 'intellect_bad_2' ) ) ) ) ) )]"
+
+						icon = {
+							size = { 36 36 }
+							datacontext = "[GetTrait( 'intellect_bad_2' )]"
+							datacontext = "[GetPlayer]"
+							texture = "[Trait.GetIcon(Character.Self)]"
+							using = tooltip_se
+							tooltipwidget = { using = character_trait_tooltip }
+						}
+						text_single = {
+							datacontext = "[GetTrait( 'intellect_bad_2' )]"
+							datacontext = "[GetPlayer]"
+							text = "[Trait.GetNameNoTooltipWithDefault( Character.Self )]"
+							max_width = 260
+							min_width = 260
+							elide = right
+							using = tooltip_se
+							tooltipwidget = { using = character_trait_tooltip }
+						}
+						button_checkbox = {
+							size = { 28 28 }
+							margin_left = 22
+							margin_right = 22
+							checked = "[GetPlayer.GetDynasty.MakeScope.Var('dht_on_intellect_bad_2').IsSet]"
+							onclick = "[GetScriptedGui('dht_toggle_intellect_bad_2').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+							tooltip = "dht_toggle_tt"
+							enabled = "[GetPlayer.GetDynasty.IsValid]"
+						}
+						button_checkbox = {
+							size = { 28 28 }
+							margin_left = 41
+							margin_right = 41
+							checked = "[GetPlayer.GetDynasty.MakeScope.Var('dht_np_intellect_bad_2').IsSet]"
+							onclick = "[GetScriptedGui('dht_toggle_np_intellect_bad_2').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+							tooltip = "dht_noparent_tt"
+							enabled = "[And( GetPlayer.GetDynasty.IsValid, GetPlayer.GetDynasty.MakeScope.Var('dht_on_intellect_bad_2').IsSet )]"
+						}
+						button_standard = {
+							size = { 28 28 }
+							raw_text = "-"
+							tooltip = "dht_rate_dec_tt"
+							onclick = "[GetScriptedGui('dht_rate_dec_intellect_bad_2').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+							enabled = "[GetPlayer.GetDynasty.MakeScope.Var('dht_on_intellect_bad_2').IsSet]"
+						}
+						text_single = {
+							min_width = 56
+							max_width = 56
+							align = center
+							visible = "[GetPlayer.GetDynasty.MakeScope.Var('dht_on_intellect_bad_2').IsSet]"
+							raw_text = "[GetPlayer.GetDynasty.MakeScope.Var('dht_rate_intellect_bad_2').GetValue]%"
+						}
+						text_single = {
+							min_width = 56
+							max_width = 56
+							align = center
+							default_format = "#weak"
+							text = "dht_rate_na"
+							visible = "[Not( GetPlayer.GetDynasty.MakeScope.Var('dht_on_intellect_bad_2').IsSet )]"
+						}
+						button_standard = {
+							size = { 28 28 }
+							raw_text = "+"
+							tooltip = "dht_rate_inc_tt"
+							onclick = "[GetScriptedGui('dht_rate_inc_intellect_bad_2').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+							enabled = "[GetPlayer.GetDynasty.MakeScope.Var('dht_on_intellect_bad_2').IsSet]"
+						}
+					}
+					hbox = {
+						name = "dht_row_intellect_bad_3"
+						spacing = 8
+						ignoreinvisible = yes
+						visible = "[And( And( Or( And( Not(GetVariableSystem.Exists('dht_f_bonus')), Not(GetVariableSystem.Exists('dht_f_malus')) ), GetVariableSystem.Exists('dht_f_malus') ), Or( And( And( And( Not(GetVariableSystem.Exists('dht_c_beauty')), Not(GetVariableSystem.Exists('dht_c_intellect')) ), Not(GetVariableSystem.Exists('dht_c_physique')) ), Not(GetVariableSystem.Exists('dht_c_other')) ), GetVariableSystem.Exists('dht_c_intellect') ) ), Or( Not(GetVariableSystem.Exists('dht_f_parents')), Or( GetPlayer.HasTrait( GetTrait( 'intellect_bad_3' ) ), And( GetPlayer.GetPrimarySpouse.IsValid, GetPlayer.GetPrimarySpouse.HasTrait( GetTrait( 'intellect_bad_3' ) ) ) ) ) )]"
+
+						icon = {
+							size = { 36 36 }
+							datacontext = "[GetTrait( 'intellect_bad_3' )]"
+							datacontext = "[GetPlayer]"
+							texture = "[Trait.GetIcon(Character.Self)]"
+							using = tooltip_se
+							tooltipwidget = { using = character_trait_tooltip }
+						}
+						text_single = {
+							datacontext = "[GetTrait( 'intellect_bad_3' )]"
+							datacontext = "[GetPlayer]"
+							text = "[Trait.GetNameNoTooltipWithDefault( Character.Self )]"
+							max_width = 260
+							min_width = 260
+							elide = right
+							using = tooltip_se
+							tooltipwidget = { using = character_trait_tooltip }
+						}
+						button_checkbox = {
+							size = { 28 28 }
+							margin_left = 22
+							margin_right = 22
+							checked = "[GetPlayer.GetDynasty.MakeScope.Var('dht_on_intellect_bad_3').IsSet]"
+							onclick = "[GetScriptedGui('dht_toggle_intellect_bad_3').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+							tooltip = "dht_toggle_tt"
+							enabled = "[GetPlayer.GetDynasty.IsValid]"
+						}
+						button_checkbox = {
+							size = { 28 28 }
+							margin_left = 41
+							margin_right = 41
+							checked = "[GetPlayer.GetDynasty.MakeScope.Var('dht_np_intellect_bad_3').IsSet]"
+							onclick = "[GetScriptedGui('dht_toggle_np_intellect_bad_3').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+							tooltip = "dht_noparent_tt"
+							enabled = "[And( GetPlayer.GetDynasty.IsValid, GetPlayer.GetDynasty.MakeScope.Var('dht_on_intellect_bad_3').IsSet )]"
+						}
+						button_standard = {
+							size = { 28 28 }
+							raw_text = "-"
+							tooltip = "dht_rate_dec_tt"
+							onclick = "[GetScriptedGui('dht_rate_dec_intellect_bad_3').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+							enabled = "[GetPlayer.GetDynasty.MakeScope.Var('dht_on_intellect_bad_3').IsSet]"
+						}
+						text_single = {
+							min_width = 56
+							max_width = 56
+							align = center
+							visible = "[GetPlayer.GetDynasty.MakeScope.Var('dht_on_intellect_bad_3').IsSet]"
+							raw_text = "[GetPlayer.GetDynasty.MakeScope.Var('dht_rate_intellect_bad_3').GetValue]%"
+						}
+						text_single = {
+							min_width = 56
+							max_width = 56
+							align = center
+							default_format = "#weak"
+							text = "dht_rate_na"
+							visible = "[Not( GetPlayer.GetDynasty.MakeScope.Var('dht_on_intellect_bad_3').IsSet )]"
+						}
+						button_standard = {
+							size = { 28 28 }
+							raw_text = "+"
+							tooltip = "dht_rate_inc_tt"
+							onclick = "[GetScriptedGui('dht_rate_inc_intellect_bad_3').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+							enabled = "[GetPlayer.GetDynasty.MakeScope.Var('dht_on_intellect_bad_3').IsSet]"
+						}
+					}
+					hbox = {
+						name = "dht_row_intellect_good_1"
+						spacing = 8
+						ignoreinvisible = yes
+						visible = "[And( And( Or( And( Not(GetVariableSystem.Exists('dht_f_bonus')), Not(GetVariableSystem.Exists('dht_f_malus')) ), GetVariableSystem.Exists('dht_f_bonus') ), Or( And( And( And( Not(GetVariableSystem.Exists('dht_c_beauty')), Not(GetVariableSystem.Exists('dht_c_intellect')) ), Not(GetVariableSystem.Exists('dht_c_physique')) ), Not(GetVariableSystem.Exists('dht_c_other')) ), GetVariableSystem.Exists('dht_c_intellect') ) ), Or( Not(GetVariableSystem.Exists('dht_f_parents')), Or( GetPlayer.HasTrait( GetTrait( 'intellect_good_1' ) ), And( GetPlayer.GetPrimarySpouse.IsValid, GetPlayer.GetPrimarySpouse.HasTrait( GetTrait( 'intellect_good_1' ) ) ) ) ) )]"
+
+						icon = {
+							size = { 36 36 }
+							datacontext = "[GetTrait( 'intellect_good_1' )]"
+							datacontext = "[GetPlayer]"
+							texture = "[Trait.GetIcon(Character.Self)]"
+							using = tooltip_se
+							tooltipwidget = { using = character_trait_tooltip }
+						}
+						text_single = {
+							datacontext = "[GetTrait( 'intellect_good_1' )]"
+							datacontext = "[GetPlayer]"
+							text = "[Trait.GetNameNoTooltipWithDefault( Character.Self )]"
+							max_width = 260
+							min_width = 260
+							elide = right
+							using = tooltip_se
+							tooltipwidget = { using = character_trait_tooltip }
+						}
+						button_checkbox = {
+							size = { 28 28 }
+							margin_left = 22
+							margin_right = 22
+							checked = "[GetPlayer.GetDynasty.MakeScope.Var('dht_on_intellect_good_1').IsSet]"
+							onclick = "[GetScriptedGui('dht_toggle_intellect_good_1').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+							tooltip = "dht_toggle_tt"
+							enabled = "[GetPlayer.GetDynasty.IsValid]"
+						}
+						button_checkbox = {
+							size = { 28 28 }
+							margin_left = 41
+							margin_right = 41
+							checked = "[GetPlayer.GetDynasty.MakeScope.Var('dht_np_intellect_good_1').IsSet]"
+							onclick = "[GetScriptedGui('dht_toggle_np_intellect_good_1').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+							tooltip = "dht_noparent_tt"
+							enabled = "[And( GetPlayer.GetDynasty.IsValid, GetPlayer.GetDynasty.MakeScope.Var('dht_on_intellect_good_1').IsSet )]"
+						}
+						button_standard = {
+							size = { 28 28 }
+							raw_text = "-"
+							tooltip = "dht_rate_dec_tt"
+							onclick = "[GetScriptedGui('dht_rate_dec_intellect_good_1').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+							enabled = "[GetPlayer.GetDynasty.MakeScope.Var('dht_on_intellect_good_1').IsSet]"
+						}
+						text_single = {
+							min_width = 56
+							max_width = 56
+							align = center
+							visible = "[GetPlayer.GetDynasty.MakeScope.Var('dht_on_intellect_good_1').IsSet]"
+							raw_text = "[GetPlayer.GetDynasty.MakeScope.Var('dht_rate_intellect_good_1').GetValue]%"
+						}
+						text_single = {
+							min_width = 56
+							max_width = 56
+							align = center
+							default_format = "#weak"
+							text = "dht_rate_na"
+							visible = "[Not( GetPlayer.GetDynasty.MakeScope.Var('dht_on_intellect_good_1').IsSet )]"
+						}
+						button_standard = {
+							size = { 28 28 }
+							raw_text = "+"
+							tooltip = "dht_rate_inc_tt"
+							onclick = "[GetScriptedGui('dht_rate_inc_intellect_good_1').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+							enabled = "[GetPlayer.GetDynasty.MakeScope.Var('dht_on_intellect_good_1').IsSet]"
+						}
+					}
+					hbox = {
+						name = "dht_row_intellect_good_2"
+						spacing = 8
+						ignoreinvisible = yes
+						visible = "[And( And( Or( And( Not(GetVariableSystem.Exists('dht_f_bonus')), Not(GetVariableSystem.Exists('dht_f_malus')) ), GetVariableSystem.Exists('dht_f_bonus') ), Or( And( And( And( Not(GetVariableSystem.Exists('dht_c_beauty')), Not(GetVariableSystem.Exists('dht_c_intellect')) ), Not(GetVariableSystem.Exists('dht_c_physique')) ), Not(GetVariableSystem.Exists('dht_c_other')) ), GetVariableSystem.Exists('dht_c_intellect') ) ), Or( Not(GetVariableSystem.Exists('dht_f_parents')), Or( GetPlayer.HasTrait( GetTrait( 'intellect_good_2' ) ), And( GetPlayer.GetPrimarySpouse.IsValid, GetPlayer.GetPrimarySpouse.HasTrait( GetTrait( 'intellect_good_2' ) ) ) ) ) )]"
+
+						icon = {
+							size = { 36 36 }
+							datacontext = "[GetTrait( 'intellect_good_2' )]"
+							datacontext = "[GetPlayer]"
+							texture = "[Trait.GetIcon(Character.Self)]"
+							using = tooltip_se
+							tooltipwidget = { using = character_trait_tooltip }
+						}
+						text_single = {
+							datacontext = "[GetTrait( 'intellect_good_2' )]"
+							datacontext = "[GetPlayer]"
+							text = "[Trait.GetNameNoTooltipWithDefault( Character.Self )]"
+							max_width = 260
+							min_width = 260
+							elide = right
+							using = tooltip_se
+							tooltipwidget = { using = character_trait_tooltip }
+						}
+						button_checkbox = {
+							size = { 28 28 }
+							margin_left = 22
+							margin_right = 22
+							checked = "[GetPlayer.GetDynasty.MakeScope.Var('dht_on_intellect_good_2').IsSet]"
+							onclick = "[GetScriptedGui('dht_toggle_intellect_good_2').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+							tooltip = "dht_toggle_tt"
+							enabled = "[GetPlayer.GetDynasty.IsValid]"
+						}
+						button_checkbox = {
+							size = { 28 28 }
+							margin_left = 41
+							margin_right = 41
+							checked = "[GetPlayer.GetDynasty.MakeScope.Var('dht_np_intellect_good_2').IsSet]"
+							onclick = "[GetScriptedGui('dht_toggle_np_intellect_good_2').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+							tooltip = "dht_noparent_tt"
+							enabled = "[And( GetPlayer.GetDynasty.IsValid, GetPlayer.GetDynasty.MakeScope.Var('dht_on_intellect_good_2').IsSet )]"
+						}
+						button_standard = {
+							size = { 28 28 }
+							raw_text = "-"
+							tooltip = "dht_rate_dec_tt"
+							onclick = "[GetScriptedGui('dht_rate_dec_intellect_good_2').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+							enabled = "[GetPlayer.GetDynasty.MakeScope.Var('dht_on_intellect_good_2').IsSet]"
+						}
+						text_single = {
+							min_width = 56
+							max_width = 56
+							align = center
+							visible = "[GetPlayer.GetDynasty.MakeScope.Var('dht_on_intellect_good_2').IsSet]"
+							raw_text = "[GetPlayer.GetDynasty.MakeScope.Var('dht_rate_intellect_good_2').GetValue]%"
+						}
+						text_single = {
+							min_width = 56
+							max_width = 56
+							align = center
+							default_format = "#weak"
+							text = "dht_rate_na"
+							visible = "[Not( GetPlayer.GetDynasty.MakeScope.Var('dht_on_intellect_good_2').IsSet )]"
+						}
+						button_standard = {
+							size = { 28 28 }
+							raw_text = "+"
+							tooltip = "dht_rate_inc_tt"
+							onclick = "[GetScriptedGui('dht_rate_inc_intellect_good_2').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+							enabled = "[GetPlayer.GetDynasty.MakeScope.Var('dht_on_intellect_good_2').IsSet]"
+						}
+					}
+					hbox = {
+						name = "dht_row_intellect_good_3"
+						spacing = 8
+						ignoreinvisible = yes
+						visible = "[And( And( Or( And( Not(GetVariableSystem.Exists('dht_f_bonus')), Not(GetVariableSystem.Exists('dht_f_malus')) ), GetVariableSystem.Exists('dht_f_bonus') ), Or( And( And( And( Not(GetVariableSystem.Exists('dht_c_beauty')), Not(GetVariableSystem.Exists('dht_c_intellect')) ), Not(GetVariableSystem.Exists('dht_c_physique')) ), Not(GetVariableSystem.Exists('dht_c_other')) ), GetVariableSystem.Exists('dht_c_intellect') ) ), Or( Not(GetVariableSystem.Exists('dht_f_parents')), Or( GetPlayer.HasTrait( GetTrait( 'intellect_good_3' ) ), And( GetPlayer.GetPrimarySpouse.IsValid, GetPlayer.GetPrimarySpouse.HasTrait( GetTrait( 'intellect_good_3' ) ) ) ) ) )]"
+
+						icon = {
+							size = { 36 36 }
+							datacontext = "[GetTrait( 'intellect_good_3' )]"
+							datacontext = "[GetPlayer]"
+							texture = "[Trait.GetIcon(Character.Self)]"
+							using = tooltip_se
+							tooltipwidget = { using = character_trait_tooltip }
+						}
+						text_single = {
+							datacontext = "[GetTrait( 'intellect_good_3' )]"
+							datacontext = "[GetPlayer]"
+							text = "[Trait.GetNameNoTooltipWithDefault( Character.Self )]"
+							max_width = 260
+							min_width = 260
+							elide = right
+							using = tooltip_se
+							tooltipwidget = { using = character_trait_tooltip }
+						}
+						button_checkbox = {
+							size = { 28 28 }
+							margin_left = 22
+							margin_right = 22
+							checked = "[GetPlayer.GetDynasty.MakeScope.Var('dht_on_intellect_good_3').IsSet]"
+							onclick = "[GetScriptedGui('dht_toggle_intellect_good_3').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+							tooltip = "dht_toggle_tt"
+							enabled = "[GetPlayer.GetDynasty.IsValid]"
+						}
+						button_checkbox = {
+							size = { 28 28 }
+							margin_left = 41
+							margin_right = 41
+							checked = "[GetPlayer.GetDynasty.MakeScope.Var('dht_np_intellect_good_3').IsSet]"
+							onclick = "[GetScriptedGui('dht_toggle_np_intellect_good_3').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+							tooltip = "dht_noparent_tt"
+							enabled = "[And( GetPlayer.GetDynasty.IsValid, GetPlayer.GetDynasty.MakeScope.Var('dht_on_intellect_good_3').IsSet )]"
+						}
+						button_standard = {
+							size = { 28 28 }
+							raw_text = "-"
+							tooltip = "dht_rate_dec_tt"
+							onclick = "[GetScriptedGui('dht_rate_dec_intellect_good_3').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+							enabled = "[GetPlayer.GetDynasty.MakeScope.Var('dht_on_intellect_good_3').IsSet]"
+						}
+						text_single = {
+							min_width = 56
+							max_width = 56
+							align = center
+							visible = "[GetPlayer.GetDynasty.MakeScope.Var('dht_on_intellect_good_3').IsSet]"
+							raw_text = "[GetPlayer.GetDynasty.MakeScope.Var('dht_rate_intellect_good_3').GetValue]%"
+						}
+						text_single = {
+							min_width = 56
+							max_width = 56
+							align = center
+							default_format = "#weak"
+							text = "dht_rate_na"
+							visible = "[Not( GetPlayer.GetDynasty.MakeScope.Var('dht_on_intellect_good_3').IsSet )]"
+						}
+						button_standard = {
+							size = { 28 28 }
+							raw_text = "+"
+							tooltip = "dht_rate_inc_tt"
+							onclick = "[GetScriptedGui('dht_rate_inc_intellect_good_3').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+							enabled = "[GetPlayer.GetDynasty.MakeScope.Var('dht_on_intellect_good_3').IsSet]"
+						}
+					}
+					hbox = {
+						name = "dht_row_lisping"
+						spacing = 8
+						ignoreinvisible = yes
+						visible = "[And( And( Or( And( Not(GetVariableSystem.Exists('dht_f_bonus')), Not(GetVariableSystem.Exists('dht_f_malus')) ), GetVariableSystem.Exists('dht_f_malus') ), Or( And( And( And( Not(GetVariableSystem.Exists('dht_c_beauty')), Not(GetVariableSystem.Exists('dht_c_intellect')) ), Not(GetVariableSystem.Exists('dht_c_physique')) ), Not(GetVariableSystem.Exists('dht_c_other')) ), GetVariableSystem.Exists('dht_c_other') ) ), Or( Not(GetVariableSystem.Exists('dht_f_parents')), Or( GetPlayer.HasTrait( GetTrait( 'lisping' ) ), And( GetPlayer.GetPrimarySpouse.IsValid, GetPlayer.GetPrimarySpouse.HasTrait( GetTrait( 'lisping' ) ) ) ) ) )]"
+
+						icon = {
+							size = { 36 36 }
+							datacontext = "[GetTrait( 'lisping' )]"
+							datacontext = "[GetPlayer]"
+							texture = "[Trait.GetIcon(Character.Self)]"
+							using = tooltip_se
+							tooltipwidget = { using = character_trait_tooltip }
+						}
+						text_single = {
+							datacontext = "[GetTrait( 'lisping' )]"
+							datacontext = "[GetPlayer]"
+							text = "[Trait.GetNameNoTooltipWithDefault( Character.Self )]"
+							max_width = 260
+							min_width = 260
+							elide = right
+							using = tooltip_se
+							tooltipwidget = { using = character_trait_tooltip }
+						}
+						button_checkbox = {
+							size = { 28 28 }
+							margin_left = 22
+							margin_right = 22
+							checked = "[GetPlayer.GetDynasty.MakeScope.Var('dht_on_lisping').IsSet]"
+							onclick = "[GetScriptedGui('dht_toggle_lisping').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+							tooltip = "dht_toggle_tt"
+							enabled = "[GetPlayer.GetDynasty.IsValid]"
+						}
+						button_checkbox = {
+							size = { 28 28 }
+							margin_left = 41
+							margin_right = 41
+							checked = "[GetPlayer.GetDynasty.MakeScope.Var('dht_np_lisping').IsSet]"
+							onclick = "[GetScriptedGui('dht_toggle_np_lisping').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+							tooltip = "dht_noparent_tt"
+							enabled = "[And( GetPlayer.GetDynasty.IsValid, GetPlayer.GetDynasty.MakeScope.Var('dht_on_lisping').IsSet )]"
+						}
+						button_standard = {
+							size = { 28 28 }
+							raw_text = "-"
+							tooltip = "dht_rate_dec_tt"
+							onclick = "[GetScriptedGui('dht_rate_dec_lisping').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+							enabled = "[GetPlayer.GetDynasty.MakeScope.Var('dht_on_lisping').IsSet]"
+						}
+						text_single = {
+							min_width = 56
+							max_width = 56
+							align = center
+							visible = "[GetPlayer.GetDynasty.MakeScope.Var('dht_on_lisping').IsSet]"
+							raw_text = "[GetPlayer.GetDynasty.MakeScope.Var('dht_rate_lisping').GetValue]%"
+						}
+						text_single = {
+							min_width = 56
+							max_width = 56
+							align = center
+							default_format = "#weak"
+							text = "dht_rate_na"
+							visible = "[Not( GetPlayer.GetDynasty.MakeScope.Var('dht_on_lisping').IsSet )]"
+						}
+						button_standard = {
+							size = { 28 28 }
+							raw_text = "+"
+							tooltip = "dht_rate_inc_tt"
+							onclick = "[GetScriptedGui('dht_rate_inc_lisping').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+							enabled = "[GetPlayer.GetDynasty.MakeScope.Var('dht_on_lisping').IsSet]"
+						}
+					}
+					hbox = {
+						name = "dht_row_lunatic_genetic"
+						spacing = 8
+						ignoreinvisible = yes
+						visible = "[And( And( Or( And( Not(GetVariableSystem.Exists('dht_f_bonus')), Not(GetVariableSystem.Exists('dht_f_malus')) ), GetVariableSystem.Exists('dht_f_malus') ), Or( And( And( And( Not(GetVariableSystem.Exists('dht_c_beauty')), Not(GetVariableSystem.Exists('dht_c_intellect')) ), Not(GetVariableSystem.Exists('dht_c_physique')) ), Not(GetVariableSystem.Exists('dht_c_other')) ), GetVariableSystem.Exists('dht_c_other') ) ), Or( Not(GetVariableSystem.Exists('dht_f_parents')), Or( GetPlayer.HasTrait( GetTrait( 'lunatic_genetic' ) ), And( GetPlayer.GetPrimarySpouse.IsValid, GetPlayer.GetPrimarySpouse.HasTrait( GetTrait( 'lunatic_genetic' ) ) ) ) ) )]"
+
+						icon = {
+							size = { 36 36 }
+							datacontext = "[GetTrait( 'lunatic_genetic' )]"
+							datacontext = "[GetPlayer]"
+							texture = "[Trait.GetIcon(Character.Self)]"
+							using = tooltip_se
+							tooltipwidget = { using = character_trait_tooltip }
+						}
+						text_single = {
+							datacontext = "[GetTrait( 'lunatic_genetic' )]"
+							datacontext = "[GetPlayer]"
+							text = "[Trait.GetNameNoTooltipWithDefault( Character.Self )]"
+							max_width = 260
+							min_width = 260
+							elide = right
+							using = tooltip_se
+							tooltipwidget = { using = character_trait_tooltip }
+						}
+						button_checkbox = {
+							size = { 28 28 }
+							margin_left = 22
+							margin_right = 22
+							checked = "[GetPlayer.GetDynasty.MakeScope.Var('dht_on_lunatic_genetic').IsSet]"
+							onclick = "[GetScriptedGui('dht_toggle_lunatic_genetic').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+							tooltip = "dht_toggle_tt"
+							enabled = "[GetPlayer.GetDynasty.IsValid]"
+						}
+						button_checkbox = {
+							size = { 28 28 }
+							margin_left = 41
+							margin_right = 41
+							checked = "[GetPlayer.GetDynasty.MakeScope.Var('dht_np_lunatic_genetic').IsSet]"
+							onclick = "[GetScriptedGui('dht_toggle_np_lunatic_genetic').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+							tooltip = "dht_noparent_tt"
+							enabled = "[And( GetPlayer.GetDynasty.IsValid, GetPlayer.GetDynasty.MakeScope.Var('dht_on_lunatic_genetic').IsSet )]"
+						}
+						button_standard = {
+							size = { 28 28 }
+							raw_text = "-"
+							tooltip = "dht_rate_dec_tt"
+							onclick = "[GetScriptedGui('dht_rate_dec_lunatic_genetic').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+							enabled = "[GetPlayer.GetDynasty.MakeScope.Var('dht_on_lunatic_genetic').IsSet]"
+						}
+						text_single = {
+							min_width = 56
+							max_width = 56
+							align = center
+							visible = "[GetPlayer.GetDynasty.MakeScope.Var('dht_on_lunatic_genetic').IsSet]"
+							raw_text = "[GetPlayer.GetDynasty.MakeScope.Var('dht_rate_lunatic_genetic').GetValue]%"
+						}
+						text_single = {
+							min_width = 56
+							max_width = 56
+							align = center
+							default_format = "#weak"
+							text = "dht_rate_na"
+							visible = "[Not( GetPlayer.GetDynasty.MakeScope.Var('dht_on_lunatic_genetic').IsSet )]"
+						}
+						button_standard = {
+							size = { 28 28 }
+							raw_text = "+"
+							tooltip = "dht_rate_inc_tt"
+							onclick = "[GetScriptedGui('dht_rate_inc_lunatic_genetic').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+							enabled = "[GetPlayer.GetDynasty.MakeScope.Var('dht_on_lunatic_genetic').IsSet]"
+						}
+					}
+					hbox = {
+						name = "dht_row_physique_bad_1"
+						spacing = 8
+						ignoreinvisible = yes
+						visible = "[And( And( Or( And( Not(GetVariableSystem.Exists('dht_f_bonus')), Not(GetVariableSystem.Exists('dht_f_malus')) ), GetVariableSystem.Exists('dht_f_malus') ), Or( And( And( And( Not(GetVariableSystem.Exists('dht_c_beauty')), Not(GetVariableSystem.Exists('dht_c_intellect')) ), Not(GetVariableSystem.Exists('dht_c_physique')) ), Not(GetVariableSystem.Exists('dht_c_other')) ), GetVariableSystem.Exists('dht_c_physique') ) ), Or( Not(GetVariableSystem.Exists('dht_f_parents')), Or( GetPlayer.HasTrait( GetTrait( 'physique_bad_1' ) ), And( GetPlayer.GetPrimarySpouse.IsValid, GetPlayer.GetPrimarySpouse.HasTrait( GetTrait( 'physique_bad_1' ) ) ) ) ) )]"
+
+						icon = {
+							size = { 36 36 }
+							datacontext = "[GetTrait( 'physique_bad_1' )]"
+							datacontext = "[GetPlayer]"
+							texture = "[Trait.GetIcon(Character.Self)]"
+							using = tooltip_se
+							tooltipwidget = { using = character_trait_tooltip }
+						}
+						text_single = {
+							datacontext = "[GetTrait( 'physique_bad_1' )]"
+							datacontext = "[GetPlayer]"
+							text = "[Trait.GetNameNoTooltipWithDefault( Character.Self )]"
+							max_width = 260
+							min_width = 260
+							elide = right
+							using = tooltip_se
+							tooltipwidget = { using = character_trait_tooltip }
+						}
+						button_checkbox = {
+							size = { 28 28 }
+							margin_left = 22
+							margin_right = 22
+							checked = "[GetPlayer.GetDynasty.MakeScope.Var('dht_on_physique_bad_1').IsSet]"
+							onclick = "[GetScriptedGui('dht_toggle_physique_bad_1').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+							tooltip = "dht_toggle_tt"
+							enabled = "[GetPlayer.GetDynasty.IsValid]"
+						}
+						button_checkbox = {
+							size = { 28 28 }
+							margin_left = 41
+							margin_right = 41
+							checked = "[GetPlayer.GetDynasty.MakeScope.Var('dht_np_physique_bad_1').IsSet]"
+							onclick = "[GetScriptedGui('dht_toggle_np_physique_bad_1').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+							tooltip = "dht_noparent_tt"
+							enabled = "[And( GetPlayer.GetDynasty.IsValid, GetPlayer.GetDynasty.MakeScope.Var('dht_on_physique_bad_1').IsSet )]"
+						}
+						button_standard = {
+							size = { 28 28 }
+							raw_text = "-"
+							tooltip = "dht_rate_dec_tt"
+							onclick = "[GetScriptedGui('dht_rate_dec_physique_bad_1').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+							enabled = "[GetPlayer.GetDynasty.MakeScope.Var('dht_on_physique_bad_1').IsSet]"
+						}
+						text_single = {
+							min_width = 56
+							max_width = 56
+							align = center
+							visible = "[GetPlayer.GetDynasty.MakeScope.Var('dht_on_physique_bad_1').IsSet]"
+							raw_text = "[GetPlayer.GetDynasty.MakeScope.Var('dht_rate_physique_bad_1').GetValue]%"
+						}
+						text_single = {
+							min_width = 56
+							max_width = 56
+							align = center
+							default_format = "#weak"
+							text = "dht_rate_na"
+							visible = "[Not( GetPlayer.GetDynasty.MakeScope.Var('dht_on_physique_bad_1').IsSet )]"
+						}
+						button_standard = {
+							size = { 28 28 }
+							raw_text = "+"
+							tooltip = "dht_rate_inc_tt"
+							onclick = "[GetScriptedGui('dht_rate_inc_physique_bad_1').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+							enabled = "[GetPlayer.GetDynasty.MakeScope.Var('dht_on_physique_bad_1').IsSet]"
+						}
+					}
+					hbox = {
+						name = "dht_row_physique_bad_2"
+						spacing = 8
+						ignoreinvisible = yes
+						visible = "[And( And( Or( And( Not(GetVariableSystem.Exists('dht_f_bonus')), Not(GetVariableSystem.Exists('dht_f_malus')) ), GetVariableSystem.Exists('dht_f_malus') ), Or( And( And( And( Not(GetVariableSystem.Exists('dht_c_beauty')), Not(GetVariableSystem.Exists('dht_c_intellect')) ), Not(GetVariableSystem.Exists('dht_c_physique')) ), Not(GetVariableSystem.Exists('dht_c_other')) ), GetVariableSystem.Exists('dht_c_physique') ) ), Or( Not(GetVariableSystem.Exists('dht_f_parents')), Or( GetPlayer.HasTrait( GetTrait( 'physique_bad_2' ) ), And( GetPlayer.GetPrimarySpouse.IsValid, GetPlayer.GetPrimarySpouse.HasTrait( GetTrait( 'physique_bad_2' ) ) ) ) ) )]"
+
+						icon = {
+							size = { 36 36 }
+							datacontext = "[GetTrait( 'physique_bad_2' )]"
+							datacontext = "[GetPlayer]"
+							texture = "[Trait.GetIcon(Character.Self)]"
+							using = tooltip_se
+							tooltipwidget = { using = character_trait_tooltip }
+						}
+						text_single = {
+							datacontext = "[GetTrait( 'physique_bad_2' )]"
+							datacontext = "[GetPlayer]"
+							text = "[Trait.GetNameNoTooltipWithDefault( Character.Self )]"
+							max_width = 260
+							min_width = 260
+							elide = right
+							using = tooltip_se
+							tooltipwidget = { using = character_trait_tooltip }
+						}
+						button_checkbox = {
+							size = { 28 28 }
+							margin_left = 22
+							margin_right = 22
+							checked = "[GetPlayer.GetDynasty.MakeScope.Var('dht_on_physique_bad_2').IsSet]"
+							onclick = "[GetScriptedGui('dht_toggle_physique_bad_2').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+							tooltip = "dht_toggle_tt"
+							enabled = "[GetPlayer.GetDynasty.IsValid]"
+						}
+						button_checkbox = {
+							size = { 28 28 }
+							margin_left = 41
+							margin_right = 41
+							checked = "[GetPlayer.GetDynasty.MakeScope.Var('dht_np_physique_bad_2').IsSet]"
+							onclick = "[GetScriptedGui('dht_toggle_np_physique_bad_2').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+							tooltip = "dht_noparent_tt"
+							enabled = "[And( GetPlayer.GetDynasty.IsValid, GetPlayer.GetDynasty.MakeScope.Var('dht_on_physique_bad_2').IsSet )]"
+						}
+						button_standard = {
+							size = { 28 28 }
+							raw_text = "-"
+							tooltip = "dht_rate_dec_tt"
+							onclick = "[GetScriptedGui('dht_rate_dec_physique_bad_2').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+							enabled = "[GetPlayer.GetDynasty.MakeScope.Var('dht_on_physique_bad_2').IsSet]"
+						}
+						text_single = {
+							min_width = 56
+							max_width = 56
+							align = center
+							visible = "[GetPlayer.GetDynasty.MakeScope.Var('dht_on_physique_bad_2').IsSet]"
+							raw_text = "[GetPlayer.GetDynasty.MakeScope.Var('dht_rate_physique_bad_2').GetValue]%"
+						}
+						text_single = {
+							min_width = 56
+							max_width = 56
+							align = center
+							default_format = "#weak"
+							text = "dht_rate_na"
+							visible = "[Not( GetPlayer.GetDynasty.MakeScope.Var('dht_on_physique_bad_2').IsSet )]"
+						}
+						button_standard = {
+							size = { 28 28 }
+							raw_text = "+"
+							tooltip = "dht_rate_inc_tt"
+							onclick = "[GetScriptedGui('dht_rate_inc_physique_bad_2').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+							enabled = "[GetPlayer.GetDynasty.MakeScope.Var('dht_on_physique_bad_2').IsSet]"
+						}
+					}
+					hbox = {
+						name = "dht_row_physique_bad_3"
+						spacing = 8
+						ignoreinvisible = yes
+						visible = "[And( And( Or( And( Not(GetVariableSystem.Exists('dht_f_bonus')), Not(GetVariableSystem.Exists('dht_f_malus')) ), GetVariableSystem.Exists('dht_f_malus') ), Or( And( And( And( Not(GetVariableSystem.Exists('dht_c_beauty')), Not(GetVariableSystem.Exists('dht_c_intellect')) ), Not(GetVariableSystem.Exists('dht_c_physique')) ), Not(GetVariableSystem.Exists('dht_c_other')) ), GetVariableSystem.Exists('dht_c_physique') ) ), Or( Not(GetVariableSystem.Exists('dht_f_parents')), Or( GetPlayer.HasTrait( GetTrait( 'physique_bad_3' ) ), And( GetPlayer.GetPrimarySpouse.IsValid, GetPlayer.GetPrimarySpouse.HasTrait( GetTrait( 'physique_bad_3' ) ) ) ) ) )]"
+
+						icon = {
+							size = { 36 36 }
+							datacontext = "[GetTrait( 'physique_bad_3' )]"
+							datacontext = "[GetPlayer]"
+							texture = "[Trait.GetIcon(Character.Self)]"
+							using = tooltip_se
+							tooltipwidget = { using = character_trait_tooltip }
+						}
+						text_single = {
+							datacontext = "[GetTrait( 'physique_bad_3' )]"
+							datacontext = "[GetPlayer]"
+							text = "[Trait.GetNameNoTooltipWithDefault( Character.Self )]"
+							max_width = 260
+							min_width = 260
+							elide = right
+							using = tooltip_se
+							tooltipwidget = { using = character_trait_tooltip }
+						}
+						button_checkbox = {
+							size = { 28 28 }
+							margin_left = 22
+							margin_right = 22
+							checked = "[GetPlayer.GetDynasty.MakeScope.Var('dht_on_physique_bad_3').IsSet]"
+							onclick = "[GetScriptedGui('dht_toggle_physique_bad_3').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+							tooltip = "dht_toggle_tt"
+							enabled = "[GetPlayer.GetDynasty.IsValid]"
+						}
+						button_checkbox = {
+							size = { 28 28 }
+							margin_left = 41
+							margin_right = 41
+							checked = "[GetPlayer.GetDynasty.MakeScope.Var('dht_np_physique_bad_3').IsSet]"
+							onclick = "[GetScriptedGui('dht_toggle_np_physique_bad_3').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+							tooltip = "dht_noparent_tt"
+							enabled = "[And( GetPlayer.GetDynasty.IsValid, GetPlayer.GetDynasty.MakeScope.Var('dht_on_physique_bad_3').IsSet )]"
+						}
+						button_standard = {
+							size = { 28 28 }
+							raw_text = "-"
+							tooltip = "dht_rate_dec_tt"
+							onclick = "[GetScriptedGui('dht_rate_dec_physique_bad_3').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+							enabled = "[GetPlayer.GetDynasty.MakeScope.Var('dht_on_physique_bad_3').IsSet]"
+						}
+						text_single = {
+							min_width = 56
+							max_width = 56
+							align = center
+							visible = "[GetPlayer.GetDynasty.MakeScope.Var('dht_on_physique_bad_3').IsSet]"
+							raw_text = "[GetPlayer.GetDynasty.MakeScope.Var('dht_rate_physique_bad_3').GetValue]%"
+						}
+						text_single = {
+							min_width = 56
+							max_width = 56
+							align = center
+							default_format = "#weak"
+							text = "dht_rate_na"
+							visible = "[Not( GetPlayer.GetDynasty.MakeScope.Var('dht_on_physique_bad_3').IsSet )]"
+						}
+						button_standard = {
+							size = { 28 28 }
+							raw_text = "+"
+							tooltip = "dht_rate_inc_tt"
+							onclick = "[GetScriptedGui('dht_rate_inc_physique_bad_3').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+							enabled = "[GetPlayer.GetDynasty.MakeScope.Var('dht_on_physique_bad_3').IsSet]"
+						}
+					}
+					hbox = {
+						name = "dht_row_physique_good_1"
+						spacing = 8
+						ignoreinvisible = yes
+						visible = "[And( And( Or( And( Not(GetVariableSystem.Exists('dht_f_bonus')), Not(GetVariableSystem.Exists('dht_f_malus')) ), GetVariableSystem.Exists('dht_f_bonus') ), Or( And( And( And( Not(GetVariableSystem.Exists('dht_c_beauty')), Not(GetVariableSystem.Exists('dht_c_intellect')) ), Not(GetVariableSystem.Exists('dht_c_physique')) ), Not(GetVariableSystem.Exists('dht_c_other')) ), GetVariableSystem.Exists('dht_c_physique') ) ), Or( Not(GetVariableSystem.Exists('dht_f_parents')), Or( GetPlayer.HasTrait( GetTrait( 'physique_good_1' ) ), And( GetPlayer.GetPrimarySpouse.IsValid, GetPlayer.GetPrimarySpouse.HasTrait( GetTrait( 'physique_good_1' ) ) ) ) ) )]"
+
+						icon = {
+							size = { 36 36 }
+							datacontext = "[GetTrait( 'physique_good_1' )]"
+							datacontext = "[GetPlayer]"
+							texture = "[Trait.GetIcon(Character.Self)]"
+							using = tooltip_se
+							tooltipwidget = { using = character_trait_tooltip }
+						}
+						text_single = {
+							datacontext = "[GetTrait( 'physique_good_1' )]"
+							datacontext = "[GetPlayer]"
+							text = "[Trait.GetNameNoTooltipWithDefault( Character.Self )]"
+							max_width = 260
+							min_width = 260
+							elide = right
+							using = tooltip_se
+							tooltipwidget = { using = character_trait_tooltip }
+						}
+						button_checkbox = {
+							size = { 28 28 }
+							margin_left = 22
+							margin_right = 22
+							checked = "[GetPlayer.GetDynasty.MakeScope.Var('dht_on_physique_good_1').IsSet]"
+							onclick = "[GetScriptedGui('dht_toggle_physique_good_1').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+							tooltip = "dht_toggle_tt"
+							enabled = "[GetPlayer.GetDynasty.IsValid]"
+						}
+						button_checkbox = {
+							size = { 28 28 }
+							margin_left = 41
+							margin_right = 41
+							checked = "[GetPlayer.GetDynasty.MakeScope.Var('dht_np_physique_good_1').IsSet]"
+							onclick = "[GetScriptedGui('dht_toggle_np_physique_good_1').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+							tooltip = "dht_noparent_tt"
+							enabled = "[And( GetPlayer.GetDynasty.IsValid, GetPlayer.GetDynasty.MakeScope.Var('dht_on_physique_good_1').IsSet )]"
+						}
+						button_standard = {
+							size = { 28 28 }
+							raw_text = "-"
+							tooltip = "dht_rate_dec_tt"
+							onclick = "[GetScriptedGui('dht_rate_dec_physique_good_1').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+							enabled = "[GetPlayer.GetDynasty.MakeScope.Var('dht_on_physique_good_1').IsSet]"
+						}
+						text_single = {
+							min_width = 56
+							max_width = 56
+							align = center
+							visible = "[GetPlayer.GetDynasty.MakeScope.Var('dht_on_physique_good_1').IsSet]"
+							raw_text = "[GetPlayer.GetDynasty.MakeScope.Var('dht_rate_physique_good_1').GetValue]%"
+						}
+						text_single = {
+							min_width = 56
+							max_width = 56
+							align = center
+							default_format = "#weak"
+							text = "dht_rate_na"
+							visible = "[Not( GetPlayer.GetDynasty.MakeScope.Var('dht_on_physique_good_1').IsSet )]"
+						}
+						button_standard = {
+							size = { 28 28 }
+							raw_text = "+"
+							tooltip = "dht_rate_inc_tt"
+							onclick = "[GetScriptedGui('dht_rate_inc_physique_good_1').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+							enabled = "[GetPlayer.GetDynasty.MakeScope.Var('dht_on_physique_good_1').IsSet]"
+						}
+					}
+					hbox = {
+						name = "dht_row_physique_good_2"
+						spacing = 8
+						ignoreinvisible = yes
+						visible = "[And( And( Or( And( Not(GetVariableSystem.Exists('dht_f_bonus')), Not(GetVariableSystem.Exists('dht_f_malus')) ), GetVariableSystem.Exists('dht_f_bonus') ), Or( And( And( And( Not(GetVariableSystem.Exists('dht_c_beauty')), Not(GetVariableSystem.Exists('dht_c_intellect')) ), Not(GetVariableSystem.Exists('dht_c_physique')) ), Not(GetVariableSystem.Exists('dht_c_other')) ), GetVariableSystem.Exists('dht_c_physique') ) ), Or( Not(GetVariableSystem.Exists('dht_f_parents')), Or( GetPlayer.HasTrait( GetTrait( 'physique_good_2' ) ), And( GetPlayer.GetPrimarySpouse.IsValid, GetPlayer.GetPrimarySpouse.HasTrait( GetTrait( 'physique_good_2' ) ) ) ) ) )]"
+
+						icon = {
+							size = { 36 36 }
+							datacontext = "[GetTrait( 'physique_good_2' )]"
+							datacontext = "[GetPlayer]"
+							texture = "[Trait.GetIcon(Character.Self)]"
+							using = tooltip_se
+							tooltipwidget = { using = character_trait_tooltip }
+						}
+						text_single = {
+							datacontext = "[GetTrait( 'physique_good_2' )]"
+							datacontext = "[GetPlayer]"
+							text = "[Trait.GetNameNoTooltipWithDefault( Character.Self )]"
+							max_width = 260
+							min_width = 260
+							elide = right
+							using = tooltip_se
+							tooltipwidget = { using = character_trait_tooltip }
+						}
+						button_checkbox = {
+							size = { 28 28 }
+							margin_left = 22
+							margin_right = 22
+							checked = "[GetPlayer.GetDynasty.MakeScope.Var('dht_on_physique_good_2').IsSet]"
+							onclick = "[GetScriptedGui('dht_toggle_physique_good_2').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+							tooltip = "dht_toggle_tt"
+							enabled = "[GetPlayer.GetDynasty.IsValid]"
+						}
+						button_checkbox = {
+							size = { 28 28 }
+							margin_left = 41
+							margin_right = 41
+							checked = "[GetPlayer.GetDynasty.MakeScope.Var('dht_np_physique_good_2').IsSet]"
+							onclick = "[GetScriptedGui('dht_toggle_np_physique_good_2').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+							tooltip = "dht_noparent_tt"
+							enabled = "[And( GetPlayer.GetDynasty.IsValid, GetPlayer.GetDynasty.MakeScope.Var('dht_on_physique_good_2').IsSet )]"
+						}
+						button_standard = {
+							size = { 28 28 }
+							raw_text = "-"
+							tooltip = "dht_rate_dec_tt"
+							onclick = "[GetScriptedGui('dht_rate_dec_physique_good_2').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+							enabled = "[GetPlayer.GetDynasty.MakeScope.Var('dht_on_physique_good_2').IsSet]"
+						}
+						text_single = {
+							min_width = 56
+							max_width = 56
+							align = center
+							visible = "[GetPlayer.GetDynasty.MakeScope.Var('dht_on_physique_good_2').IsSet]"
+							raw_text = "[GetPlayer.GetDynasty.MakeScope.Var('dht_rate_physique_good_2').GetValue]%"
+						}
+						text_single = {
+							min_width = 56
+							max_width = 56
+							align = center
+							default_format = "#weak"
+							text = "dht_rate_na"
+							visible = "[Not( GetPlayer.GetDynasty.MakeScope.Var('dht_on_physique_good_2').IsSet )]"
+						}
+						button_standard = {
+							size = { 28 28 }
+							raw_text = "+"
+							tooltip = "dht_rate_inc_tt"
+							onclick = "[GetScriptedGui('dht_rate_inc_physique_good_2').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+							enabled = "[GetPlayer.GetDynasty.MakeScope.Var('dht_on_physique_good_2').IsSet]"
+						}
+					}
+					hbox = {
+						name = "dht_row_physique_good_3"
+						spacing = 8
+						ignoreinvisible = yes
+						visible = "[And( And( Or( And( Not(GetVariableSystem.Exists('dht_f_bonus')), Not(GetVariableSystem.Exists('dht_f_malus')) ), GetVariableSystem.Exists('dht_f_bonus') ), Or( And( And( And( Not(GetVariableSystem.Exists('dht_c_beauty')), Not(GetVariableSystem.Exists('dht_c_intellect')) ), Not(GetVariableSystem.Exists('dht_c_physique')) ), Not(GetVariableSystem.Exists('dht_c_other')) ), GetVariableSystem.Exists('dht_c_physique') ) ), Or( Not(GetVariableSystem.Exists('dht_f_parents')), Or( GetPlayer.HasTrait( GetTrait( 'physique_good_3' ) ), And( GetPlayer.GetPrimarySpouse.IsValid, GetPlayer.GetPrimarySpouse.HasTrait( GetTrait( 'physique_good_3' ) ) ) ) ) )]"
+
+						icon = {
+							size = { 36 36 }
+							datacontext = "[GetTrait( 'physique_good_3' )]"
+							datacontext = "[GetPlayer]"
+							texture = "[Trait.GetIcon(Character.Self)]"
+							using = tooltip_se
+							tooltipwidget = { using = character_trait_tooltip }
+						}
+						text_single = {
+							datacontext = "[GetTrait( 'physique_good_3' )]"
+							datacontext = "[GetPlayer]"
+							text = "[Trait.GetNameNoTooltipWithDefault( Character.Self )]"
+							max_width = 260
+							min_width = 260
+							elide = right
+							using = tooltip_se
+							tooltipwidget = { using = character_trait_tooltip }
+						}
+						button_checkbox = {
+							size = { 28 28 }
+							margin_left = 22
+							margin_right = 22
+							checked = "[GetPlayer.GetDynasty.MakeScope.Var('dht_on_physique_good_3').IsSet]"
+							onclick = "[GetScriptedGui('dht_toggle_physique_good_3').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+							tooltip = "dht_toggle_tt"
+							enabled = "[GetPlayer.GetDynasty.IsValid]"
+						}
+						button_checkbox = {
+							size = { 28 28 }
+							margin_left = 41
+							margin_right = 41
+							checked = "[GetPlayer.GetDynasty.MakeScope.Var('dht_np_physique_good_3').IsSet]"
+							onclick = "[GetScriptedGui('dht_toggle_np_physique_good_3').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+							tooltip = "dht_noparent_tt"
+							enabled = "[And( GetPlayer.GetDynasty.IsValid, GetPlayer.GetDynasty.MakeScope.Var('dht_on_physique_good_3').IsSet )]"
+						}
+						button_standard = {
+							size = { 28 28 }
+							raw_text = "-"
+							tooltip = "dht_rate_dec_tt"
+							onclick = "[GetScriptedGui('dht_rate_dec_physique_good_3').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+							enabled = "[GetPlayer.GetDynasty.MakeScope.Var('dht_on_physique_good_3').IsSet]"
+						}
+						text_single = {
+							min_width = 56
+							max_width = 56
+							align = center
+							visible = "[GetPlayer.GetDynasty.MakeScope.Var('dht_on_physique_good_3').IsSet]"
+							raw_text = "[GetPlayer.GetDynasty.MakeScope.Var('dht_rate_physique_good_3').GetValue]%"
+						}
+						text_single = {
+							min_width = 56
+							max_width = 56
+							align = center
+							default_format = "#weak"
+							text = "dht_rate_na"
+							visible = "[Not( GetPlayer.GetDynasty.MakeScope.Var('dht_on_physique_good_3').IsSet )]"
+						}
+						button_standard = {
+							size = { 28 28 }
+							raw_text = "+"
+							tooltip = "dht_rate_inc_tt"
+							onclick = "[GetScriptedGui('dht_rate_inc_physique_good_3').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+							enabled = "[GetPlayer.GetDynasty.MakeScope.Var('dht_on_physique_good_3').IsSet]"
+						}
+					}
+					hbox = {
+						name = "dht_row_possessed_genetic"
+						spacing = 8
+						ignoreinvisible = yes
+						visible = "[And( And( Or( And( Not(GetVariableSystem.Exists('dht_f_bonus')), Not(GetVariableSystem.Exists('dht_f_malus')) ), GetVariableSystem.Exists('dht_f_malus') ), Or( And( And( And( Not(GetVariableSystem.Exists('dht_c_beauty')), Not(GetVariableSystem.Exists('dht_c_intellect')) ), Not(GetVariableSystem.Exists('dht_c_physique')) ), Not(GetVariableSystem.Exists('dht_c_other')) ), GetVariableSystem.Exists('dht_c_other') ) ), Or( Not(GetVariableSystem.Exists('dht_f_parents')), Or( GetPlayer.HasTrait( GetTrait( 'possessed_genetic' ) ), And( GetPlayer.GetPrimarySpouse.IsValid, GetPlayer.GetPrimarySpouse.HasTrait( GetTrait( 'possessed_genetic' ) ) ) ) ) )]"
+
+						icon = {
+							size = { 36 36 }
+							datacontext = "[GetTrait( 'possessed_genetic' )]"
+							datacontext = "[GetPlayer]"
+							texture = "[Trait.GetIcon(Character.Self)]"
+							using = tooltip_se
+							tooltipwidget = { using = character_trait_tooltip }
+						}
+						text_single = {
+							datacontext = "[GetTrait( 'possessed_genetic' )]"
+							datacontext = "[GetPlayer]"
+							text = "[Trait.GetNameNoTooltipWithDefault( Character.Self )]"
+							max_width = 260
+							min_width = 260
+							elide = right
+							using = tooltip_se
+							tooltipwidget = { using = character_trait_tooltip }
+						}
+						button_checkbox = {
+							size = { 28 28 }
+							margin_left = 22
+							margin_right = 22
+							checked = "[GetPlayer.GetDynasty.MakeScope.Var('dht_on_possessed_genetic').IsSet]"
+							onclick = "[GetScriptedGui('dht_toggle_possessed_genetic').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+							tooltip = "dht_toggle_tt"
+							enabled = "[GetPlayer.GetDynasty.IsValid]"
+						}
+						button_checkbox = {
+							size = { 28 28 }
+							margin_left = 41
+							margin_right = 41
+							checked = "[GetPlayer.GetDynasty.MakeScope.Var('dht_np_possessed_genetic').IsSet]"
+							onclick = "[GetScriptedGui('dht_toggle_np_possessed_genetic').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+							tooltip = "dht_noparent_tt"
+							enabled = "[And( GetPlayer.GetDynasty.IsValid, GetPlayer.GetDynasty.MakeScope.Var('dht_on_possessed_genetic').IsSet )]"
+						}
+						button_standard = {
+							size = { 28 28 }
+							raw_text = "-"
+							tooltip = "dht_rate_dec_tt"
+							onclick = "[GetScriptedGui('dht_rate_dec_possessed_genetic').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+							enabled = "[GetPlayer.GetDynasty.MakeScope.Var('dht_on_possessed_genetic').IsSet]"
+						}
+						text_single = {
+							min_width = 56
+							max_width = 56
+							align = center
+							visible = "[GetPlayer.GetDynasty.MakeScope.Var('dht_on_possessed_genetic').IsSet]"
+							raw_text = "[GetPlayer.GetDynasty.MakeScope.Var('dht_rate_possessed_genetic').GetValue]%"
+						}
+						text_single = {
+							min_width = 56
+							max_width = 56
+							align = center
+							default_format = "#weak"
+							text = "dht_rate_na"
+							visible = "[Not( GetPlayer.GetDynasty.MakeScope.Var('dht_on_possessed_genetic').IsSet )]"
+						}
+						button_standard = {
+							size = { 28 28 }
+							raw_text = "+"
+							tooltip = "dht_rate_inc_tt"
+							onclick = "[GetScriptedGui('dht_rate_inc_possessed_genetic').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+							enabled = "[GetPlayer.GetDynasty.MakeScope.Var('dht_on_possessed_genetic').IsSet]"
+						}
+					}
+					hbox = {
+						name = "dht_row_scaly"
+						spacing = 8
+						ignoreinvisible = yes
+						visible = "[And( And( Or( And( Not(GetVariableSystem.Exists('dht_f_bonus')), Not(GetVariableSystem.Exists('dht_f_malus')) ), GetVariableSystem.Exists('dht_f_malus') ), Or( And( And( And( Not(GetVariableSystem.Exists('dht_c_beauty')), Not(GetVariableSystem.Exists('dht_c_intellect')) ), Not(GetVariableSystem.Exists('dht_c_physique')) ), Not(GetVariableSystem.Exists('dht_c_other')) ), GetVariableSystem.Exists('dht_c_other') ) ), Or( Not(GetVariableSystem.Exists('dht_f_parents')), Or( GetPlayer.HasTrait( GetTrait( 'scaly' ) ), And( GetPlayer.GetPrimarySpouse.IsValid, GetPlayer.GetPrimarySpouse.HasTrait( GetTrait( 'scaly' ) ) ) ) ) )]"
+
+						icon = {
+							size = { 36 36 }
+							datacontext = "[GetTrait( 'scaly' )]"
+							datacontext = "[GetPlayer]"
+							texture = "[Trait.GetIcon(Character.Self)]"
+							using = tooltip_se
+							tooltipwidget = { using = character_trait_tooltip }
+						}
+						text_single = {
+							datacontext = "[GetTrait( 'scaly' )]"
+							datacontext = "[GetPlayer]"
+							text = "[Trait.GetNameNoTooltipWithDefault( Character.Self )]"
+							max_width = 260
+							min_width = 260
+							elide = right
+							using = tooltip_se
+							tooltipwidget = { using = character_trait_tooltip }
+						}
+						button_checkbox = {
+							size = { 28 28 }
+							margin_left = 22
+							margin_right = 22
+							checked = "[GetPlayer.GetDynasty.MakeScope.Var('dht_on_scaly').IsSet]"
+							onclick = "[GetScriptedGui('dht_toggle_scaly').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+							tooltip = "dht_toggle_tt"
+							enabled = "[GetPlayer.GetDynasty.IsValid]"
+						}
+						button_checkbox = {
+							size = { 28 28 }
+							margin_left = 41
+							margin_right = 41
+							checked = "[GetPlayer.GetDynasty.MakeScope.Var('dht_np_scaly').IsSet]"
+							onclick = "[GetScriptedGui('dht_toggle_np_scaly').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+							tooltip = "dht_noparent_tt"
+							enabled = "[And( GetPlayer.GetDynasty.IsValid, GetPlayer.GetDynasty.MakeScope.Var('dht_on_scaly').IsSet )]"
+						}
+						button_standard = {
+							size = { 28 28 }
+							raw_text = "-"
+							tooltip = "dht_rate_dec_tt"
+							onclick = "[GetScriptedGui('dht_rate_dec_scaly').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+							enabled = "[GetPlayer.GetDynasty.MakeScope.Var('dht_on_scaly').IsSet]"
+						}
+						text_single = {
+							min_width = 56
+							max_width = 56
+							align = center
+							visible = "[GetPlayer.GetDynasty.MakeScope.Var('dht_on_scaly').IsSet]"
+							raw_text = "[GetPlayer.GetDynasty.MakeScope.Var('dht_rate_scaly').GetValue]%"
+						}
+						text_single = {
+							min_width = 56
+							max_width = 56
+							align = center
+							default_format = "#weak"
+							text = "dht_rate_na"
+							visible = "[Not( GetPlayer.GetDynasty.MakeScope.Var('dht_on_scaly').IsSet )]"
+						}
+						button_standard = {
+							size = { 28 28 }
+							raw_text = "+"
+							tooltip = "dht_rate_inc_tt"
+							onclick = "[GetScriptedGui('dht_rate_inc_scaly').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+							enabled = "[GetPlayer.GetDynasty.MakeScope.Var('dht_on_scaly').IsSet]"
+						}
+					}
+					hbox = {
+						name = "dht_row_spindly"
+						spacing = 8
+						ignoreinvisible = yes
+						visible = "[And( And( Or( And( Not(GetVariableSystem.Exists('dht_f_bonus')), Not(GetVariableSystem.Exists('dht_f_malus')) ), GetVariableSystem.Exists('dht_f_malus') ), Or( And( And( And( Not(GetVariableSystem.Exists('dht_c_beauty')), Not(GetVariableSystem.Exists('dht_c_intellect')) ), Not(GetVariableSystem.Exists('dht_c_physique')) ), Not(GetVariableSystem.Exists('dht_c_other')) ), GetVariableSystem.Exists('dht_c_other') ) ), Or( Not(GetVariableSystem.Exists('dht_f_parents')), Or( GetPlayer.HasTrait( GetTrait( 'spindly' ) ), And( GetPlayer.GetPrimarySpouse.IsValid, GetPlayer.GetPrimarySpouse.HasTrait( GetTrait( 'spindly' ) ) ) ) ) )]"
+
+						icon = {
+							size = { 36 36 }
+							datacontext = "[GetTrait( 'spindly' )]"
+							datacontext = "[GetPlayer]"
+							texture = "[Trait.GetIcon(Character.Self)]"
+							using = tooltip_se
+							tooltipwidget = { using = character_trait_tooltip }
+						}
+						text_single = {
+							datacontext = "[GetTrait( 'spindly' )]"
+							datacontext = "[GetPlayer]"
+							text = "[Trait.GetNameNoTooltipWithDefault( Character.Self )]"
+							max_width = 260
+							min_width = 260
+							elide = right
+							using = tooltip_se
+							tooltipwidget = { using = character_trait_tooltip }
+						}
+						button_checkbox = {
+							size = { 28 28 }
+							margin_left = 22
+							margin_right = 22
+							checked = "[GetPlayer.GetDynasty.MakeScope.Var('dht_on_spindly').IsSet]"
+							onclick = "[GetScriptedGui('dht_toggle_spindly').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+							tooltip = "dht_toggle_tt"
+							enabled = "[GetPlayer.GetDynasty.IsValid]"
+						}
+						button_checkbox = {
+							size = { 28 28 }
+							margin_left = 41
+							margin_right = 41
+							checked = "[GetPlayer.GetDynasty.MakeScope.Var('dht_np_spindly').IsSet]"
+							onclick = "[GetScriptedGui('dht_toggle_np_spindly').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+							tooltip = "dht_noparent_tt"
+							enabled = "[And( GetPlayer.GetDynasty.IsValid, GetPlayer.GetDynasty.MakeScope.Var('dht_on_spindly').IsSet )]"
+						}
+						button_standard = {
+							size = { 28 28 }
+							raw_text = "-"
+							tooltip = "dht_rate_dec_tt"
+							onclick = "[GetScriptedGui('dht_rate_dec_spindly').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+							enabled = "[GetPlayer.GetDynasty.MakeScope.Var('dht_on_spindly').IsSet]"
+						}
+						text_single = {
+							min_width = 56
+							max_width = 56
+							align = center
+							visible = "[GetPlayer.GetDynasty.MakeScope.Var('dht_on_spindly').IsSet]"
+							raw_text = "[GetPlayer.GetDynasty.MakeScope.Var('dht_rate_spindly').GetValue]%"
+						}
+						text_single = {
+							min_width = 56
+							max_width = 56
+							align = center
+							default_format = "#weak"
+							text = "dht_rate_na"
+							visible = "[Not( GetPlayer.GetDynasty.MakeScope.Var('dht_on_spindly').IsSet )]"
+						}
+						button_standard = {
+							size = { 28 28 }
+							raw_text = "+"
+							tooltip = "dht_rate_inc_tt"
+							onclick = "[GetScriptedGui('dht_rate_inc_spindly').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+							enabled = "[GetPlayer.GetDynasty.MakeScope.Var('dht_on_spindly').IsSet]"
+						}
+					}
+					hbox = {
+						name = "dht_row_stuttering"
+						spacing = 8
+						ignoreinvisible = yes
+						visible = "[And( And( Or( And( Not(GetVariableSystem.Exists('dht_f_bonus')), Not(GetVariableSystem.Exists('dht_f_malus')) ), GetVariableSystem.Exists('dht_f_malus') ), Or( And( And( And( Not(GetVariableSystem.Exists('dht_c_beauty')), Not(GetVariableSystem.Exists('dht_c_intellect')) ), Not(GetVariableSystem.Exists('dht_c_physique')) ), Not(GetVariableSystem.Exists('dht_c_other')) ), GetVariableSystem.Exists('dht_c_other') ) ), Or( Not(GetVariableSystem.Exists('dht_f_parents')), Or( GetPlayer.HasTrait( GetTrait( 'stuttering' ) ), And( GetPlayer.GetPrimarySpouse.IsValid, GetPlayer.GetPrimarySpouse.HasTrait( GetTrait( 'stuttering' ) ) ) ) ) )]"
+
+						icon = {
+							size = { 36 36 }
+							datacontext = "[GetTrait( 'stuttering' )]"
+							datacontext = "[GetPlayer]"
+							texture = "[Trait.GetIcon(Character.Self)]"
+							using = tooltip_se
+							tooltipwidget = { using = character_trait_tooltip }
+						}
+						text_single = {
+							datacontext = "[GetTrait( 'stuttering' )]"
+							datacontext = "[GetPlayer]"
+							text = "[Trait.GetNameNoTooltipWithDefault( Character.Self )]"
+							max_width = 260
+							min_width = 260
+							elide = right
+							using = tooltip_se
+							tooltipwidget = { using = character_trait_tooltip }
+						}
+						button_checkbox = {
+							size = { 28 28 }
+							margin_left = 22
+							margin_right = 22
+							checked = "[GetPlayer.GetDynasty.MakeScope.Var('dht_on_stuttering').IsSet]"
+							onclick = "[GetScriptedGui('dht_toggle_stuttering').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+							tooltip = "dht_toggle_tt"
+							enabled = "[GetPlayer.GetDynasty.IsValid]"
+						}
+						button_checkbox = {
+							size = { 28 28 }
+							margin_left = 41
+							margin_right = 41
+							checked = "[GetPlayer.GetDynasty.MakeScope.Var('dht_np_stuttering').IsSet]"
+							onclick = "[GetScriptedGui('dht_toggle_np_stuttering').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+							tooltip = "dht_noparent_tt"
+							enabled = "[And( GetPlayer.GetDynasty.IsValid, GetPlayer.GetDynasty.MakeScope.Var('dht_on_stuttering').IsSet )]"
+						}
+						button_standard = {
+							size = { 28 28 }
+							raw_text = "-"
+							tooltip = "dht_rate_dec_tt"
+							onclick = "[GetScriptedGui('dht_rate_dec_stuttering').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+							enabled = "[GetPlayer.GetDynasty.MakeScope.Var('dht_on_stuttering').IsSet]"
+						}
+						text_single = {
+							min_width = 56
+							max_width = 56
+							align = center
+							visible = "[GetPlayer.GetDynasty.MakeScope.Var('dht_on_stuttering').IsSet]"
+							raw_text = "[GetPlayer.GetDynasty.MakeScope.Var('dht_rate_stuttering').GetValue]%"
+						}
+						text_single = {
+							min_width = 56
+							max_width = 56
+							align = center
+							default_format = "#weak"
+							text = "dht_rate_na"
+							visible = "[Not( GetPlayer.GetDynasty.MakeScope.Var('dht_on_stuttering').IsSet )]"
+						}
+						button_standard = {
+							size = { 28 28 }
+							raw_text = "+"
+							tooltip = "dht_rate_inc_tt"
+							onclick = "[GetScriptedGui('dht_rate_inc_stuttering').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+							enabled = "[GetPlayer.GetDynasty.MakeScope.Var('dht_on_stuttering').IsSet]"
+						}
+					}
+					hbox = {
+						name = "dht_row_wheezing"
+						spacing = 8
+						ignoreinvisible = yes
+						visible = "[And( And( Or( And( Not(GetVariableSystem.Exists('dht_f_bonus')), Not(GetVariableSystem.Exists('dht_f_malus')) ), GetVariableSystem.Exists('dht_f_malus') ), Or( And( And( And( Not(GetVariableSystem.Exists('dht_c_beauty')), Not(GetVariableSystem.Exists('dht_c_intellect')) ), Not(GetVariableSystem.Exists('dht_c_physique')) ), Not(GetVariableSystem.Exists('dht_c_other')) ), GetVariableSystem.Exists('dht_c_other') ) ), Or( Not(GetVariableSystem.Exists('dht_f_parents')), Or( GetPlayer.HasTrait( GetTrait( 'wheezing' ) ), And( GetPlayer.GetPrimarySpouse.IsValid, GetPlayer.GetPrimarySpouse.HasTrait( GetTrait( 'wheezing' ) ) ) ) ) )]"
+
+						icon = {
+							size = { 36 36 }
+							datacontext = "[GetTrait( 'wheezing' )]"
+							datacontext = "[GetPlayer]"
+							texture = "[Trait.GetIcon(Character.Self)]"
+							using = tooltip_se
+							tooltipwidget = { using = character_trait_tooltip }
+						}
+						text_single = {
+							datacontext = "[GetTrait( 'wheezing' )]"
+							datacontext = "[GetPlayer]"
+							text = "[Trait.GetNameNoTooltipWithDefault( Character.Self )]"
+							max_width = 260
+							min_width = 260
+							elide = right
+							using = tooltip_se
+							tooltipwidget = { using = character_trait_tooltip }
+						}
+						button_checkbox = {
+							size = { 28 28 }
+							margin_left = 22
+							margin_right = 22
+							checked = "[GetPlayer.GetDynasty.MakeScope.Var('dht_on_wheezing').IsSet]"
+							onclick = "[GetScriptedGui('dht_toggle_wheezing').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+							tooltip = "dht_toggle_tt"
+							enabled = "[GetPlayer.GetDynasty.IsValid]"
+						}
+						button_checkbox = {
+							size = { 28 28 }
+							margin_left = 41
+							margin_right = 41
+							checked = "[GetPlayer.GetDynasty.MakeScope.Var('dht_np_wheezing').IsSet]"
+							onclick = "[GetScriptedGui('dht_toggle_np_wheezing').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+							tooltip = "dht_noparent_tt"
+							enabled = "[And( GetPlayer.GetDynasty.IsValid, GetPlayer.GetDynasty.MakeScope.Var('dht_on_wheezing').IsSet )]"
+						}
+						button_standard = {
+							size = { 28 28 }
+							raw_text = "-"
+							tooltip = "dht_rate_dec_tt"
+							onclick = "[GetScriptedGui('dht_rate_dec_wheezing').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+							enabled = "[GetPlayer.GetDynasty.MakeScope.Var('dht_on_wheezing').IsSet]"
+						}
+						text_single = {
+							min_width = 56
+							max_width = 56
+							align = center
+							visible = "[GetPlayer.GetDynasty.MakeScope.Var('dht_on_wheezing').IsSet]"
+							raw_text = "[GetPlayer.GetDynasty.MakeScope.Var('dht_rate_wheezing').GetValue]%"
+						}
+						text_single = {
+							min_width = 56
+							max_width = 56
+							align = center
+							default_format = "#weak"
+							text = "dht_rate_na"
+							visible = "[Not( GetPlayer.GetDynasty.MakeScope.Var('dht_on_wheezing').IsSet )]"
+						}
+						button_standard = {
+							size = { 28 28 }
+							raw_text = "+"
+							tooltip = "dht_rate_inc_tt"
+							onclick = "[GetScriptedGui('dht_rate_inc_wheezing').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+							enabled = "[GetPlayer.GetDynasty.MakeScope.Var('dht_on_wheezing').IsSet]"
+						}
+					}
+				}
+			}
+		}
+
+		text_single = {
+			text = "dht_window_footer"
+			default_format = "#weak"
+			max_width = 700
+		}
+	}
+}

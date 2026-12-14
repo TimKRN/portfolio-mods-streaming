@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<base xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+      type="string">
+  <tags>
+    <tag language="Français" />
+  </tags>
+  <strings>
+    <string id="cmr_intimidate" text="Les cris de guerre poussés par vous et vos hommes intimident l'ennemi." />
+    <string id="cmr_morale_boost" text="Moral augmenté de {AMOUNT} pour chaque unité." />
+  </strings>
+</base>

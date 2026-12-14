@@ -1,0 +1,22 @@
+# secrets & local
+.env
+*.pem
+**/Elevenlabs.txt
+**/*settings.json
+**/streamlabs_config.js
+**/Streamer.bot/
+**/Speaker.bot/
+**/.WebView2/
+**/bin/
+**/obj/
+**/_mcm_decompile/
+**/_reference_decompile/
+**/_study/
+**/_decompiled/
+**/tmp_*/
+**/exports/
+**/dist/*.zip
+**/*.dll
+**/*.exe
+**/out/
+**/tts.log

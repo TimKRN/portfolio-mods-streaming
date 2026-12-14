@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<base xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+      type="string">
+  <tags>
+    <tag language="Français" />
+  </tags>
+  <strings>
+    <string id="etr_mod_name" text="Ennemy Troops Recogniser" />
+
+    <string id="etr_group_general" text="Général" />
+    <string id="etr_group_outline" text="Contours" />
+    <string id="etr_group_distance" text="Distances" />
+    <string id="etr_group_scenes" text="Scènes" />
+
+    <string id="etr_enable" text="Activer le mod" />
+    <string id="etr_enable_hint" text="Interrupteur principal. Désactivé = aucun contour ennemi." />
+    <string id="etr_hotkey" text="Touche de bascule" />
+    <string id="etr_hotkey_hint" text="Touche en combat pour activer ou désactiver les contours pendant la mission." />
+    <string id="etr_toggle_msg" text="Afficher le message de bascule" />
+    <string id="etr_toggle_msg_hint" text="Affiche un court message à l'écran quand la touche bascule les contours." />
+
+    <string id="etr_mode_melee" text="Mode visuel — mêlée" />
+    <string id="etr_mode_melee_hint" text="Visuel utilisé quand vous tenez une arme de mêlée (ou aucune arme à distance)." />
+    <string id="etr_mode_ranged" text="Mode visuel — distance en main" />
+    <string id="etr_mode_ranged_hint" text="Visuel utilisé quand vous tenez un arc, une arbalète ou une arme de jet sans viser." />
+    <string id="etr_mode_aiming" text="Mode visuel — visée" />
+    <string id="etr_mode_aiming_hint" text="Visuel utilisé pendant la bande ou le maintien de la visée à distance." />
+    <string id="etr_mode_body" text="Contour corps" />
+    <string id="etr_mode_torso" text="Anneau torse" />
+    <string id="etr_mode_head" text="Anneau tête" />
+    <string id="etr_mode_both" text="Corps + anneau torse" />
+    <string id="etr_mode_body_head" text="Corps + anneau tête" />
+
+    <string id="etr_distance" text="Distance mêlée (m)" />
+    <string id="etr_distance_hint" text="Distance utilisée en mêlée / sans arme à distance (ou si les distances adaptées sont désactivées)." />
+    <string id="etr_dist_adaptive" text="Distances adaptées au tir" />
+    <string id="etr_dist_adaptive_hint" text="Activé : utilise les distances arc/jet ci-dessous quand une arme à distance est en main. Désactivé : toujours la distance mêlée." />
+    <string id="etr_dist_split_thrown" text="Séparer les armes de jet" />
+    <string id="etr_dist_split_thrown_hint" text="Activé : javelots, haches et couteaux de jet ont leurs propres distances. Désactivé : toutes les armes à distance utilisent les distances arc/arbalète." />
+    <string id="etr_dist_bow" text="Arc / arbalète (m)" />
+    <string id="etr_dist_bow_hint" text="Distance avec un arc, une arbalète ou une fronde en main, sans viser." />
+    <string id="etr_dist_bow_aim" text="Arc / arbalète en visée (m)" />
+    <string id="etr_dist_bow_aim_hint" text="Distance pendant la bande ou le maintien de la visée à l'arc, à l'arbalète ou à la fronde." />
+    <string id="etr_dist_thrown" text="Armes de jet (m)" />
+    <string id="etr_dist_thrown_hint" text="Distance avec une arme de jet en main, sans viser (nécessite « Séparer les armes de jet »)." />
+    <string id="etr_dist_thrown_aim" text="Armes de jet en visée (m)" />
+    <string id="etr_dist_thrown_aim_hint" text="Distance pendant la visée d'une arme de jet (nécessite « Séparer les armes de jet »)." />
+
+    <string id="etr_xray" text="Rayons X à travers les obstacles" />
+    <string id="etr_xray_hint" text="Désactivé (recommandé) : contour/anneau seulement si la caméra voit l'ennemi. Activé : ignore l'occlusion." />
+    <string id="etr_colour" text="Couleur des contours" />
+    <string id="etr_colour_hint" text="Couleur des ennemis encore au combat." />
+    <string id="etr_flee" text="Contourer les fuyards" />
+    <string id="etr_flee_hint" text="Garder un contour sur les ennemis qui fuient." />
+    <string id="etr_flee_colour" text="Couleur des fuyards" />
+    <string id="etr_flee_colour_hint" text="Couleur des ennemis qui s'enfuient." />
+    <string id="etr_horses" text="Contourer les chevaux ennemis" />
+    <string id="etr_horses_hint" text="Contourer aussi les montures des cavaliers ennemis (modes contour corps uniquement)." />
+    <string id="etr_max" text="Max d'ennemis contourés" />
+    <string id="etr_max_hint" text="Limite de performance (les plus proches d'abord). 0 = pas de limite." />
+
+    <string id="etr_color_red" text="Rouge" />
+    <string id="etr_color_orange" text="Orange" />
+    <string id="etr_color_yellow" text="Jaune" />
+    <string id="etr_color_magenta" text="Magenta" />
+    <string id="etr_color_cyan" text="Cyan" />
+    <string id="etr_color_white" text="Blanc" />
+
+    <string id="etr_key_none" text="Aucune" />
+
+    <string id="etr_field" text="Batailles de champ" />
+    <string id="etr_field_hint" text="Activer les contours en bataille en rase campagne." />
+    <string id="etr_siege" text="Sièges" />
+    <string id="etr_siege_hint" text="Activer les contours pendant les sièges." />
+    <string id="etr_naval" text="Batailles navales" />
+    <string id="etr_naval_hint" text="Activer les contours en batailles / raids navals (War Sails)." />
+    <string id="etr_hideout" text="Planques" />
+    <string id="etr_hideout_hint" text="Activer les contours lors des assauts de planque." />
+    <string id="etr_arena" text="Tournois et arènes" />
+    <string id="etr_arena_hint" text="Activer les contours en tournoi, entraînement et duels d'arène." />
+    <string id="etr_stealth" text="Furtif et intérieur" />
+    <string id="etr_stealth_hint" text="Activer les contours en missions furtives, évasions, déguisement et intérieur." />
+    <string id="etr_custom" text="Bataille personnalisée" />
+    <string id="etr_custom_hint" text="Activer les contours dans le menu Bataille personnalisée." />
+    <string id="etr_other" text="Autres missions de combat" />
+    <string id="etr_other_hint" text="Activer les contours dans les autres scènes de combat non listées ci-dessus." />
+
+    <string id="etr_msg_on" text="Ennemy Troops Recogniser : contours activés" />
+    <string id="etr_msg_off" text="Ennemy Troops Recogniser : contours désactivés" />
+  </strings>
+</base>

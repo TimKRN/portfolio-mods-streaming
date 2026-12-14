@@ -1,0 +1,110 @@
+﻿# Persistent bag for playstyle history — survives owner death so we can restore onto the corpse.
+mdj_history_story = {
+	on_setup = {}
+	on_end = {}
+
+	on_owner_death = {
+		save_scope_as = mdj_story
+		story_owner = { save_scope_as = mdj_dying }
+		set_variable = { name = mdj_for_character value = scope:mdj_dying }
+
+		# Snapshot living lists → story (owner vars still present here)
+		clear_variable_list = mdj_lovers_list
+		clear_variable_list = mdj_bastards_list
+		clear_variable_list = mdj_exec_list
+		clear_variable_list = mdj_murder_list
+		clear_variable_list = mdj_abduct_list
+
+		scope:mdj_dying = {
+			every_in_list = {
+				variable = mdj_lovers_list
+				save_temporary_scope_as = mdj_entry
+				scope:mdj_story = {
+					add_to_variable_list = {
+						name = mdj_lovers_list
+						target = scope:mdj_entry
+					}
+				}
+			}
+			every_in_list = {
+				variable = mdj_bastards_list
+				save_temporary_scope_as = mdj_entry
+				scope:mdj_story = {
+					add_to_variable_list = {
+						name = mdj_bastards_list
+						target = scope:mdj_entry
+					}
+				}
+			}
+			every_in_list = {
+				variable = mdj_exec_list
+				save_temporary_scope_as = mdj_entry
+				scope:mdj_story = {
+					add_to_variable_list = {
+						name = mdj_exec_list
+						target = scope:mdj_entry
+					}
+				}
+			}
+			every_in_list = {
+				variable = mdj_murder_list
+				save_temporary_scope_as = mdj_entry
+				scope:mdj_story = {
+					add_to_variable_list = {
+						name = mdj_murder_list
+						target = scope:mdj_entry
+					}
+				}
+			}
+			every_in_list = {
+				variable = mdj_abduct_list
+				save_temporary_scope_as = mdj_entry
+				scope:mdj_story = {
+					add_to_variable_list = {
+						name = mdj_abduct_list
+						target = scope:mdj_entry
+					}
+				}
+			}
+			if = {
+				limit = { exists = var:mdj_body_count }
+				scope:mdj_story = { set_variable = { name = mdj_body_count value = scope:mdj_dying.var:mdj_body_count } }
+			}
+			if = {
+				limit = { exists = var:mdj_bastard_count }
+				scope:mdj_story = { set_variable = { name = mdj_bastard_count value = scope:mdj_dying.var:mdj_bastard_count } }
+			}
+			if = {
+				limit = { exists = var:mdj_exec_count }
+				scope:mdj_story = { set_variable = { name = mdj_exec_count value = scope:mdj_dying.var:mdj_exec_count } }
+			}
+			if = {
+				limit = { exists = var:mdj_murder_count }
+				scope:mdj_story = { set_variable = { name = mdj_murder_count value = scope:mdj_dying.var:mdj_murder_count } }
+			}
+			if = {
+				limit = { exists = var:mdj_abduct_count }
+				scope:mdj_story = { set_variable = { name = mdj_abduct_count value = scope:mdj_dying.var:mdj_abduct_count } }
+			}
+		}
+
+		# Keep story alive under an heir / dynast
+		if = {
+			limit = { exists = scope:mdj_dying.player_heir }
+			make_story_owner = scope:mdj_dying.player_heir
+		}
+		else_if = {
+			limit = { exists = scope:mdj_dying.primary_heir }
+			make_story_owner = scope:mdj_dying.primary_heir
+		}
+		else_if = {
+			limit = { exists = scope:mdj_dying.dynasty.dynast }
+			make_story_owner = scope:mdj_dying.dynasty.dynast
+		}
+
+		# Restore onto dead character so CharacterWindow.GetList works like Kills
+		mdj_restore_history_from_story_to_character = yes
+	}
+
+	visible = no
+}

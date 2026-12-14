@@ -1,0 +1,217 @@
+mdj_seducer_active_trigger = {
+	is_ai = no
+	has_variable = mdj_seducer_on
+}
+
+mdj_torturer_active_trigger = {
+	is_ai = no
+	has_variable = mdj_torturer_on
+}
+
+mdj_conspirator_active_trigger = {
+	is_ai = no
+	has_variable = mdj_conspirator_on
+}
+
+mdj_any_playstyle_active_trigger = {
+	is_ai = no
+	OR = {
+		has_variable = mdj_seducer_on
+		has_variable = mdj_torturer_on
+		has_variable = mdj_conspirator_on
+	}
+}
+
+# THIS = victim; scope:mdj_player = conspirator
+mdj_victim_court_or_vassal_of_mdj_player_trigger = {
+	OR = {
+		is_courtier_of = scope:mdj_player
+		is_vassal_of = scope:mdj_player
+		host = scope:mdj_player
+	}
+}
+
+mdj_player_knows_victim_secret_trigger = {
+	scope:mdj_player = {
+		any_known_secret = {
+			secret_owner = scope:mdj_victim
+		}
+	}
+}
+
+# THIS = dead / dying character (on_death root)
+mdj_death_is_execution_or_torture_trigger = {
+	OR = {
+		# Execute prisoner (and cultural / ritual variants)
+		death_reason = death_execution
+		death_reason = death_execution_blood_eagle
+		death_reason = death_execution_blot
+		death_reason = death_eaten
+		death_reason = death_sacrificed_to_gods
+		death_reason = death_kennel
+		death_reason = death_hostage_execution
+		death_reason = death_crucified
+		death_reason = death_burned_witch
+		death_reason = death_burned
+		death_reason = death_decapitated
+		death_reason = death_botched_decapitation
+		death_reason = death_ritually_hung
+		death_reason = death_ritually_eaten
+		death_reason = death_ritually_hung_then_eaten
+		death_reason = death_feast_ritually_eaten
+		death_reason = death_punishment
+		# Torture
+		death_reason = death_torture
+		death_reason = death_whipping
+	}
+}
+
+mdj_death_is_torture_method_trigger = {
+	OR = {
+		death_reason = death_torture
+		death_reason = death_whipping
+	}
+}
+
+# THIS = victim; scope:mdj_player = torturer
+mdj_victim_rival_of_mdj_player_trigger = {
+	OR = {
+		has_relation_rival = scope:mdj_player
+		has_relation_nemesis = scope:mdj_player
+	}
+}
+
+mdj_victim_rival_spouse_of_mdj_player_trigger = {
+	any_spouse = {
+		OR = {
+			has_relation_rival = scope:mdj_player
+			has_relation_nemesis = scope:mdj_player
+		}
+	}
+}
+
+mdj_victim_rival_close_of_mdj_player_trigger = {
+	OR = {
+		any_parent = {
+			OR = {
+				has_relation_rival = scope:mdj_player
+				has_relation_nemesis = scope:mdj_player
+			}
+		}
+		any_child = {
+			OR = {
+				has_relation_rival = scope:mdj_player
+				has_relation_nemesis = scope:mdj_player
+			}
+		}
+	}
+}
+
+# Evaluated on the lover target; root = player.
+# Target is child or parent of one of the player's rivals (siblings excluded).
+mdj_target_rival_close_family_trigger = {
+	OR = {
+		any_parent = { has_relation_rival = root }
+		any_child = { has_relation_rival = root }
+	}
+}
+
+# Target is spouse of the player's child or parent.
+mdj_target_my_close_family_spouse_trigger = {
+	any_spouse = {
+		OR = {
+			is_child_of = root
+			is_parent_of = root
+		}
+	}
+}
+
+# Target is spouse of player's extended family / in-laws / cousins / uncles.
+mdj_target_my_extended_family_spouse_trigger = {
+	NOT = { mdj_target_my_close_family_spouse_trigger = yes }
+	any_spouse = {
+		OR = {
+			is_extended_family_of = root
+			is_cousin_of = root
+			is_uncle_or_aunt_of = root
+			root = { is_uncle_or_aunt_of = prev }
+			any_child = { is_consort_of = root } # beau-parent
+			any_sibling = { is_consort_of = root } # beau-frère / belle-sœur etc.
+		}
+	}
+}
+
+mdj_target_rival_spouse_trigger = {
+	any_spouse = { has_relation_rival = root }
+}
+
+mdj_target_rival_or_nemesis_trigger = {
+	OR = {
+		has_relation_rival = root
+		has_relation_nemesis = root
+	}
+}
+
+mdj_is_known_bastard_trait_trigger = {
+	OR = {
+		has_trait = bastard
+		has_trait = wild_oat
+		has_trait = legitimized_bastard
+		# Added when secret_disputed_heritage is exposed (vanilla does NOT add "bastard")
+		has_trait = disputed_heritage
+	}
+}
+
+# Biological bastard of $PLAYER$ — public OR still secret (disputed heritage).
+mdj_child_is_bastard_of_player_trigger = {
+	OR = {
+		# Known / public bastardy
+		AND = {
+			OR = {
+				real_father = $PLAYER$
+				mother = $PLAYER$
+			}
+			OR = {
+				mdj_is_known_bastard_trait_trigger = yes
+				AND = {
+					exists = scope:is_bastard
+					scope:is_bastard = yes
+				}
+				newborn_is_bastard = yes
+			}
+		}
+		# Secret / unrevealed: player is real parent but not consort of the other parent
+		AND = {
+			real_father = $PLAYER$
+			exists = mother
+			NOT = { mother = { is_consort_of = $PLAYER$ } }
+		}
+		AND = {
+			mother = $PLAYER$
+			exists = real_father
+			NOT = { real_father = { is_consort_of = $PLAYER$ } }
+		}
+		# Secret disputed heritage still held (not yet exposed)
+		AND = {
+			OR = {
+				real_father = $PLAYER$
+				mother = $PLAYER$
+			}
+			any_secret = {
+				type = secret_disputed_heritage
+			}
+		}
+	}
+}
+
+# Birth-time flags only (root/this = child)
+mdj_child_is_public_bastard_trigger = {
+	OR = {
+		AND = {
+			exists = scope:is_bastard
+			scope:is_bastard = yes
+		}
+		mdj_is_known_bastard_trait_trigger = yes
+		newborn_is_bastard = yes
+	}
+}

@@ -1,0 +1,518 @@
+﻿# Playstyles history lists — chrome/rows inspired by vanilla kill_list.
+
+types MdjHistoryListTypes
+{
+	# Mirror widget_character_list_item_finder, but Scope.Char (no CharacterListItem).
+	type mdj_history_char_row = widget {
+		size = { 650 122 }
+		datacontext = "[Scope.Char]"
+
+		hbox = {
+			vbox = {
+				margin_top = 4
+				portrait_head_small = {
+					blockoverride "opinion_box" {}
+					blockoverride "portrait_button" {
+						onclick = "[ToggleGameViewData( 'character', Character.GetID )]"
+					}
+				}
+			}
+
+			hbox = {
+				layoutpolicy_horizontal = expanding
+				margin_top = 5
+
+				vbox = {
+					layoutpolicy_horizontal = expanding
+
+					# TOP: name bar + skills (same chrome as kill list)
+					hbox = {
+						layoutpolicy_horizontal = expanding
+						margin = { 0 3 }
+						margin_left = 5
+						margin_right = 10
+
+						background = { using = Background_Area_Characterlist }
+						background = {
+							using = Background_Area_Dark
+							modify_texture = {
+								texture = "gfx/interface/component_masks/mask_fade_vertical.dds"
+								blend_mode = alphamultiply
+								alpha = 1
+								rotate_uv = 90
+								mirror = vertical
+							}
+						}
+
+						hbox = {
+							margin_left = 3
+							layoutpolicy_horizontal = expanding
+							maximumsize = { 338 -1 }
+
+							text_single = {
+								using = Font_Size_Medium
+								align = nobaseline
+								text = "[Character.GetUINameNoTooltip|U]"
+								fontsize_min = 14
+								max_width = 300
+							}
+
+							expand = {}
+						}
+
+						hbox_skills_grid_character_model = {}
+					}
+
+					# BOTTOM: death/title + house/traits + faith/culture
+					hbox = {
+						layoutpolicy_horizontal = expanding
+
+						vbox = {
+							layoutpolicy_horizontal = expanding
+
+							# Death line (dead) — same loc as kill list
+							hbox = {
+								layoutpolicy_horizontal = expanding
+								margin = { 10 0 }
+								visible = "[Character.IsDeadAndValid]"
+								text_multi = {
+									text = "CHARACTER_DEAD_TOOLTIP_HIDE_KILLER"
+									layoutpolicy_horizontal = expanding
+								}
+								expand = {}
+							}
+
+							# Living: primary title if any
+							hbox = {
+								layoutpolicy_horizontal = expanding
+								margin = { 10 0 }
+								visible = "[And( Not( Character.IsDeadAndValid ), Character.GetPrimaryTitle.IsValid )]"
+								text_single = {
+									text = "[Character.GetPrimaryTitle.GetNameNoTooltip]"
+									default_format = "#low"
+									max_width = 500
+								}
+								expand = {}
+							}
+
+							hbox = {
+								layoutpolicy_horizontal = expanding
+
+								widget = {
+									size = { 45 40 }
+									coa_house_small = {
+										datacontext = "[Character.GetHouse]"
+										parentanchor = center
+										scale = 0.7
+									}
+								}
+
+								hbox = {
+									margin = { 10 0 }
+									minimumsize = { 140 0 }
+									background = {
+										using = Background_Area_Dark
+										alpha = 0.5
+										margin = { 0 2 }
+									}
+									fixedgridbox = {
+										datamodel = "[Character.GetTraitsForCharacter]"
+										datamodel_reuse_widgets = yes
+										flipdirection = yes
+										addcolumn = 30
+										addrow = 28
+										min_width = 260
+										datamodel_wrap = 9
+										maxverticalslots = 2
+										item = {
+											icon_trait = {
+												visible = "[Trait.IsValid]"
+												blockoverride "icon_size" { size = { 30 30 } }
+												blockoverride "tooltip_placement" { using = tooltip_se }
+												blockoverride "glow_radius" { glow_radius = 3 }
+											}
+										}
+									}
+								}
+
+								expand = {}
+							}
+						}
+
+						hbox = {
+							margin_left = 8
+							margin_right = 4
+							spacing = 5
+							minimumsize = { 110 0 }
+							background = {
+								using = Background_Area_Dark
+								alpha = 0.5
+								margin = { 0 2 }
+							}
+
+							icon = {
+								size = { 38 38 }
+								datacontext = "[Character.GetRite]"
+								tooltipwidget = { rite_tooltip = {} }
+								using = tooltip_se
+								texture = "[Rite.GetIcon]"
+							}
+
+							hbox = {
+								datacontext = "[Character.GetCulture]"
+								layoutpolicy_horizontal = expanding
+								spacing = 3
+								tooltipwidget = { culture_tooltip = {} }
+								using = tooltip_se
+
+								icon = {
+									texture = "gfx/interface/icons/icon_culture.dds"
+									size = { 24 24 }
+								}
+								text_single = {
+									layoutpolicy_horizontal = expanding
+									text = "CULTURE_LISTS_WINDOW"
+									autoresize = no
+									align = nobaseline
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+
+	type mdj_history_list_window = window {
+		layer = middle
+		allow_outside = yes
+		position = { 600 90 }
+		using = Window_Movable
+		using = Window_Background
+		using = Window_Decoration
+		using = Window_Size_CharacterList
+		visible_at_creation = no
+		alwaystransparent = no
+		filter_mouse = all
+
+		state = {
+			name = _show
+			using = Animation_FadeIn_Quick
+			position_x = 600
+		}
+		state = {
+			name = _hide
+			using = Animation_FadeOut_Quick
+			position_x = 580
+		}
+
+		vbox = {
+			using = Window_Margins
+			layoutpolicy_horizontal = expanding
+			layoutpolicy_vertical = expanding
+
+			header_pattern = {
+				layoutpolicy_horizontal = expanding
+			}
+
+			block "list_desc" {
+				text_single = {
+					default_format = "#low"
+					max_width = 700
+					margin_bottom = 4
+				}
+			}
+
+			block "list_empty" {
+				text_single = {
+					text = "mdj_list_empty"
+					default_format = "#low"
+				}
+			}
+
+			block "list_scroll" {
+				scrollbox = {
+					layoutpolicy_horizontal = expanding
+					layoutpolicy_vertical = expanding
+
+					blockoverride "scrollbox_content" {
+						fixedgridbox = {
+							addcolumn = 650
+							addrow = 122
+							datamodel_reuse_widgets = yes
+							item = {
+								mdj_history_char_row = {}
+							}
+						}
+					}
+				}
+			}
+
+			hbox = {
+				layoutpolicy_horizontal = expanding
+				margin_top = 4
+				expand = {}
+				block "list_count" {
+					text_single = {
+						default_format = "#low"
+					}
+				}
+			}
+		}
+	}
+}
+
+mdj_history_list_window = {
+	name = "mdj_lovers_list_window"
+	visible = "[GetVariableSystem.Exists( 'mdj_show_lovers_list' )]"
+
+	blockoverride "header_text" { text = "mdj_lovers_list_title" }
+	blockoverride "button_close" {
+		onclick = "[GetVariableSystem.Clear( 'mdj_show_lovers_list' )]"
+	}
+	blockoverride "list_desc" {
+		text_single = {
+			text = "mdj_lovers_list_desc"
+			default_format = "#low"
+			max_width = 700
+			margin_bottom = 4
+		}
+	}
+	blockoverride "list_empty" {
+		text_single = {
+			text = "mdj_list_empty"
+			default_format = "#low"
+			visible = "[Not( GreaterThan_int32( GetDataModelSize( GetPlayer.MakeScope.GetList( 'mdj_view_lovers_list' ) ), '(int32)0' ) )]"
+		}
+	}
+	blockoverride "list_scroll" {
+		scrollbox = {
+			layoutpolicy_horizontal = expanding
+			layoutpolicy_vertical = expanding
+			visible = "[GreaterThan_int32( GetDataModelSize( GetPlayer.MakeScope.GetList( 'mdj_view_lovers_list' ) ), '(int32)0' )]"
+
+			blockoverride "scrollbox_content" {
+				fixedgridbox = {
+					addcolumn = 650
+					addrow = 122
+					datamodel_reuse_widgets = yes
+					datamodel = "[GetPlayer.MakeScope.GetList( 'mdj_view_lovers_list' )]"
+					item = {
+						mdj_history_char_row = {}
+					}
+				}
+			}
+		}
+	}
+	blockoverride "list_count" {
+		text_single = {
+			text = "mdj_list_count_lovers"
+			default_format = "#low"
+			visible = "[GreaterThan_int32( GetDataModelSize( GetPlayer.MakeScope.GetList( 'mdj_view_lovers_list' ) ), '(int32)0' )]"
+		}
+	}
+}
+
+mdj_history_list_window = {
+	name = "mdj_bastards_list_window"
+	visible = "[GetVariableSystem.Exists( 'mdj_show_bastards_list' )]"
+
+	blockoverride "header_text" { text = "mdj_bastards_list_title" }
+	blockoverride "button_close" {
+		onclick = "[GetVariableSystem.Clear( 'mdj_show_bastards_list' )]"
+	}
+	blockoverride "list_desc" {
+		text_single = {
+			text = "mdj_bastards_list_desc"
+			default_format = "#low"
+			max_width = 700
+			margin_bottom = 4
+		}
+	}
+	blockoverride "list_empty" {
+		text_single = {
+			text = "mdj_list_empty"
+			default_format = "#low"
+			visible = "[Not( GreaterThan_int32( GetDataModelSize( GetPlayer.MakeScope.GetList( 'mdj_view_bastards_list' ) ), '(int32)0' ) )]"
+		}
+	}
+	blockoverride "list_scroll" {
+		scrollbox = {
+			layoutpolicy_horizontal = expanding
+			layoutpolicy_vertical = expanding
+			visible = "[GreaterThan_int32( GetDataModelSize( GetPlayer.MakeScope.GetList( 'mdj_view_bastards_list' ) ), '(int32)0' )]"
+
+			blockoverride "scrollbox_content" {
+				fixedgridbox = {
+					addcolumn = 650
+					addrow = 122
+					datamodel_reuse_widgets = yes
+					datamodel = "[GetPlayer.MakeScope.GetList( 'mdj_view_bastards_list' )]"
+					item = {
+						mdj_history_char_row = {}
+					}
+				}
+			}
+		}
+	}
+	blockoverride "list_count" {
+		text_single = {
+			text = "mdj_list_count_bastards"
+			default_format = "#low"
+			visible = "[GreaterThan_int32( GetDataModelSize( GetPlayer.MakeScope.GetList( 'mdj_view_bastards_list' ) ), '(int32)0' )]"
+		}
+	}
+}
+
+mdj_history_list_window = {
+	name = "mdj_exec_list_window"
+	visible = "[GetVariableSystem.Exists( 'mdj_show_exec_list' )]"
+
+	blockoverride "header_text" { text = "mdj_exec_list_title" }
+	blockoverride "button_close" {
+		onclick = "[GetVariableSystem.Clear( 'mdj_show_exec_list' )]"
+	}
+	blockoverride "list_desc" {
+		text_single = {
+			text = "mdj_exec_list_desc"
+			default_format = "#low"
+			max_width = 700
+			margin_bottom = 4
+		}
+	}
+	blockoverride "list_empty" {
+		text_single = {
+			text = "mdj_list_empty"
+			default_format = "#low"
+			visible = "[Not( GreaterThan_int32( GetDataModelSize( GetPlayer.MakeScope.GetList( 'mdj_view_exec_list' ) ), '(int32)0' ) )]"
+		}
+	}
+	blockoverride "list_scroll" {
+		scrollbox = {
+			layoutpolicy_horizontal = expanding
+			layoutpolicy_vertical = expanding
+			visible = "[GreaterThan_int32( GetDataModelSize( GetPlayer.MakeScope.GetList( 'mdj_view_exec_list' ) ), '(int32)0' )]"
+
+			blockoverride "scrollbox_content" {
+				fixedgridbox = {
+					addcolumn = 650
+					addrow = 122
+					datamodel_reuse_widgets = yes
+					datamodel = "[GetPlayer.MakeScope.GetList( 'mdj_view_exec_list' )]"
+					item = {
+						mdj_history_char_row = {}
+					}
+				}
+			}
+		}
+	}
+	blockoverride "list_count" {
+		text_single = {
+			text = "mdj_list_count_exec"
+			default_format = "#low"
+			visible = "[GreaterThan_int32( GetDataModelSize( GetPlayer.MakeScope.GetList( 'mdj_view_exec_list' ) ), '(int32)0' )]"
+		}
+	}
+}
+
+mdj_history_list_window = {
+	name = "mdj_murder_list_window"
+	visible = "[GetVariableSystem.Exists( 'mdj_show_murder_list' )]"
+
+	blockoverride "header_text" { text = "mdj_murder_list_title" }
+	blockoverride "button_close" {
+		onclick = "[GetVariableSystem.Clear( 'mdj_show_murder_list' )]"
+	}
+	blockoverride "list_desc" {
+		text_single = {
+			text = "mdj_murder_list_desc"
+			default_format = "#low"
+			max_width = 700
+			margin_bottom = 4
+		}
+	}
+	blockoverride "list_empty" {
+		text_single = {
+			text = "mdj_list_empty"
+			default_format = "#low"
+			visible = "[Not( GreaterThan_int32( GetDataModelSize( GetPlayer.MakeScope.GetList( 'mdj_view_murder_list' ) ), '(int32)0' ) )]"
+		}
+	}
+	blockoverride "list_scroll" {
+		scrollbox = {
+			layoutpolicy_horizontal = expanding
+			layoutpolicy_vertical = expanding
+			visible = "[GreaterThan_int32( GetDataModelSize( GetPlayer.MakeScope.GetList( 'mdj_view_murder_list' ) ), '(int32)0' )]"
+
+			blockoverride "scrollbox_content" {
+				fixedgridbox = {
+					addcolumn = 650
+					addrow = 122
+					datamodel_reuse_widgets = yes
+					datamodel = "[GetPlayer.MakeScope.GetList( 'mdj_view_murder_list' )]"
+					item = {
+						mdj_history_char_row = {}
+					}
+				}
+			}
+		}
+	}
+	blockoverride "list_count" {
+		text_single = {
+			text = "mdj_list_count_murder"
+			default_format = "#low"
+			visible = "[GreaterThan_int32( GetDataModelSize( GetPlayer.MakeScope.GetList( 'mdj_view_murder_list' ) ), '(int32)0' )]"
+		}
+	}
+}
+
+mdj_history_list_window = {
+	name = "mdj_abduct_list_window"
+	visible = "[GetVariableSystem.Exists( 'mdj_show_abduct_list' )]"
+
+	blockoverride "header_text" { text = "mdj_abduct_list_title" }
+	blockoverride "button_close" {
+		onclick = "[GetVariableSystem.Clear( 'mdj_show_abduct_list' )]"
+	}
+	blockoverride "list_desc" {
+		text_single = {
+			text = "mdj_abduct_list_desc"
+			default_format = "#low"
+			max_width = 700
+			margin_bottom = 4
+		}
+	}
+	blockoverride "list_empty" {
+		text_single = {
+			text = "mdj_list_empty"
+			default_format = "#low"
+			visible = "[Not( GreaterThan_int32( GetDataModelSize( GetPlayer.MakeScope.GetList( 'mdj_view_abduct_list' ) ), '(int32)0' ) )]"
+		}
+	}
+	blockoverride "list_scroll" {
+		scrollbox = {
+			layoutpolicy_horizontal = expanding
+			layoutpolicy_vertical = expanding
+			visible = "[GreaterThan_int32( GetDataModelSize( GetPlayer.MakeScope.GetList( 'mdj_view_abduct_list' ) ), '(int32)0' )]"
+
+			blockoverride "scrollbox_content" {
+				fixedgridbox = {
+					addcolumn = 650
+					addrow = 122
+					datamodel_reuse_widgets = yes
+					datamodel = "[GetPlayer.MakeScope.GetList( 'mdj_view_abduct_list' )]"
+					item = {
+						mdj_history_char_row = {}
+					}
+				}
+			}
+		}
+	}
+	blockoverride "list_count" {
+		text_single = {
+			text = "mdj_list_count_abduct"
+			default_format = "#low"
+			visible = "[GreaterThan_int32( GetDataModelSize( GetPlayer.MakeScope.GetList( 'mdj_view_abduct_list' ) ), '(int32)0' )]"
+		}
+	}
+}

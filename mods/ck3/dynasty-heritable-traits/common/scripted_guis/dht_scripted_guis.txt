@@ -1,0 +1,787 @@
+dht_toggle_extended = {
+	scope = character
+	is_shown = { exists = dynasty }
+	effect = { dht_toggle_extended = yes }
+}
+dht_toggle_albino = {
+	scope = character
+	is_shown = { exists = dynasty }
+	effect = { dht_toggle_force_trait = { ON = dht_on_albino RATE = dht_rate_albino NOPARENT = dht_np_albino } }
+}
+dht_toggle_np_albino = {
+	scope = character
+	is_shown = { exists = dynasty }
+	is_valid = { dynasty = { has_variable = dht_on_albino } }
+	effect = { dht_toggle_noparent_trait = { NOPARENT = dht_np_albino } }
+}
+dht_rate_dec_albino = {
+	scope = character
+	is_shown = { exists = dynasty }
+	is_valid = { dynasty = { has_variable = dht_on_albino } }
+	effect = { dht_rate_dec_effect_albino = yes }
+}
+dht_rate_inc_albino = {
+	scope = character
+	is_shown = { exists = dynasty }
+	is_valid = { dynasty = { has_variable = dht_on_albino } }
+	effect = { dht_rate_inc_effect_albino = yes }
+}
+dht_toggle_beauty_bad_1 = {
+	scope = character
+	is_shown = { exists = dynasty }
+	effect = { dht_toggle_force_trait = { ON = dht_on_beauty_bad_1 RATE = dht_rate_beauty_bad_1 NOPARENT = dht_np_beauty_bad_1 } }
+}
+dht_toggle_np_beauty_bad_1 = {
+	scope = character
+	is_shown = { exists = dynasty }
+	is_valid = { dynasty = { has_variable = dht_on_beauty_bad_1 } }
+	effect = { dht_toggle_noparent_trait = { NOPARENT = dht_np_beauty_bad_1 } }
+}
+dht_rate_dec_beauty_bad_1 = {
+	scope = character
+	is_shown = { exists = dynasty }
+	is_valid = { dynasty = { has_variable = dht_on_beauty_bad_1 } }
+	effect = { dht_rate_dec_effect_beauty_bad_1 = yes }
+}
+dht_rate_inc_beauty_bad_1 = {
+	scope = character
+	is_shown = { exists = dynasty }
+	is_valid = { dynasty = { has_variable = dht_on_beauty_bad_1 } }
+	effect = { dht_rate_inc_effect_beauty_bad_1 = yes }
+}
+dht_toggle_beauty_bad_2 = {
+	scope = character
+	is_shown = { exists = dynasty }
+	effect = { dht_toggle_force_trait = { ON = dht_on_beauty_bad_2 RATE = dht_rate_beauty_bad_2 NOPARENT = dht_np_beauty_bad_2 } }
+}
+dht_toggle_np_beauty_bad_2 = {
+	scope = character
+	is_shown = { exists = dynasty }
+	is_valid = { dynasty = { has_variable = dht_on_beauty_bad_2 } }
+	effect = { dht_toggle_noparent_trait = { NOPARENT = dht_np_beauty_bad_2 } }
+}
+dht_rate_dec_beauty_bad_2 = {
+	scope = character
+	is_shown = { exists = dynasty }
+	is_valid = { dynasty = { has_variable = dht_on_beauty_bad_2 } }
+	effect = { dht_rate_dec_effect_beauty_bad_2 = yes }
+}
+dht_rate_inc_beauty_bad_2 = {
+	scope = character
+	is_shown = { exists = dynasty }
+	is_valid = { dynasty = { has_variable = dht_on_beauty_bad_2 } }
+	effect = { dht_rate_inc_effect_beauty_bad_2 = yes }
+}
+dht_toggle_beauty_bad_3 = {
+	scope = character
+	is_shown = { exists = dynasty }
+	effect = { dht_toggle_force_trait = { ON = dht_on_beauty_bad_3 RATE = dht_rate_beauty_bad_3 NOPARENT = dht_np_beauty_bad_3 } }
+}
+dht_toggle_np_beauty_bad_3 = {
+	scope = character
+	is_shown = { exists = dynasty }
+	is_valid = { dynasty = { has_variable = dht_on_beauty_bad_3 } }
+	effect = { dht_toggle_noparent_trait = { NOPARENT = dht_np_beauty_bad_3 } }
+}
+dht_rate_dec_beauty_bad_3 = {
+	scope = character
+	is_shown = { exists = dynasty }
+	is_valid = { dynasty = { has_variable = dht_on_beauty_bad_3 } }
+	effect = { dht_rate_dec_effect_beauty_bad_3 = yes }
+}
+dht_rate_inc_beauty_bad_3 = {
+	scope = character
+	is_shown = { exists = dynasty }
+	is_valid = { dynasty = { has_variable = dht_on_beauty_bad_3 } }
+	effect = { dht_rate_inc_effect_beauty_bad_3 = yes }
+}
+dht_toggle_beauty_good_1 = {
+	scope = character
+	is_shown = { exists = dynasty }
+	effect = { dht_toggle_force_trait = { ON = dht_on_beauty_good_1 RATE = dht_rate_beauty_good_1 NOPARENT = dht_np_beauty_good_1 } }
+}
+dht_toggle_np_beauty_good_1 = {
+	scope = character
+	is_shown = { exists = dynasty }
+	is_valid = { dynasty = { has_variable = dht_on_beauty_good_1 } }
+	effect = { dht_toggle_noparent_trait = { NOPARENT = dht_np_beauty_good_1 } }
+}
+dht_rate_dec_beauty_good_1 = {
+	scope = character
+	is_shown = { exists = dynasty }
+	is_valid = { dynasty = { has_variable = dht_on_beauty_good_1 } }
+	effect = { dht_rate_dec_effect_beauty_good_1 = yes }
+}
+dht_rate_inc_beauty_good_1 = {
+	scope = character
+	is_shown = { exists = dynasty }
+	is_valid = { dynasty = { has_variable = dht_on_beauty_good_1 } }
+	effect = { dht_rate_inc_effect_beauty_good_1 = yes }
+}
+dht_toggle_beauty_good_2 = {
+	scope = character
+	is_shown = { exists = dynasty }
+	effect = { dht_toggle_force_trait = { ON = dht_on_beauty_good_2 RATE = dht_rate_beauty_good_2 NOPARENT = dht_np_beauty_good_2 } }
+}
+dht_toggle_np_beauty_good_2 = {
+	scope = character
+	is_shown = { exists = dynasty }
+	is_valid = { dynasty = { has_variable = dht_on_beauty_good_2 } }
+	effect = { dht_toggle_noparent_trait = { NOPARENT = dht_np_beauty_good_2 } }
+}
+dht_rate_dec_beauty_good_2 = {
+	scope = character
+	is_shown = { exists = dynasty }
+	is_valid = { dynasty = { has_variable = dht_on_beauty_good_2 } }
+	effect = { dht_rate_dec_effect_beauty_good_2 = yes }
+}
+dht_rate_inc_beauty_good_2 = {
+	scope = character
+	is_shown = { exists = dynasty }
+	is_valid = { dynasty = { has_variable = dht_on_beauty_good_2 } }
+	effect = { dht_rate_inc_effect_beauty_good_2 = yes }
+}
+dht_toggle_beauty_good_3 = {
+	scope = character
+	is_shown = { exists = dynasty }
+	effect = { dht_toggle_force_trait = { ON = dht_on_beauty_good_3 RATE = dht_rate_beauty_good_3 NOPARENT = dht_np_beauty_good_3 } }
+}
+dht_toggle_np_beauty_good_3 = {
+	scope = character
+	is_shown = { exists = dynasty }
+	is_valid = { dynasty = { has_variable = dht_on_beauty_good_3 } }
+	effect = { dht_toggle_noparent_trait = { NOPARENT = dht_np_beauty_good_3 } }
+}
+dht_rate_dec_beauty_good_3 = {
+	scope = character
+	is_shown = { exists = dynasty }
+	is_valid = { dynasty = { has_variable = dht_on_beauty_good_3 } }
+	effect = { dht_rate_dec_effect_beauty_good_3 = yes }
+}
+dht_rate_inc_beauty_good_3 = {
+	scope = character
+	is_shown = { exists = dynasty }
+	is_valid = { dynasty = { has_variable = dht_on_beauty_good_3 } }
+	effect = { dht_rate_inc_effect_beauty_good_3 = yes }
+}
+dht_toggle_bleeder = {
+	scope = character
+	is_shown = { exists = dynasty }
+	effect = { dht_toggle_force_trait = { ON = dht_on_bleeder RATE = dht_rate_bleeder NOPARENT = dht_np_bleeder } }
+}
+dht_toggle_np_bleeder = {
+	scope = character
+	is_shown = { exists = dynasty }
+	is_valid = { dynasty = { has_variable = dht_on_bleeder } }
+	effect = { dht_toggle_noparent_trait = { NOPARENT = dht_np_bleeder } }
+}
+dht_rate_dec_bleeder = {
+	scope = character
+	is_shown = { exists = dynasty }
+	is_valid = { dynasty = { has_variable = dht_on_bleeder } }
+	effect = { dht_rate_dec_effect_bleeder = yes }
+}
+dht_rate_inc_bleeder = {
+	scope = character
+	is_shown = { exists = dynasty }
+	is_valid = { dynasty = { has_variable = dht_on_bleeder } }
+	effect = { dht_rate_inc_effect_bleeder = yes }
+}
+dht_toggle_clubfooted = {
+	scope = character
+	is_shown = { exists = dynasty }
+	effect = { dht_toggle_force_trait = { ON = dht_on_clubfooted RATE = dht_rate_clubfooted NOPARENT = dht_np_clubfooted } }
+}
+dht_toggle_np_clubfooted = {
+	scope = character
+	is_shown = { exists = dynasty }
+	is_valid = { dynasty = { has_variable = dht_on_clubfooted } }
+	effect = { dht_toggle_noparent_trait = { NOPARENT = dht_np_clubfooted } }
+}
+dht_rate_dec_clubfooted = {
+	scope = character
+	is_shown = { exists = dynasty }
+	is_valid = { dynasty = { has_variable = dht_on_clubfooted } }
+	effect = { dht_rate_dec_effect_clubfooted = yes }
+}
+dht_rate_inc_clubfooted = {
+	scope = character
+	is_shown = { exists = dynasty }
+	is_valid = { dynasty = { has_variable = dht_on_clubfooted } }
+	effect = { dht_rate_inc_effect_clubfooted = yes }
+}
+dht_toggle_depressed_genetic = {
+	scope = character
+	is_shown = { exists = dynasty }
+	effect = { dht_toggle_force_trait = { ON = dht_on_depressed_genetic RATE = dht_rate_depressed_genetic NOPARENT = dht_np_depressed_genetic } }
+}
+dht_toggle_np_depressed_genetic = {
+	scope = character
+	is_shown = { exists = dynasty }
+	is_valid = { dynasty = { has_variable = dht_on_depressed_genetic } }
+	effect = { dht_toggle_noparent_trait = { NOPARENT = dht_np_depressed_genetic } }
+}
+dht_rate_dec_depressed_genetic = {
+	scope = character
+	is_shown = { exists = dynasty }
+	is_valid = { dynasty = { has_variable = dht_on_depressed_genetic } }
+	effect = { dht_rate_dec_effect_depressed_genetic = yes }
+}
+dht_rate_inc_depressed_genetic = {
+	scope = character
+	is_shown = { exists = dynasty }
+	is_valid = { dynasty = { has_variable = dht_on_depressed_genetic } }
+	effect = { dht_rate_inc_effect_depressed_genetic = yes }
+}
+dht_toggle_dwarf = {
+	scope = character
+	is_shown = { exists = dynasty }
+	effect = { dht_toggle_force_trait = { ON = dht_on_dwarf RATE = dht_rate_dwarf NOPARENT = dht_np_dwarf } }
+}
+dht_toggle_np_dwarf = {
+	scope = character
+	is_shown = { exists = dynasty }
+	is_valid = { dynasty = { has_variable = dht_on_dwarf } }
+	effect = { dht_toggle_noparent_trait = { NOPARENT = dht_np_dwarf } }
+}
+dht_rate_dec_dwarf = {
+	scope = character
+	is_shown = { exists = dynasty }
+	is_valid = { dynasty = { has_variable = dht_on_dwarf } }
+	effect = { dht_rate_dec_effect_dwarf = yes }
+}
+dht_rate_inc_dwarf = {
+	scope = character
+	is_shown = { exists = dynasty }
+	is_valid = { dynasty = { has_variable = dht_on_dwarf } }
+	effect = { dht_rate_inc_effect_dwarf = yes }
+}
+dht_toggle_fecund = {
+	scope = character
+	is_shown = { exists = dynasty }
+	effect = { dht_toggle_force_trait = { ON = dht_on_fecund RATE = dht_rate_fecund NOPARENT = dht_np_fecund } }
+}
+dht_toggle_np_fecund = {
+	scope = character
+	is_shown = { exists = dynasty }
+	is_valid = { dynasty = { has_variable = dht_on_fecund } }
+	effect = { dht_toggle_noparent_trait = { NOPARENT = dht_np_fecund } }
+}
+dht_rate_dec_fecund = {
+	scope = character
+	is_shown = { exists = dynasty }
+	is_valid = { dynasty = { has_variable = dht_on_fecund } }
+	effect = { dht_rate_dec_effect_fecund = yes }
+}
+dht_rate_inc_fecund = {
+	scope = character
+	is_shown = { exists = dynasty }
+	is_valid = { dynasty = { has_variable = dht_on_fecund } }
+	effect = { dht_rate_inc_effect_fecund = yes }
+}
+dht_toggle_giant = {
+	scope = character
+	is_shown = { exists = dynasty }
+	effect = { dht_toggle_force_trait = { ON = dht_on_giant RATE = dht_rate_giant NOPARENT = dht_np_giant } }
+}
+dht_toggle_np_giant = {
+	scope = character
+	is_shown = { exists = dynasty }
+	is_valid = { dynasty = { has_variable = dht_on_giant } }
+	effect = { dht_toggle_noparent_trait = { NOPARENT = dht_np_giant } }
+}
+dht_rate_dec_giant = {
+	scope = character
+	is_shown = { exists = dynasty }
+	is_valid = { dynasty = { has_variable = dht_on_giant } }
+	effect = { dht_rate_dec_effect_giant = yes }
+}
+dht_rate_inc_giant = {
+	scope = character
+	is_shown = { exists = dynasty }
+	is_valid = { dynasty = { has_variable = dht_on_giant } }
+	effect = { dht_rate_inc_effect_giant = yes }
+}
+dht_toggle_hunchbacked = {
+	scope = character
+	is_shown = { exists = dynasty }
+	effect = { dht_toggle_force_trait = { ON = dht_on_hunchbacked RATE = dht_rate_hunchbacked NOPARENT = dht_np_hunchbacked } }
+}
+dht_toggle_np_hunchbacked = {
+	scope = character
+	is_shown = { exists = dynasty }
+	is_valid = { dynasty = { has_variable = dht_on_hunchbacked } }
+	effect = { dht_toggle_noparent_trait = { NOPARENT = dht_np_hunchbacked } }
+}
+dht_rate_dec_hunchbacked = {
+	scope = character
+	is_shown = { exists = dynasty }
+	is_valid = { dynasty = { has_variable = dht_on_hunchbacked } }
+	effect = { dht_rate_dec_effect_hunchbacked = yes }
+}
+dht_rate_inc_hunchbacked = {
+	scope = character
+	is_shown = { exists = dynasty }
+	is_valid = { dynasty = { has_variable = dht_on_hunchbacked } }
+	effect = { dht_rate_inc_effect_hunchbacked = yes }
+}
+dht_toggle_infertile = {
+	scope = character
+	is_shown = { exists = dynasty }
+	effect = { dht_toggle_force_trait = { ON = dht_on_infertile RATE = dht_rate_infertile NOPARENT = dht_np_infertile } }
+}
+dht_toggle_np_infertile = {
+	scope = character
+	is_shown = { exists = dynasty }
+	is_valid = { dynasty = { has_variable = dht_on_infertile } }
+	effect = { dht_toggle_noparent_trait = { NOPARENT = dht_np_infertile } }
+}
+dht_rate_dec_infertile = {
+	scope = character
+	is_shown = { exists = dynasty }
+	is_valid = { dynasty = { has_variable = dht_on_infertile } }
+	effect = { dht_rate_dec_effect_infertile = yes }
+}
+dht_rate_inc_infertile = {
+	scope = character
+	is_shown = { exists = dynasty }
+	is_valid = { dynasty = { has_variable = dht_on_infertile } }
+	effect = { dht_rate_inc_effect_infertile = yes }
+}
+dht_toggle_intellect_bad_1 = {
+	scope = character
+	is_shown = { exists = dynasty }
+	effect = { dht_toggle_force_trait = { ON = dht_on_intellect_bad_1 RATE = dht_rate_intellect_bad_1 NOPARENT = dht_np_intellect_bad_1 } }
+}
+dht_toggle_np_intellect_bad_1 = {
+	scope = character
+	is_shown = { exists = dynasty }
+	is_valid = { dynasty = { has_variable = dht_on_intellect_bad_1 } }
+	effect = { dht_toggle_noparent_trait = { NOPARENT = dht_np_intellect_bad_1 } }
+}
+dht_rate_dec_intellect_bad_1 = {
+	scope = character
+	is_shown = { exists = dynasty }
+	is_valid = { dynasty = { has_variable = dht_on_intellect_bad_1 } }
+	effect = { dht_rate_dec_effect_intellect_bad_1 = yes }
+}
+dht_rate_inc_intellect_bad_1 = {
+	scope = character
+	is_shown = { exists = dynasty }
+	is_valid = { dynasty = { has_variable = dht_on_intellect_bad_1 } }
+	effect = { dht_rate_inc_effect_intellect_bad_1 = yes }
+}
+dht_toggle_intellect_bad_2 = {
+	scope = character
+	is_shown = { exists = dynasty }
+	effect = { dht_toggle_force_trait = { ON = dht_on_intellect_bad_2 RATE = dht_rate_intellect_bad_2 NOPARENT = dht_np_intellect_bad_2 } }
+}
+dht_toggle_np_intellect_bad_2 = {
+	scope = character
+	is_shown = { exists = dynasty }
+	is_valid = { dynasty = { has_variable = dht_on_intellect_bad_2 } }
+	effect = { dht_toggle_noparent_trait = { NOPARENT = dht_np_intellect_bad_2 } }
+}
+dht_rate_dec_intellect_bad_2 = {
+	scope = character
+	is_shown = { exists = dynasty }
+	is_valid = { dynasty = { has_variable = dht_on_intellect_bad_2 } }
+	effect = { dht_rate_dec_effect_intellect_bad_2 = yes }
+}
+dht_rate_inc_intellect_bad_2 = {
+	scope = character
+	is_shown = { exists = dynasty }
+	is_valid = { dynasty = { has_variable = dht_on_intellect_bad_2 } }
+	effect = { dht_rate_inc_effect_intellect_bad_2 = yes }
+}
+dht_toggle_intellect_bad_3 = {
+	scope = character
+	is_shown = { exists = dynasty }
+	effect = { dht_toggle_force_trait = { ON = dht_on_intellect_bad_3 RATE = dht_rate_intellect_bad_3 NOPARENT = dht_np_intellect_bad_3 } }
+}
+dht_toggle_np_intellect_bad_3 = {
+	scope = character
+	is_shown = { exists = dynasty }
+	is_valid = { dynasty = { has_variable = dht_on_intellect_bad_3 } }
+	effect = { dht_toggle_noparent_trait = { NOPARENT = dht_np_intellect_bad_3 } }
+}
+dht_rate_dec_intellect_bad_3 = {
+	scope = character
+	is_shown = { exists = dynasty }
+	is_valid = { dynasty = { has_variable = dht_on_intellect_bad_3 } }
+	effect = { dht_rate_dec_effect_intellect_bad_3 = yes }
+}
+dht_rate_inc_intellect_bad_3 = {
+	scope = character
+	is_shown = { exists = dynasty }
+	is_valid = { dynasty = { has_variable = dht_on_intellect_bad_3 } }
+	effect = { dht_rate_inc_effect_intellect_bad_3 = yes }
+}
+dht_toggle_intellect_good_1 = {
+	scope = character
+	is_shown = { exists = dynasty }
+	effect = { dht_toggle_force_trait = { ON = dht_on_intellect_good_1 RATE = dht_rate_intellect_good_1 NOPARENT = dht_np_intellect_good_1 } }
+}
+dht_toggle_np_intellect_good_1 = {
+	scope = character
+	is_shown = { exists = dynasty }
+	is_valid = { dynasty = { has_variable = dht_on_intellect_good_1 } }
+	effect = { dht_toggle_noparent_trait = { NOPARENT = dht_np_intellect_good_1 } }
+}
+dht_rate_dec_intellect_good_1 = {
+	scope = character
+	is_shown = { exists = dynasty }
+	is_valid = { dynasty = { has_variable = dht_on_intellect_good_1 } }
+	effect = { dht_rate_dec_effect_intellect_good_1 = yes }
+}
+dht_rate_inc_intellect_good_1 = {
+	scope = character
+	is_shown = { exists = dynasty }
+	is_valid = { dynasty = { has_variable = dht_on_intellect_good_1 } }
+	effect = { dht_rate_inc_effect_intellect_good_1 = yes }
+}
+dht_toggle_intellect_good_2 = {
+	scope = character
+	is_shown = { exists = dynasty }
+	effect = { dht_toggle_force_trait = { ON = dht_on_intellect_good_2 RATE = dht_rate_intellect_good_2 NOPARENT = dht_np_intellect_good_2 } }
+}
+dht_toggle_np_intellect_good_2 = {
+	scope = character
+	is_shown = { exists = dynasty }
+	is_valid = { dynasty = { has_variable = dht_on_intellect_good_2 } }
+	effect = { dht_toggle_noparent_trait = { NOPARENT = dht_np_intellect_good_2 } }
+}
+dht_rate_dec_intellect_good_2 = {
+	scope = character
+	is_shown = { exists = dynasty }
+	is_valid = { dynasty = { has_variable = dht_on_intellect_good_2 } }
+	effect = { dht_rate_dec_effect_intellect_good_2 = yes }
+}
+dht_rate_inc_intellect_good_2 = {
+	scope = character
+	is_shown = { exists = dynasty }
+	is_valid = { dynasty = { has_variable = dht_on_intellect_good_2 } }
+	effect = { dht_rate_inc_effect_intellect_good_2 = yes }
+}
+dht_toggle_intellect_good_3 = {
+	scope = character
+	is_shown = { exists = dynasty }
+	effect = { dht_toggle_force_trait = { ON = dht_on_intellect_good_3 RATE = dht_rate_intellect_good_3 NOPARENT = dht_np_intellect_good_3 } }
+}
+dht_toggle_np_intellect_good_3 = {
+	scope = character
+	is_shown = { exists = dynasty }
+	is_valid = { dynasty = { has_variable = dht_on_intellect_good_3 } }
+	effect = { dht_toggle_noparent_trait = { NOPARENT = dht_np_intellect_good_3 } }
+}
+dht_rate_dec_intellect_good_3 = {
+	scope = character
+	is_shown = { exists = dynasty }
+	is_valid = { dynasty = { has_variable = dht_on_intellect_good_3 } }
+	effect = { dht_rate_dec_effect_intellect_good_3 = yes }
+}
+dht_rate_inc_intellect_good_3 = {
+	scope = character
+	is_shown = { exists = dynasty }
+	is_valid = { dynasty = { has_variable = dht_on_intellect_good_3 } }
+	effect = { dht_rate_inc_effect_intellect_good_3 = yes }
+}
+dht_toggle_lisping = {
+	scope = character
+	is_shown = { exists = dynasty }
+	effect = { dht_toggle_force_trait = { ON = dht_on_lisping RATE = dht_rate_lisping NOPARENT = dht_np_lisping } }
+}
+dht_toggle_np_lisping = {
+	scope = character
+	is_shown = { exists = dynasty }
+	is_valid = { dynasty = { has_variable = dht_on_lisping } }
+	effect = { dht_toggle_noparent_trait = { NOPARENT = dht_np_lisping } }
+}
+dht_rate_dec_lisping = {
+	scope = character
+	is_shown = { exists = dynasty }
+	is_valid = { dynasty = { has_variable = dht_on_lisping } }
+	effect = { dht_rate_dec_effect_lisping = yes }
+}
+dht_rate_inc_lisping = {
+	scope = character
+	is_shown = { exists = dynasty }
+	is_valid = { dynasty = { has_variable = dht_on_lisping } }
+	effect = { dht_rate_inc_effect_lisping = yes }
+}
+dht_toggle_lunatic_genetic = {
+	scope = character
+	is_shown = { exists = dynasty }
+	effect = { dht_toggle_force_trait = { ON = dht_on_lunatic_genetic RATE = dht_rate_lunatic_genetic NOPARENT = dht_np_lunatic_genetic } }
+}
+dht_toggle_np_lunatic_genetic = {
+	scope = character
+	is_shown = { exists = dynasty }
+	is_valid = { dynasty = { has_variable = dht_on_lunatic_genetic } }
+	effect = { dht_toggle_noparent_trait = { NOPARENT = dht_np_lunatic_genetic } }
+}
+dht_rate_dec_lunatic_genetic = {
+	scope = character
+	is_shown = { exists = dynasty }
+	is_valid = { dynasty = { has_variable = dht_on_lunatic_genetic } }
+	effect = { dht_rate_dec_effect_lunatic_genetic = yes }
+}
+dht_rate_inc_lunatic_genetic = {
+	scope = character
+	is_shown = { exists = dynasty }
+	is_valid = { dynasty = { has_variable = dht_on_lunatic_genetic } }
+	effect = { dht_rate_inc_effect_lunatic_genetic = yes }
+}
+dht_toggle_physique_bad_1 = {
+	scope = character
+	is_shown = { exists = dynasty }
+	effect = { dht_toggle_force_trait = { ON = dht_on_physique_bad_1 RATE = dht_rate_physique_bad_1 NOPARENT = dht_np_physique_bad_1 } }
+}
+dht_toggle_np_physique_bad_1 = {
+	scope = character
+	is_shown = { exists = dynasty }
+	is_valid = { dynasty = { has_variable = dht_on_physique_bad_1 } }
+	effect = { dht_toggle_noparent_trait = { NOPARENT = dht_np_physique_bad_1 } }
+}
+dht_rate_dec_physique_bad_1 = {
+	scope = character
+	is_shown = { exists = dynasty }
+	is_valid = { dynasty = { has_variable = dht_on_physique_bad_1 } }
+	effect = { dht_rate_dec_effect_physique_bad_1 = yes }
+}
+dht_rate_inc_physique_bad_1 = {
+	scope = character
+	is_shown = { exists = dynasty }
+	is_valid = { dynasty = { has_variable = dht_on_physique_bad_1 } }
+	effect = { dht_rate_inc_effect_physique_bad_1 = yes }
+}
+dht_toggle_physique_bad_2 = {
+	scope = character
+	is_shown = { exists = dynasty }
+	effect = { dht_toggle_force_trait = { ON = dht_on_physique_bad_2 RATE = dht_rate_physique_bad_2 NOPARENT = dht_np_physique_bad_2 } }
+}
+dht_toggle_np_physique_bad_2 = {
+	scope = character
+	is_shown = { exists = dynasty }
+	is_valid = { dynasty = { has_variable = dht_on_physique_bad_2 } }
+	effect = { dht_toggle_noparent_trait = { NOPARENT = dht_np_physique_bad_2 } }
+}
+dht_rate_dec_physique_bad_2 = {
+	scope = character
+	is_shown = { exists = dynasty }
+	is_valid = { dynasty = { has_variable = dht_on_physique_bad_2 } }
+	effect = { dht_rate_dec_effect_physique_bad_2 = yes }
+}
+dht_rate_inc_physique_bad_2 = {
+	scope = character
+	is_shown = { exists = dynasty }
+	is_valid = { dynasty = { has_variable = dht_on_physique_bad_2 } }
+	effect = { dht_rate_inc_effect_physique_bad_2 = yes }
+}
+dht_toggle_physique_bad_3 = {
+	scope = character
+	is_shown = { exists = dynasty }
+	effect = { dht_toggle_force_trait = { ON = dht_on_physique_bad_3 RATE = dht_rate_physique_bad_3 NOPARENT = dht_np_physique_bad_3 } }
+}
+dht_toggle_np_physique_bad_3 = {
+	scope = character
+	is_shown = { exists = dynasty }
+	is_valid = { dynasty = { has_variable = dht_on_physique_bad_3 } }
+	effect = { dht_toggle_noparent_trait = { NOPARENT = dht_np_physique_bad_3 } }
+}
+dht_rate_dec_physique_bad_3 = {
+	scope = character
+	is_shown = { exists = dynasty }
+	is_valid = { dynasty = { has_variable = dht_on_physique_bad_3 } }
+	effect = { dht_rate_dec_effect_physique_bad_3 = yes }
+}
+dht_rate_inc_physique_bad_3 = {
+	scope = character
+	is_shown = { exists = dynasty }
+	is_valid = { dynasty = { has_variable = dht_on_physique_bad_3 } }
+	effect = { dht_rate_inc_effect_physique_bad_3 = yes }
+}
+dht_toggle_physique_good_1 = {
+	scope = character
+	is_shown = { exists = dynasty }
+	effect = { dht_toggle_force_trait = { ON = dht_on_physique_good_1 RATE = dht_rate_physique_good_1 NOPARENT = dht_np_physique_good_1 } }
+}
+dht_toggle_np_physique_good_1 = {
+	scope = character
+	is_shown = { exists = dynasty }
+	is_valid = { dynasty = { has_variable = dht_on_physique_good_1 } }
+	effect = { dht_toggle_noparent_trait = { NOPARENT = dht_np_physique_good_1 } }
+}
+dht_rate_dec_physique_good_1 = {
+	scope = character
+	is_shown = { exists = dynasty }
+	is_valid = { dynasty = { has_variable = dht_on_physique_good_1 } }
+	effect = { dht_rate_dec_effect_physique_good_1 = yes }
+}
+dht_rate_inc_physique_good_1 = {
+	scope = character
+	is_shown = { exists = dynasty }
+	is_valid = { dynasty = { has_variable = dht_on_physique_good_1 } }
+	effect = { dht_rate_inc_effect_physique_good_1 = yes }
+}
+dht_toggle_physique_good_2 = {
+	scope = character
+	is_shown = { exists = dynasty }
+	effect = { dht_toggle_force_trait = { ON = dht_on_physique_good_2 RATE = dht_rate_physique_good_2 NOPARENT = dht_np_physique_good_2 } }
+}
+dht_toggle_np_physique_good_2 = {
+	scope = character
+	is_shown = { exists = dynasty }
+	is_valid = { dynasty = { has_variable = dht_on_physique_good_2 } }
+	effect = { dht_toggle_noparent_trait = { NOPARENT = dht_np_physique_good_2 } }
+}
+dht_rate_dec_physique_good_2 = {
+	scope = character
+	is_shown = { exists = dynasty }
+	is_valid = { dynasty = { has_variable = dht_on_physique_good_2 } }
+	effect = { dht_rate_dec_effect_physique_good_2 = yes }
+}
+dht_rate_inc_physique_good_2 = {
+	scope = character
+	is_shown = { exists = dynasty }
+	is_valid = { dynasty = { has_variable = dht_on_physique_good_2 } }
+	effect = { dht_rate_inc_effect_physique_good_2 = yes }
+}
+dht_toggle_physique_good_3 = {
+	scope = character
+	is_shown = { exists = dynasty }
+	effect = { dht_toggle_force_trait = { ON = dht_on_physique_good_3 RATE = dht_rate_physique_good_3 NOPARENT = dht_np_physique_good_3 } }
+}
+dht_toggle_np_physique_good_3 = {
+	scope = character
+	is_shown = { exists = dynasty }
+	is_valid = { dynasty = { has_variable = dht_on_physique_good_3 } }
+	effect = { dht_toggle_noparent_trait = { NOPARENT = dht_np_physique_good_3 } }
+}
+dht_rate_dec_physique_good_3 = {
+	scope = character
+	is_shown = { exists = dynasty }
+	is_valid = { dynasty = { has_variable = dht_on_physique_good_3 } }
+	effect = { dht_rate_dec_effect_physique_good_3 = yes }
+}
+dht_rate_inc_physique_good_3 = {
+	scope = character
+	is_shown = { exists = dynasty }
+	is_valid = { dynasty = { has_variable = dht_on_physique_good_3 } }
+	effect = { dht_rate_inc_effect_physique_good_3 = yes }
+}
+dht_toggle_possessed_genetic = {
+	scope = character
+	is_shown = { exists = dynasty }
+	effect = { dht_toggle_force_trait = { ON = dht_on_possessed_genetic RATE = dht_rate_possessed_genetic NOPARENT = dht_np_possessed_genetic } }
+}
+dht_toggle_np_possessed_genetic = {
+	scope = character
+	is_shown = { exists = dynasty }
+	is_valid = { dynasty = { has_variable = dht_on_possessed_genetic } }
+	effect = { dht_toggle_noparent_trait = { NOPARENT = dht_np_possessed_genetic } }
+}
+dht_rate_dec_possessed_genetic = {
+	scope = character
+	is_shown = { exists = dynasty }
+	is_valid = { dynasty = { has_variable = dht_on_possessed_genetic } }
+	effect = { dht_rate_dec_effect_possessed_genetic = yes }
+}
+dht_rate_inc_possessed_genetic = {
+	scope = character
+	is_shown = { exists = dynasty }
+	is_valid = { dynasty = { has_variable = dht_on_possessed_genetic } }
+	effect = { dht_rate_inc_effect_possessed_genetic = yes }
+}
+dht_toggle_scaly = {
+	scope = character
+	is_shown = { exists = dynasty }
+	effect = { dht_toggle_force_trait = { ON = dht_on_scaly RATE = dht_rate_scaly NOPARENT = dht_np_scaly } }
+}
+dht_toggle_np_scaly = {
+	scope = character
+	is_shown = { exists = dynasty }
+	is_valid = { dynasty = { has_variable = dht_on_scaly } }
+	effect = { dht_toggle_noparent_trait = { NOPARENT = dht_np_scaly } }
+}
+dht_rate_dec_scaly = {
+	scope = character
+	is_shown = { exists = dynasty }
+	is_valid = { dynasty = { has_variable = dht_on_scaly } }
+	effect = { dht_rate_dec_effect_scaly = yes }
+}
+dht_rate_inc_scaly = {
+	scope = character
+	is_shown = { exists = dynasty }
+	is_valid = { dynasty = { has_variable = dht_on_scaly } }
+	effect = { dht_rate_inc_effect_scaly = yes }
+}
+dht_toggle_spindly = {
+	scope = character
+	is_shown = { exists = dynasty }
+	effect = { dht_toggle_force_trait = { ON = dht_on_spindly RATE = dht_rate_spindly NOPARENT = dht_np_spindly } }
+}
+dht_toggle_np_spindly = {
+	scope = character
+	is_shown = { exists = dynasty }
+	is_valid = { dynasty = { has_variable = dht_on_spindly } }
+	effect = { dht_toggle_noparent_trait = { NOPARENT = dht_np_spindly } }
+}
+dht_rate_dec_spindly = {
+	scope = character
+	is_shown = { exists = dynasty }
+	is_valid = { dynasty = { has_variable = dht_on_spindly } }
+	effect = { dht_rate_dec_effect_spindly = yes }
+}
+dht_rate_inc_spindly = {
+	scope = character
+	is_shown = { exists = dynasty }
+	is_valid = { dynasty = { has_variable = dht_on_spindly } }
+	effect = { dht_rate_inc_effect_spindly = yes }
+}
+dht_toggle_stuttering = {
+	scope = character
+	is_shown = { exists = dynasty }
+	effect = { dht_toggle_force_trait = { ON = dht_on_stuttering RATE = dht_rate_stuttering NOPARENT = dht_np_stuttering } }
+}
+dht_toggle_np_stuttering = {
+	scope = character
+	is_shown = { exists = dynasty }
+	is_valid = { dynasty = { has_variable = dht_on_stuttering } }
+	effect = { dht_toggle_noparent_trait = { NOPARENT = dht_np_stuttering } }
+}
+dht_rate_dec_stuttering = {
+	scope = character
+	is_shown = { exists = dynasty }
+	is_valid = { dynasty = { has_variable = dht_on_stuttering } }
+	effect = { dht_rate_dec_effect_stuttering = yes }
+}
+dht_rate_inc_stuttering = {
+	scope = character
+	is_shown = { exists = dynasty }
+	is_valid = { dynasty = { has_variable = dht_on_stuttering } }
+	effect = { dht_rate_inc_effect_stuttering = yes }
+}
+dht_toggle_wheezing = {
+	scope = character
+	is_shown = { exists = dynasty }
+	effect = { dht_toggle_force_trait = { ON = dht_on_wheezing RATE = dht_rate_wheezing NOPARENT = dht_np_wheezing } }
+}
+dht_toggle_np_wheezing = {
+	scope = character
+	is_shown = { exists = dynasty }
+	is_valid = { dynasty = { has_variable = dht_on_wheezing } }
+	effect = { dht_toggle_noparent_trait = { NOPARENT = dht_np_wheezing } }
+}
+dht_rate_dec_wheezing = {
+	scope = character
+	is_shown = { exists = dynasty }
+	is_valid = { dynasty = { has_variable = dht_on_wheezing } }
+	effect = { dht_rate_dec_effect_wheezing = yes }
+}
+dht_rate_inc_wheezing = {
+	scope = character
+	is_shown = { exists = dynasty }
+	is_valid = { dynasty = { has_variable = dht_on_wheezing } }
+	effect = { dht_rate_inc_effect_wheezing = yes }
+}

@@ -1,0 +1,1387 @@
+﻿############################################################
+# Defaults / config helpers
+############################################################
+
+mdj_set_var_default = {
+	if = {
+		limit = { NOT = { has_variable = $NAME$ } }
+		set_variable = { name = $NAME$ value = $VALUE$ }
+	}
+}
+
+mdj_bump_seducer_pay_var = {
+	if = {
+		limit = { has_variable = $VAR$ }
+		change_variable = { name = $VAR$ multiply = mdj_seducer_pay_bump_mult }
+	}
+}
+
+# One-shot +1/3 for saves that already had seducer config before 0.6.3
+mdj_apply_seducer_pay_bump_13 = {
+	if = {
+		limit = { NOT = { has_variable = mdj_seducer_pay_bump_13 } }
+		if = {
+			limit = { has_variable = mdj_base_unlanded }
+			mdj_bump_seducer_pay_var = { VAR = mdj_base_unlanded }
+			mdj_bump_seducer_pay_var = { VAR = mdj_base_baron }
+			mdj_bump_seducer_pay_var = { VAR = mdj_base_count }
+			mdj_bump_seducer_pay_var = { VAR = mdj_base_duke }
+			mdj_bump_seducer_pay_var = { VAR = mdj_base_king }
+			mdj_bump_seducer_pay_var = { VAR = mdj_base_emperor }
+			mdj_bump_seducer_pay_var = { VAR = mdj_bonus_married }
+			mdj_bump_seducer_pay_var = { VAR = mdj_bonus_rival_spouse }
+			mdj_bump_seducer_pay_var = { VAR = mdj_bonus_rival_close }
+			mdj_bump_seducer_pay_var = { VAR = mdj_bonus_my_close_spouse }
+			mdj_bump_seducer_pay_var = { VAR = mdj_bonus_my_ext_spouse }
+			mdj_bump_seducer_pay_var = { VAR = mdj_bonus_rival_direct }
+			mdj_bump_seducer_pay_var = { VAR = mdj_bast_unlanded }
+			mdj_bump_seducer_pay_var = { VAR = mdj_bast_baron }
+			mdj_bump_seducer_pay_var = { VAR = mdj_bast_count }
+			mdj_bump_seducer_pay_var = { VAR = mdj_bast_duke }
+			mdj_bump_seducer_pay_var = { VAR = mdj_bast_king }
+			mdj_bump_seducer_pay_var = { VAR = mdj_bast_emperor }
+		}
+		set_variable = mdj_seducer_pay_bump_13
+	}
+}
+
+mdj_ensure_seducer_defaults = {
+	mdj_apply_seducer_pay_bump_13 = yes
+	mdj_set_var_default = { NAME = mdj_body_count VALUE = 0 }
+	mdj_set_var_default = { NAME = mdj_bastard_count VALUE = 0 }
+	mdj_set_var_default = { NAME = mdj_base_unlanded VALUE = mdj_def_base_unlanded }
+	mdj_set_var_default = { NAME = mdj_base_baron VALUE = mdj_def_base_baron }
+	mdj_set_var_default = { NAME = mdj_base_count VALUE = mdj_def_base_count }
+	mdj_set_var_default = { NAME = mdj_base_duke VALUE = mdj_def_base_duke }
+	mdj_set_var_default = { NAME = mdj_base_king VALUE = mdj_def_base_king }
+	mdj_set_var_default = { NAME = mdj_base_emperor VALUE = mdj_def_base_emperor }
+	mdj_set_var_default = { NAME = mdj_bonus_married VALUE = mdj_def_bonus_married }
+	mdj_set_var_default = { NAME = mdj_bonus_rival_spouse VALUE = mdj_def_bonus_rival_spouse }
+	mdj_set_var_default = { NAME = mdj_bonus_rival_close VALUE = mdj_def_bonus_rival_close }
+	mdj_set_var_default = { NAME = mdj_bonus_my_close_spouse VALUE = mdj_def_bonus_my_close_spouse }
+	mdj_set_var_default = { NAME = mdj_bonus_my_ext_spouse VALUE = mdj_def_bonus_my_ext_spouse }
+	mdj_set_var_default = { NAME = mdj_bonus_rival_direct VALUE = mdj_def_bonus_rival_direct }
+	mdj_set_var_default = { NAME = mdj_bast_unlanded VALUE = mdj_def_bast_unlanded }
+	mdj_set_var_default = { NAME = mdj_bast_baron VALUE = mdj_def_bast_baron }
+	mdj_set_var_default = { NAME = mdj_bast_count VALUE = mdj_def_bast_count }
+	mdj_set_var_default = { NAME = mdj_bast_duke VALUE = mdj_def_bast_duke }
+	mdj_set_var_default = { NAME = mdj_bast_king VALUE = mdj_def_bast_king }
+	mdj_set_var_default = { NAME = mdj_bast_emperor VALUE = mdj_def_bast_emperor }
+	mdj_set_var_default = { NAME = mdj_repeat_pct VALUE = mdj_def_repeat_pct }
+}
+
+mdj_toggle_seducer_effect = {
+	if = {
+		limit = { has_variable = mdj_seducer_on }
+		remove_variable = mdj_seducer_on
+	}
+	else = {
+		set_variable = mdj_seducer_on
+		mdj_ensure_seducer_defaults = yes
+		mdj_ensure_history_story = yes
+	}
+}
+
+mdj_ensure_torturer_defaults = {
+	mdj_set_var_default = { NAME = mdj_exec_count VALUE = 0 }
+	mdj_set_var_default = { NAME = mdj_tx_base_unlanded VALUE = mdj_def_tx_base_unlanded }
+	mdj_set_var_default = { NAME = mdj_tx_base_baron VALUE = mdj_def_tx_base_baron }
+	mdj_set_var_default = { NAME = mdj_tx_base_count VALUE = mdj_def_tx_base_count }
+	mdj_set_var_default = { NAME = mdj_tx_base_duke VALUE = mdj_def_tx_base_duke }
+	mdj_set_var_default = { NAME = mdj_tx_base_king VALUE = mdj_def_tx_base_king }
+	mdj_set_var_default = { NAME = mdj_tx_base_emperor VALUE = mdj_def_tx_base_emperor }
+	mdj_set_var_default = { NAME = mdj_tx_bonus_rival VALUE = mdj_def_tx_bonus_rival }
+	mdj_set_var_default = { NAME = mdj_tx_bonus_rival_spouse VALUE = mdj_def_tx_bonus_rival_spouse }
+	mdj_set_var_default = { NAME = mdj_tx_bonus_rival_close VALUE = mdj_def_tx_bonus_rival_close }
+	mdj_set_var_default = { NAME = mdj_tx_bonus_torture VALUE = mdj_def_tx_bonus_torture }
+}
+
+mdj_toggle_torturer_effect = {
+	if = {
+		limit = { has_variable = mdj_torturer_on }
+		remove_variable = mdj_torturer_on
+	}
+	else = {
+		set_variable = mdj_torturer_on
+		mdj_ensure_torturer_defaults = yes
+	}
+}
+
+mdj_ensure_conspirator_defaults = {
+	mdj_set_var_default = { NAME = mdj_murder_count VALUE = 0 }
+	mdj_set_var_default = { NAME = mdj_abduct_count VALUE = 0 }
+	mdj_set_var_default = { NAME = mdj_cp_mur_unlanded VALUE = mdj_def_cp_mur_unlanded }
+	mdj_set_var_default = { NAME = mdj_cp_mur_baron VALUE = mdj_def_cp_mur_baron }
+	mdj_set_var_default = { NAME = mdj_cp_mur_count VALUE = mdj_def_cp_mur_count }
+	mdj_set_var_default = { NAME = mdj_cp_mur_duke VALUE = mdj_def_cp_mur_duke }
+	mdj_set_var_default = { NAME = mdj_cp_mur_king VALUE = mdj_def_cp_mur_king }
+	mdj_set_var_default = { NAME = mdj_cp_mur_emperor VALUE = mdj_def_cp_mur_emperor }
+	mdj_set_var_default = { NAME = mdj_cp_abd_unlanded VALUE = mdj_def_cp_abd_unlanded }
+	mdj_set_var_default = { NAME = mdj_cp_abd_baron VALUE = mdj_def_cp_abd_baron }
+	mdj_set_var_default = { NAME = mdj_cp_abd_count VALUE = mdj_def_cp_abd_count }
+	mdj_set_var_default = { NAME = mdj_cp_abd_duke VALUE = mdj_def_cp_abd_duke }
+	mdj_set_var_default = { NAME = mdj_cp_abd_king VALUE = mdj_def_cp_abd_king }
+	mdj_set_var_default = { NAME = mdj_cp_abd_emperor VALUE = mdj_def_cp_abd_emperor }
+	mdj_set_var_default = { NAME = mdj_cp_mur_rival VALUE = mdj_def_cp_mur_rival }
+	mdj_set_var_default = { NAME = mdj_cp_mur_rival_spouse VALUE = mdj_def_cp_mur_rival_spouse }
+	mdj_set_var_default = { NAME = mdj_cp_mur_rival_close VALUE = mdj_def_cp_mur_rival_close }
+	mdj_set_var_default = { NAME = mdj_cp_mur_secret VALUE = mdj_def_cp_mur_secret }
+	mdj_set_var_default = { NAME = mdj_cp_abd_rival VALUE = mdj_def_cp_abd_rival }
+	mdj_set_var_default = { NAME = mdj_cp_abd_rival_spouse VALUE = mdj_def_cp_abd_rival_spouse }
+	mdj_set_var_default = { NAME = mdj_cp_abd_rival_close VALUE = mdj_def_cp_abd_rival_close }
+	mdj_set_var_default = { NAME = mdj_cp_abd_secret VALUE = mdj_def_cp_abd_secret }
+	mdj_set_var_default = { NAME = mdj_cp_court_pct VALUE = mdj_def_cp_court_pct }
+	mdj_set_var_default = { NAME = mdj_cp_exposed_pct VALUE = mdj_def_cp_exposed_pct }
+}
+
+mdj_toggle_conspirator_effect = {
+	if = {
+		limit = { has_variable = mdj_conspirator_on }
+		remove_variable = mdj_conspirator_on
+	}
+	else = {
+		set_variable = mdj_conspirator_on
+		mdj_ensure_conspirator_defaults = yes
+	}
+}
+
+mdj_cp_config_inc_effect = {
+	mdj_ensure_conspirator_defaults = yes
+	change_variable = { name = $VAR$ add = $STEP$ }
+}
+
+mdj_cp_config_dec_effect = {
+	mdj_ensure_conspirator_defaults = yes
+	if = {
+		limit = { var:$VAR$ >= $STEP$ }
+		change_variable = { name = $VAR$ subtract = $STEP$ }
+	}
+	else = {
+		set_variable = { name = $VAR$ value = 0 }
+	}
+}
+
+mdj_toggle_currency_effect = {
+	if = {
+		limit = { has_variable = mdj_currency_prestige }
+		remove_variable = mdj_currency_prestige
+	}
+	else = {
+		set_variable = mdj_currency_prestige
+	}
+}
+
+mdj_config_inc_effect = {
+	mdj_ensure_seducer_defaults = yes
+	change_variable = { name = $VAR$ add = $STEP$ }
+}
+
+mdj_config_dec_effect = {
+	mdj_ensure_seducer_defaults = yes
+	if = {
+		limit = { var:$VAR$ >= $STEP$ }
+		change_variable = { name = $VAR$ subtract = $STEP$ }
+	}
+	else = {
+		set_variable = { name = $VAR$ value = 0 }
+	}
+}
+
+mdj_tx_config_inc_effect = {
+	mdj_ensure_torturer_defaults = yes
+	change_variable = { name = $VAR$ add = $STEP$ }
+}
+
+mdj_tx_config_dec_effect = {
+	mdj_ensure_torturer_defaults = yes
+	if = {
+		limit = { var:$VAR$ >= $STEP$ }
+		change_variable = { name = $VAR$ subtract = $STEP$ }
+	}
+	else = {
+		set_variable = { name = $VAR$ value = 0 }
+	}
+}
+
+############################################################
+# Tier helpers — THIS = ranked character, payout stored on scope:mdj_player
+############################################################
+
+mdj_calc_lover_base_from_this = {
+	if = {
+		limit = { highest_held_title_tier >= tier_empire }
+		scope:mdj_player = { set_variable = { name = mdj_tier_pay value = var:mdj_base_emperor } }
+	}
+	else_if = {
+		limit = { highest_held_title_tier = tier_kingdom }
+		scope:mdj_player = { set_variable = { name = mdj_tier_pay value = var:mdj_base_king } }
+	}
+	else_if = {
+		limit = { highest_held_title_tier = tier_duchy }
+		scope:mdj_player = { set_variable = { name = mdj_tier_pay value = var:mdj_base_duke } }
+	}
+	else_if = {
+		limit = { highest_held_title_tier = tier_county }
+		scope:mdj_player = { set_variable = { name = mdj_tier_pay value = var:mdj_base_count } }
+	}
+	else_if = {
+		limit = { highest_held_title_tier = tier_barony }
+		scope:mdj_player = { set_variable = { name = mdj_tier_pay value = var:mdj_base_baron } }
+	}
+	else = {
+		scope:mdj_player = { set_variable = { name = mdj_tier_pay value = var:mdj_base_unlanded } }
+	}
+}
+
+mdj_calc_bastard_pay_from_this = {
+	if = {
+		limit = { highest_held_title_tier >= tier_empire }
+		scope:mdj_player = { set_variable = { name = mdj_tier_pay value = var:mdj_bast_emperor } }
+	}
+	else_if = {
+		limit = { highest_held_title_tier = tier_kingdom }
+		scope:mdj_player = { set_variable = { name = mdj_tier_pay value = var:mdj_bast_king } }
+	}
+	else_if = {
+		limit = { highest_held_title_tier = tier_duchy }
+		scope:mdj_player = { set_variable = { name = mdj_tier_pay value = var:mdj_bast_duke } }
+	}
+	else_if = {
+		limit = { highest_held_title_tier = tier_county }
+		scope:mdj_player = { set_variable = { name = mdj_tier_pay value = var:mdj_bast_count } }
+	}
+	else_if = {
+		limit = { highest_held_title_tier = tier_barony }
+		scope:mdj_player = { set_variable = { name = mdj_tier_pay value = var:mdj_bast_baron } }
+	}
+	else = {
+		scope:mdj_player = { set_variable = { name = mdj_tier_pay value = var:mdj_bast_unlanded } }
+	}
+}
+
+mdj_pay_pending_reward = {
+	if = {
+		limit = { var:mdj_pending_reward > 0 }
+		# Put the reward INSIDE the toast so the alert shows the amount.
+		if = {
+			limit = { has_variable = mdj_toast_conspirator }
+			if = {
+				limit = { has_variable = mdj_currency_prestige }
+				send_interface_toast = {
+					type = event_toast_effect_good
+					title = mdj_toast_cp_prestige_title
+					left_icon = root
+					add_prestige = var:mdj_pending_reward
+				}
+			}
+			else = {
+				send_interface_toast = {
+					type = event_toast_effect_good
+					title = mdj_toast_cp_gold_title
+					left_icon = root
+					add_gold = var:mdj_pending_reward
+				}
+			}
+		}
+		else_if = {
+			limit = { has_variable = mdj_toast_torturer }
+			if = {
+				limit = { has_variable = mdj_currency_prestige }
+				send_interface_toast = {
+					type = event_toast_effect_good
+					title = mdj_toast_tx_prestige_title
+					left_icon = root
+					add_prestige = var:mdj_pending_reward
+				}
+			}
+			else = {
+				send_interface_toast = {
+					type = event_toast_effect_good
+					title = mdj_toast_tx_gold_title
+					left_icon = root
+					add_gold = var:mdj_pending_reward
+				}
+			}
+		}
+		else = {
+			if = {
+				limit = { has_variable = mdj_currency_prestige }
+				send_interface_toast = {
+					type = event_toast_effect_good
+					title = mdj_toast_prestige_title
+					left_icon = root
+					add_prestige = var:mdj_pending_reward
+				}
+			}
+			else = {
+				send_interface_toast = {
+					type = event_toast_effect_good
+					title = mdj_toast_gold_title
+					left_icon = root
+					add_gold = var:mdj_pending_reward
+				}
+			}
+		}
+	}
+}
+
+mdj_calc_cp_mur_base_from_this = {
+	if = {
+		limit = { highest_held_title_tier >= tier_empire }
+		scope:mdj_player = { set_variable = { name = mdj_tier_pay value = var:mdj_cp_mur_emperor } }
+	}
+	else_if = {
+		limit = { highest_held_title_tier = tier_kingdom }
+		scope:mdj_player = { set_variable = { name = mdj_tier_pay value = var:mdj_cp_mur_king } }
+	}
+	else_if = {
+		limit = { highest_held_title_tier = tier_duchy }
+		scope:mdj_player = { set_variable = { name = mdj_tier_pay value = var:mdj_cp_mur_duke } }
+	}
+	else_if = {
+		limit = { highest_held_title_tier = tier_county }
+		scope:mdj_player = { set_variable = { name = mdj_tier_pay value = var:mdj_cp_mur_count } }
+	}
+	else_if = {
+		limit = { highest_held_title_tier = tier_barony }
+		scope:mdj_player = { set_variable = { name = mdj_tier_pay value = var:mdj_cp_mur_baron } }
+	}
+	else = {
+		scope:mdj_player = { set_variable = { name = mdj_tier_pay value = var:mdj_cp_mur_unlanded } }
+	}
+}
+
+mdj_calc_cp_abd_base_from_this = {
+	if = {
+		limit = { highest_held_title_tier >= tier_empire }
+		scope:mdj_player = { set_variable = { name = mdj_tier_pay value = var:mdj_cp_abd_emperor } }
+	}
+	else_if = {
+		limit = { highest_held_title_tier = tier_kingdom }
+		scope:mdj_player = { set_variable = { name = mdj_tier_pay value = var:mdj_cp_abd_king } }
+	}
+	else_if = {
+		limit = { highest_held_title_tier = tier_duchy }
+		scope:mdj_player = { set_variable = { name = mdj_tier_pay value = var:mdj_cp_abd_duke } }
+	}
+	else_if = {
+		limit = { highest_held_title_tier = tier_county }
+		scope:mdj_player = { set_variable = { name = mdj_tier_pay value = var:mdj_cp_abd_count } }
+	}
+	else_if = {
+		limit = { highest_held_title_tier = tier_barony }
+		scope:mdj_player = { set_variable = { name = mdj_tier_pay value = var:mdj_cp_abd_baron } }
+	}
+	else = {
+		scope:mdj_player = { set_variable = { name = mdj_tier_pay value = var:mdj_cp_abd_unlanded } }
+	}
+}
+
+############################################################
+# Conspirator — murder / abduction
+############################################################
+
+mdj_conspirator_on_murder = {
+	# scopes from murder_success_pre_filter: owner, target, scheme
+	if = {
+		limit = {
+			exists = scope:owner
+			scope:owner = { mdj_conspirator_active_trigger = yes }
+			exists = scope:target
+			scope:target = { NOT = { has_variable = mdj_murder_rewarded } }
+		}
+		scope:target = { save_scope_as = mdj_victim }
+		scope:owner = {
+			save_scope_as = mdj_player
+			mdj_ensure_conspirator_defaults = yes
+		}
+		scope:mdj_victim = { mdj_calc_cp_mur_base_from_this = yes }
+		scope:mdj_player = {
+			set_variable = { name = mdj_pending_reward value = var:mdj_tier_pay }
+			set_variable = mdj_toast_conspirator
+
+			if = {
+				limit = { scope:mdj_victim = { mdj_victim_rival_of_mdj_player_trigger = yes } }
+				change_variable = { name = mdj_pending_reward add = var:mdj_cp_mur_rival }
+			}
+			if = {
+				limit = { scope:mdj_victim = { mdj_victim_rival_spouse_of_mdj_player_trigger = yes } }
+				change_variable = { name = mdj_pending_reward add = var:mdj_cp_mur_rival_spouse }
+			}
+			if = {
+				limit = { scope:mdj_victim = { mdj_victim_rival_close_of_mdj_player_trigger = yes } }
+				change_variable = { name = mdj_pending_reward add = var:mdj_cp_mur_rival_close }
+			}
+			if = {
+				limit = { mdj_player_knows_victim_secret_trigger = yes }
+				change_variable = { name = mdj_pending_reward add = var:mdj_cp_mur_secret }
+			}
+			if = {
+				limit = { scope:mdj_victim = { mdj_victim_court_or_vassal_of_mdj_player_trigger = yes } }
+				change_variable = { name = mdj_pending_reward multiply = var:mdj_cp_court_pct }
+				change_variable = { name = mdj_pending_reward divide = 100 }
+			}
+			# Exposed / discovered attempt
+			if = {
+				limit = { exists = scope:scheme_discovered }
+				change_variable = { name = mdj_pending_reward multiply = var:mdj_cp_exposed_pct }
+				change_variable = { name = mdj_pending_reward divide = 100 }
+			}
+
+			change_variable = { name = mdj_murder_count add = 1 }
+			if = {
+				limit = {
+					NOT = {
+						is_target_in_variable_list = {
+							name = mdj_murder_list
+							target = scope:mdj_victim
+						}
+					}
+				}
+				add_to_variable_list = {
+					name = mdj_murder_list
+					target = scope:mdj_victim
+				}
+			}
+
+			mdj_pay_pending_reward = yes
+			remove_variable = mdj_pending_reward
+			remove_variable = mdj_tier_pay
+			remove_variable = mdj_toast_conspirator
+		}
+		scope:mdj_victim = { set_variable = mdj_murder_rewarded }
+	}
+}
+
+mdj_conspirator_on_abduct = {
+	# scopes from abduct_succeeded: owner, target, scheme
+	if = {
+		limit = {
+			exists = scope:owner
+			scope:owner = { mdj_conspirator_active_trigger = yes }
+			exists = scope:target
+			scope:target = { NOT = { has_variable = mdj_abduct_rewarded } }
+		}
+		scope:target = { save_scope_as = mdj_victim }
+		scope:owner = {
+			save_scope_as = mdj_player
+			mdj_ensure_conspirator_defaults = yes
+		}
+		scope:mdj_victim = { mdj_calc_cp_abd_base_from_this = yes }
+		scope:mdj_player = {
+			set_variable = { name = mdj_pending_reward value = var:mdj_tier_pay }
+			set_variable = mdj_toast_conspirator
+
+			if = {
+				limit = { scope:mdj_victim = { mdj_victim_rival_of_mdj_player_trigger = yes } }
+				change_variable = { name = mdj_pending_reward add = var:mdj_cp_abd_rival }
+			}
+			if = {
+				limit = { scope:mdj_victim = { mdj_victim_rival_spouse_of_mdj_player_trigger = yes } }
+				change_variable = { name = mdj_pending_reward add = var:mdj_cp_abd_rival_spouse }
+			}
+			if = {
+				limit = { scope:mdj_victim = { mdj_victim_rival_close_of_mdj_player_trigger = yes } }
+				change_variable = { name = mdj_pending_reward add = var:mdj_cp_abd_rival_close }
+			}
+			if = {
+				limit = { mdj_player_knows_victim_secret_trigger = yes }
+				change_variable = { name = mdj_pending_reward add = var:mdj_cp_abd_secret }
+			}
+			if = {
+				limit = { scope:mdj_victim = { mdj_victim_court_or_vassal_of_mdj_player_trigger = yes } }
+				change_variable = { name = mdj_pending_reward multiply = var:mdj_cp_court_pct }
+				change_variable = { name = mdj_pending_reward divide = 100 }
+			}
+
+			change_variable = { name = mdj_abduct_count add = 1 }
+			if = {
+				limit = {
+					NOT = {
+						is_target_in_variable_list = {
+							name = mdj_abduct_list
+							target = scope:mdj_victim
+						}
+					}
+				}
+				add_to_variable_list = {
+					name = mdj_abduct_list
+					target = scope:mdj_victim
+				}
+			}
+
+			mdj_pay_pending_reward = yes
+			remove_variable = mdj_pending_reward
+			remove_variable = mdj_tier_pay
+			remove_variable = mdj_toast_conspirator
+		}
+		scope:mdj_victim = { set_variable = mdj_abduct_rewarded }
+	}
+}
+
+mdj_calc_tx_base_from_this = {
+	# THIS = victim; payout stored on scope:mdj_player
+	if = {
+		limit = { highest_held_title_tier >= tier_empire }
+		scope:mdj_player = { set_variable = { name = mdj_tier_pay value = var:mdj_tx_base_emperor } }
+	}
+	else_if = {
+		limit = { highest_held_title_tier = tier_kingdom }
+		scope:mdj_player = { set_variable = { name = mdj_tier_pay value = var:mdj_tx_base_king } }
+	}
+	else_if = {
+		limit = { highest_held_title_tier = tier_duchy }
+		scope:mdj_player = { set_variable = { name = mdj_tier_pay value = var:mdj_tx_base_duke } }
+	}
+	else_if = {
+		limit = { highest_held_title_tier = tier_county }
+		scope:mdj_player = { set_variable = { name = mdj_tier_pay value = var:mdj_tx_base_count } }
+	}
+	else_if = {
+		limit = { highest_held_title_tier = tier_barony }
+		scope:mdj_player = { set_variable = { name = mdj_tier_pay value = var:mdj_tx_base_baron } }
+	}
+	else = {
+		scope:mdj_player = { set_variable = { name = mdj_tier_pay value = var:mdj_tx_base_unlanded } }
+	}
+}
+
+############################################################
+# Torturer reward (execution / torture only)
+############################################################
+
+mdj_torturer_on_execution = {
+	# THIS / root = victim; scope:killer set by on_death
+	if = {
+		limit = {
+			exists = scope:killer
+			scope:killer = { mdj_torturer_active_trigger = yes }
+			mdj_death_is_execution_or_torture_trigger = yes
+			NOT = { has_variable = mdj_exec_rewarded }
+		}
+		save_scope_as = mdj_victim
+		scope:killer = {
+			save_scope_as = mdj_player
+			mdj_ensure_torturer_defaults = yes
+		}
+		# Capture death method while still on the dying character
+		if = {
+			limit = { mdj_death_is_torture_method_trigger = yes }
+			scope:mdj_player = { set_variable = mdj_tx_was_torture }
+		}
+
+		mdj_calc_tx_base_from_this = yes
+		scope:mdj_player = {
+			set_variable = { name = mdj_pending_reward value = var:mdj_tier_pay }
+			set_variable = mdj_toast_torturer
+
+			if = {
+				limit = { scope:mdj_victim = { mdj_victim_rival_of_mdj_player_trigger = yes } }
+				change_variable = { name = mdj_pending_reward add = var:mdj_tx_bonus_rival }
+			}
+			if = {
+				limit = { scope:mdj_victim = { mdj_victim_rival_spouse_of_mdj_player_trigger = yes } }
+				change_variable = { name = mdj_pending_reward add = var:mdj_tx_bonus_rival_spouse }
+			}
+			if = {
+				limit = { scope:mdj_victim = { mdj_victim_rival_close_of_mdj_player_trigger = yes } }
+				change_variable = { name = mdj_pending_reward add = var:mdj_tx_bonus_rival_close }
+			}
+			if = {
+				limit = { has_variable = mdj_tx_was_torture }
+				change_variable = { name = mdj_pending_reward add = var:mdj_tx_bonus_torture }
+				remove_variable = mdj_tx_was_torture
+			}
+
+			change_variable = { name = mdj_exec_count add = 1 }
+			if = {
+				limit = {
+					NOT = {
+						is_target_in_variable_list = {
+							name = mdj_exec_list
+							target = scope:mdj_victim
+						}
+					}
+				}
+				add_to_variable_list = {
+					name = mdj_exec_list
+					target = scope:mdj_victim
+				}
+			}
+
+			mdj_pay_pending_reward = yes
+			remove_variable = mdj_pending_reward
+			remove_variable = mdj_tier_pay
+			remove_variable = mdj_toast_torturer
+		}
+		set_variable = mdj_exec_rewarded
+	}
+}
+
+############################################################
+# Lover reward
+############################################################
+
+mdj_seducer_on_new_lover = {
+	if = {
+		limit = {
+			mdj_seducer_active_trigger = yes
+			# No reward / body count for your own spouse or concubine
+			NOR = {
+				scope:target = { is_spouse_of = root }
+				scope:target = { is_concubine_of = root }
+				is_concubine_of = scope:target
+			}
+		}
+		mdj_ensure_seducer_defaults = yes
+		save_scope_as = mdj_player
+
+		scope:target = { mdj_calc_lover_base_from_this = yes }
+		set_variable = { name = mdj_pending_reward value = var:mdj_tier_pay }
+
+		if = {
+			limit = { scope:target = { is_married = yes } }
+			change_variable = { name = mdj_pending_reward add = var:mdj_bonus_married }
+		}
+		if = {
+			limit = { scope:target = { mdj_target_rival_spouse_trigger = yes } }
+			change_variable = { name = mdj_pending_reward add = var:mdj_bonus_rival_spouse }
+		}
+		if = {
+			limit = { scope:target = { mdj_target_rival_close_family_trigger = yes } }
+			change_variable = { name = mdj_pending_reward add = var:mdj_bonus_rival_close }
+		}
+		if = {
+			limit = { scope:target = { mdj_target_my_close_family_spouse_trigger = yes } }
+			change_variable = { name = mdj_pending_reward add = var:mdj_bonus_my_close_spouse }
+		}
+		if = {
+			limit = { scope:target = { mdj_target_my_extended_family_spouse_trigger = yes } }
+			change_variable = { name = mdj_pending_reward add = var:mdj_bonus_my_ext_spouse }
+		}
+		if = {
+			limit = { scope:target = { mdj_target_rival_or_nemesis_trigger = yes } }
+			change_variable = { name = mdj_pending_reward add = var:mdj_bonus_rival_direct }
+		}
+
+		if = {
+			limit = { scope:target = { has_variable = mdj_lover_rewarded } }
+			change_variable = { name = mdj_pending_reward multiply = var:mdj_repeat_pct }
+			change_variable = { name = mdj_pending_reward divide = 100 }
+		}
+		else = {
+			# First adventure with this target: unique body count +1 + history list
+			scope:target = { set_variable = mdj_lover_rewarded }
+			change_variable = { name = mdj_body_count add = 1 }
+			mdj_add_to_list_if_missing = {
+				LIST = mdj_lovers_list
+				TARGET = scope:target
+			}
+		}
+
+		mdj_pay_pending_reward = yes
+
+		remove_variable = mdj_pending_reward
+		remove_variable = mdj_tier_pay
+	}
+}
+
+############################################################
+# Bastard reward (unique, other parent tier only)
+############################################################
+
+mdj_pay_bastard_for_player_other_parent = {
+	# THIS/root = child; scope:mdj_player set; scope:mdj_other_parent set
+	save_scope_as = mdj_bastard_child
+	scope:mdj_player = { mdj_ensure_seducer_defaults = yes }
+	scope:mdj_other_parent = { mdj_calc_bastard_pay_from_this = yes }
+	scope:mdj_player = {
+		set_variable = { name = mdj_pending_reward value = var:mdj_tier_pay }
+		mdj_pay_pending_reward = yes
+		change_variable = { name = mdj_bastard_count add = 1 }
+		mdj_add_to_list_if_missing = {
+			LIST = mdj_bastards_list
+			TARGET = scope:mdj_bastard_child
+		}
+		remove_variable = mdj_pending_reward
+		remove_variable = mdj_tier_pay
+	}
+	set_variable = mdj_bastard_rewarded
+}
+
+mdj_try_pay_bastard_reward = {
+	# THIS = child (works from on_birth / on_trait_gained / every_child)
+	if = {
+		limit = { NOT = { has_variable = mdj_bastard_rewarded } }
+		if = {
+			limit = {
+				exists = real_father
+				real_father = { mdj_seducer_active_trigger = yes }
+				exists = mother
+			}
+			real_father = { save_scope_as = mdj_player }
+			mother = { save_scope_as = mdj_other_parent }
+			if = {
+				limit = { mdj_child_is_bastard_of_player_trigger = { PLAYER = scope:mdj_player } }
+				mdj_pay_bastard_for_player_other_parent = yes
+			}
+		}
+		else_if = {
+			limit = {
+				exists = mother
+				mother = { mdj_seducer_active_trigger = yes }
+				exists = real_father
+			}
+			mother = { save_scope_as = mdj_player }
+			real_father = { save_scope_as = mdj_other_parent }
+			if = {
+				limit = { mdj_child_is_bastard_of_player_trigger = { PLAYER = scope:mdj_player } }
+				mdj_pay_bastard_for_player_other_parent = yes
+			}
+		}
+	}
+}
+
+mdj_seducer_on_birth_child = {
+	# Bastard at birth — public OR still secret
+	mdj_try_pay_bastard_reward = yes
+}
+
+mdj_seducer_on_trait_gained = {
+	# Bastardy becomes public later (secret exposed, etc.)
+	# NOTE: exposing secret_disputed_heritage adds disputed_heritage, not bastard.
+	if = {
+		limit = {
+			OR = {
+				scope:trait = trait:bastard
+				scope:trait = trait:wild_oat
+				scope:trait = trait:legitimized_bastard
+				scope:trait = trait:disputed_heritage
+			}
+		}
+		mdj_try_pay_bastard_reward = yes
+	}
+}
+
+# Called from option effects when player picks lovers OR just sex (after the event choice)
+mdj_seducer_pay_from_seduce_option = {
+	if = {
+		limit = {
+			exists = scope:target
+			mdj_seducer_active_trigger = yes
+		}
+		mdj_seducer_on_new_lover = yes
+	}
+}
+
+############################################################
+# Vanilla seduce option effects + Playstyles pay (do not touch seduce_success)
+############################################################
+
+owner_seduce_outcome_become_lovers_option_effects = {
+	show_as_tooltip = { set_relation_lover = scope:target }
+	add_character_flag = { #to assure that this is when the relationship is set
+		flag = consummation_and_relationship
+		days = 10
+	}
+
+	reverse_add_opinion = {
+		target = scope:target
+		modifier = romance_opinion
+		opinion = 20
+	}
+
+	if = {
+		limit = {
+			rite = {
+				rite_has_parameter = piety_gain_from_successful_intrigue_schemes
+			}
+		}
+		add_piety = minor_piety_gain
+	}
+	sacred_shadows_personal_tenet_scheme_reward_effect = yes
+	polyamory_personal_tenet_scheme_reward_effect = yes
+	carnal_exaltation_personal_tenet_scheme_reward_effect = yes
+	pam_seduction_piety_reward_effect = yes
+
+	if = {
+		limit = {
+			has_government = landless_adventurer_government
+			has_perk = mortal_adoration_perk
+			scope:target = { is_ruler = yes }
+		}
+		add_contact = scope:target
+		add_hook_if_possible_default_length_effect = {
+			TARGET = scope:target
+			TYPE = manipulation_hook
+		}
+	}
+
+	if = {
+		limit = {
+			dynasty ?= {
+				has_dynasty_perk = fp1_adventure_legacy_2
+			}
+		}
+		add_prestige = fp1_adventure_legacy_2_prestige_value
+	}
+
+	if = {
+		limit = {
+			is_close_family_of = scope:target
+		}
+		create_character_memory = {
+			type = seduced_family
+
+			participants = {
+				family_member = scope:target
+			}
+		}
+	}
+
+	owner_seduce_outcome_success_send_discovery_event_effect = yes
+
+	# Playstyles: pay when choosing "become lovers"
+	mdj_seducer_pay_from_seduce_option = yes
+}
+
+owner_seduce_outcome_just_sex_effects = {
+	reverse_add_opinion = {
+		target = scope:target
+		modifier = romance_opinion
+		opinion = 20
+	}
+
+	if = {
+		limit = {
+			rite = {
+				rite_has_parameter = piety_gain_from_successful_intrigue_schemes
+			}
+		}
+		add_piety = minor_piety_gain
+	}
+	sacred_shadows_personal_tenet_scheme_reward_effect = yes
+	polyamory_personal_tenet_scheme_reward_effect = yes
+	carnal_exaltation_personal_tenet_scheme_reward_effect = yes
+	pam_seduction_piety_reward_effect = yes
+
+	if = {
+		limit = {
+			dynasty ?= {
+				has_dynasty_perk = fp1_adventure_legacy_2
+			}
+		}
+		add_prestige = fp1_adventure_legacy_2_prestige_value
+	}
+
+	owner_seduce_outcome_success_send_discovery_event_effect = yes
+
+	# Playstyles: pay when choosing "just sex" / ONS
+	mdj_seducer_pay_from_seduce_option = yes
+}
+
+# Safety net: catch bastards (incl. unrevealed) missed by birth/trait timing
+mdj_seducer_bastard_catchup = {
+	if = {
+		limit = { mdj_seducer_active_trigger = yes }
+		every_child = {
+			limit = {
+				is_alive = yes
+				NOT = { has_variable = mdj_bastard_rewarded }
+				mdj_child_is_bastard_of_player_trigger = { PLAYER = root }
+			}
+			mdj_try_pay_bastard_reward = yes
+		}
+	}
+}
+
+mdj_ensure_history_story = {
+	if = {
+		limit = {
+			is_alive = yes
+			NOT = { any_owned_story = { story_type = mdj_history_story } }
+		}
+		create_story = mdj_history_story
+	}
+}
+
+# root = subject whose history we show; scope:mdj_viewer = living player (from GuiScope.AddScope)
+mdj_prepare_view_lists = {
+	mdj_rebuild_history_lists = yes
+	if = {
+		limit = { exists = scope:mdj_viewer }
+		save_scope_as = mdj_subject
+		scope:mdj_viewer = {
+			clear_variable_list = mdj_view_lovers_list
+			clear_variable_list = mdj_view_bastards_list
+			clear_variable_list = mdj_view_exec_list
+			clear_variable_list = mdj_view_murder_list
+			clear_variable_list = mdj_view_abduct_list
+		}
+		every_in_list = {
+			variable = mdj_lovers_list
+			save_temporary_scope_as = mdj_entry
+			scope:mdj_viewer = {
+				add_to_variable_list = {
+					name = mdj_view_lovers_list
+					target = scope:mdj_entry
+				}
+			}
+		}
+		every_in_list = {
+			variable = mdj_bastards_list
+			save_temporary_scope_as = mdj_entry
+			scope:mdj_viewer = {
+				add_to_variable_list = {
+					name = mdj_view_bastards_list
+					target = scope:mdj_entry
+				}
+			}
+		}
+		every_in_list = {
+			variable = mdj_exec_list
+			save_temporary_scope_as = mdj_entry
+			scope:mdj_viewer = {
+				add_to_variable_list = {
+					name = mdj_view_exec_list
+					target = scope:mdj_entry
+				}
+			}
+		}
+		every_in_list = {
+			variable = mdj_murder_list
+			save_temporary_scope_as = mdj_entry
+			scope:mdj_viewer = {
+				add_to_variable_list = {
+					name = mdj_view_murder_list
+					target = scope:mdj_entry
+				}
+			}
+		}
+		every_in_list = {
+			variable = mdj_abduct_list
+			save_temporary_scope_as = mdj_entry
+			scope:mdj_viewer = {
+				add_to_variable_list = {
+					name = mdj_view_abduct_list
+					target = scope:mdj_entry
+				}
+			}
+		}
+	}
+	else = {
+		# Opened as player on self
+		mdj_prepare_view_lists_self = yes
+	}
+}
+
+mdj_prepare_view_lists_self = {
+	clear_variable_list = mdj_view_lovers_list
+	clear_variable_list = mdj_view_bastards_list
+	clear_variable_list = mdj_view_exec_list
+	clear_variable_list = mdj_view_murder_list
+	clear_variable_list = mdj_view_abduct_list
+	every_in_list = {
+		variable = mdj_lovers_list
+		save_temporary_scope_as = mdj_entry
+		add_to_variable_list = { name = mdj_view_lovers_list target = scope:mdj_entry }
+	}
+	every_in_list = {
+		variable = mdj_bastards_list
+		save_temporary_scope_as = mdj_entry
+		add_to_variable_list = { name = mdj_view_bastards_list target = scope:mdj_entry }
+	}
+	every_in_list = {
+		variable = mdj_exec_list
+		save_temporary_scope_as = mdj_entry
+		add_to_variable_list = { name = mdj_view_exec_list target = scope:mdj_entry }
+	}
+	every_in_list = {
+		variable = mdj_murder_list
+		save_temporary_scope_as = mdj_entry
+		add_to_variable_list = { name = mdj_view_murder_list target = scope:mdj_entry }
+	}
+	every_in_list = {
+		variable = mdj_abduct_list
+		save_temporary_scope_as = mdj_entry
+		add_to_variable_list = { name = mdj_view_abduct_list target = scope:mdj_entry }
+	}
+}
+
+mdj_force_add_to_char_list = {
+	if = {
+		limit = {
+			NOT = {
+				is_target_in_variable_list = {
+					name = $LIST$
+					target = $TARGET$
+				}
+			}
+		}
+		add_to_variable_list = {
+			name = $LIST$
+			target = $TARGET$
+			years = 1000
+		}
+	}
+}
+
+# Copy story lists/counts onto a character (used after death so CharacterWindow still works)
+mdj_restore_history_from_story_to_character = {
+	# root = story; var:mdj_for_character = dead (or living) subject
+	if = {
+		limit = { exists = var:mdj_for_character }
+		save_scope_as = mdj_story_src
+		every_in_list = {
+			variable = mdj_lovers_list
+			save_temporary_scope_as = mdj_entry
+			var:mdj_for_character = {
+				mdj_force_add_to_char_list = {
+					LIST = mdj_lovers_list
+					TARGET = scope:mdj_entry
+				}
+			}
+		}
+		every_in_list = {
+			variable = mdj_bastards_list
+			save_temporary_scope_as = mdj_entry
+			var:mdj_for_character = {
+				mdj_force_add_to_char_list = {
+					LIST = mdj_bastards_list
+					TARGET = scope:mdj_entry
+				}
+			}
+		}
+		every_in_list = {
+			variable = mdj_exec_list
+			save_temporary_scope_as = mdj_entry
+			var:mdj_for_character = {
+				mdj_force_add_to_char_list = {
+					LIST = mdj_exec_list
+					TARGET = scope:mdj_entry
+				}
+			}
+		}
+		every_in_list = {
+			variable = mdj_murder_list
+			save_temporary_scope_as = mdj_entry
+			var:mdj_for_character = {
+				mdj_force_add_to_char_list = {
+					LIST = mdj_murder_list
+					TARGET = scope:mdj_entry
+				}
+			}
+		}
+		every_in_list = {
+			variable = mdj_abduct_list
+			save_temporary_scope_as = mdj_entry
+			var:mdj_for_character = {
+				mdj_force_add_to_char_list = {
+					LIST = mdj_abduct_list
+					TARGET = scope:mdj_entry
+				}
+			}
+		}
+		if = {
+			limit = { exists = var:mdj_body_count }
+			var:mdj_for_character = {
+				set_variable = { name = mdj_body_count value = scope:mdj_story_src.var:mdj_body_count }
+				set_dead_character_variable = { name = mdj_body_count value = scope:mdj_story_src.var:mdj_body_count years = 1000 }
+			}
+		}
+		if = {
+			limit = { exists = var:mdj_bastard_count }
+			var:mdj_for_character = {
+				set_variable = { name = mdj_bastard_count value = scope:mdj_story_src.var:mdj_bastard_count }
+				set_dead_character_variable = { name = mdj_bastard_count value = scope:mdj_story_src.var:mdj_bastard_count years = 1000 }
+			}
+		}
+		if = {
+			limit = { exists = var:mdj_exec_count }
+			var:mdj_for_character = {
+				set_variable = { name = mdj_exec_count value = scope:mdj_story_src.var:mdj_exec_count }
+				set_dead_character_variable = { name = mdj_exec_count value = scope:mdj_story_src.var:mdj_exec_count years = 1000 }
+			}
+		}
+		if = {
+			limit = { exists = var:mdj_murder_count }
+			var:mdj_for_character = {
+				set_variable = { name = mdj_murder_count value = scope:mdj_story_src.var:mdj_murder_count }
+				set_dead_character_variable = { name = mdj_murder_count value = scope:mdj_story_src.var:mdj_murder_count years = 1000 }
+			}
+		}
+		if = {
+			limit = { exists = var:mdj_abduct_count }
+			var:mdj_for_character = {
+				set_variable = { name = mdj_abduct_count value = scope:mdj_story_src.var:mdj_abduct_count }
+				set_dead_character_variable = { name = mdj_abduct_count value = scope:mdj_story_src.var:mdj_abduct_count years = 1000 }
+			}
+		}
+	}
+}
+
+# Find this character's history story (may be owned by an heir) and restore lists onto them
+mdj_try_restore_archived_history = {
+	save_scope_as = mdj_subject
+	if = {
+		limit = { exists = dynasty }
+		dynasty = {
+			every_dynasty_member = {
+				limit = {
+					any_owned_story = {
+						story_type = mdj_history_story
+						exists = var:mdj_for_character
+						var:mdj_for_character = scope:mdj_subject
+					}
+				}
+				random_owned_story = {
+					limit = {
+						story_type = mdj_history_story
+						exists = var:mdj_for_character
+						var:mdj_for_character = scope:mdj_subject
+					}
+					mdj_restore_history_from_story_to_character = yes
+				}
+			}
+		}
+	}
+	# Player often inherits the archive story (heir) — check even if not dynast
+	if = {
+		limit = {
+			exists = scope:mdj_viewer
+			scope:mdj_viewer = {
+				any_owned_story = {
+					story_type = mdj_history_story
+					exists = var:mdj_for_character
+					var:mdj_for_character = scope:mdj_subject
+				}
+			}
+		}
+		scope:mdj_viewer = {
+			random_owned_story = {
+				limit = {
+					story_type = mdj_history_story
+					exists = var:mdj_for_character
+					var:mdj_for_character = scope:mdj_subject
+				}
+				mdj_restore_history_from_story_to_character = yes
+			}
+		}
+	}
+	else_if = {
+		limit = {
+			exists = root.player_heir
+			root.player_heir = {
+				any_owned_story = {
+					story_type = mdj_history_story
+					exists = var:mdj_for_character
+					var:mdj_for_character = scope:mdj_subject
+				}
+			}
+		}
+		root.player_heir = {
+			random_owned_story = {
+				limit = {
+					story_type = mdj_history_story
+					exists = var:mdj_for_character
+					var:mdj_for_character = scope:mdj_subject
+				}
+				mdj_restore_history_from_story_to_character = yes
+			}
+		}
+	}
+	# Dynast fallback
+	if = {
+		limit = {
+			NOT = {
+				list_size:mdj_lovers_list > 0
+				list_size:mdj_bastards_list > 0
+				list_size:mdj_exec_list > 0
+			}
+			exists = dynasty.dynast
+		}
+		dynasty.dynast = {
+			every_owned_story = {
+				limit = {
+					story_type = mdj_history_story
+					exists = var:mdj_for_character
+					var:mdj_for_character = scope:mdj_subject
+				}
+				mdj_restore_history_from_story_to_character = yes
+			}
+		}
+	}
+}
+
+# Rebuild list UIs from current relations / children (past history without list entries)
+mdj_add_to_list_if_missing = {
+	if = {
+		limit = {
+			NOT = {
+				is_target_in_variable_list = {
+					name = $LIST$
+					target = $TARGET$
+				}
+			}
+		}
+		mdj_ensure_history_story = yes
+		# Dead characters need timed lists or the entry is wiped immediately
+		if = {
+			limit = { is_alive = no }
+			mdj_force_add_to_char_list = {
+				LIST = $LIST$
+				TARGET = $TARGET$
+			}
+		}
+		else = {
+			add_to_variable_list = {
+				name = $LIST$
+				target = $TARGET$
+			}
+		}
+		# Dual-write to story bag (survives death) — living owner or heir who holds the archive
+		random_owned_story = {
+			limit = { story_type = mdj_history_story }
+			if = {
+				limit = {
+					NOT = {
+						is_target_in_variable_list = {
+							name = $LIST$
+							target = $TARGET$
+						}
+					}
+				}
+				add_to_variable_list = {
+					name = $LIST$
+					target = $TARGET$
+				}
+			}
+		}
+	}
+}
+
+mdj_rebuild_history_lists = {
+	mdj_ensure_seducer_defaults = yes
+	mdj_ensure_torturer_defaults = yes
+	mdj_ensure_conspirator_defaults = yes
+	mdj_ensure_history_story = yes
+
+	# Pull archive from story if this is a dead (or wiped) character
+	mdj_try_restore_archived_history = yes
+
+	# Current lovers / soulmates → lovers list (living)
+	every_relation = {
+		type = lover
+		limit = {
+			NOR = {
+				is_spouse_of = root
+				is_concubine_of = root
+				root = { is_concubine_of = prev }
+			}
+		}
+		save_temporary_scope_as = mdj_hist_target
+		root = {
+			mdj_add_to_list_if_missing = {
+				LIST = mdj_lovers_list
+				TARGET = scope:mdj_hist_target
+			}
+		}
+	}
+	every_relation = {
+		type = soulmate
+		limit = {
+			NOR = {
+				is_spouse_of = root
+				is_concubine_of = root
+				root = { is_concubine_of = prev }
+			}
+		}
+		save_temporary_scope_as = mdj_hist_target
+		root = {
+			mdj_add_to_list_if_missing = {
+				LIST = mdj_lovers_list
+				TARGET = scope:mdj_hist_target
+			}
+		}
+	}
+
+	# Past partners from had_sex memories (includes dead while memory lasts)
+	every_memory = {
+		limit = { has_memory_type = had_sex }
+		if = {
+			limit = { exists = memory_participant:sex_partner }
+			memory_participant:sex_partner = {
+				save_temporary_scope_as = mdj_hist_target
+			}
+			root = {
+				mdj_add_to_list_if_missing = {
+					LIST = mdj_lovers_list
+					TARGET = scope:mdj_hist_target
+				}
+			}
+		}
+	}
+
+	# Bastards living + dead (secret or public)
+	mdj_seducer_bastard_catchup = yes
+	every_child = {
+		even_if_dead = yes
+		limit = {
+			mdj_child_is_bastard_of_player_trigger = { PLAYER = root }
+		}
+		save_temporary_scope_as = mdj_hist_target
+		root = {
+			mdj_add_to_list_if_missing = {
+				LIST = mdj_bastards_list
+				TARGET = scope:mdj_hist_target
+			}
+		}
+	}
+
+	# Sync counters from list sizes when counts are behind
+	if = {
+		limit = {
+			exists = var:mdj_body_count
+			var:mdj_body_count < list_size:mdj_lovers_list
+		}
+		set_variable = { name = mdj_body_count value = list_size:mdj_lovers_list }
+		if = {
+			limit = { is_alive = no }
+			set_dead_character_variable = { name = mdj_body_count value = list_size:mdj_lovers_list years = 1000 }
+		}
+	}
+	else_if = {
+		limit = {
+			NOT = { has_variable = mdj_body_count }
+			list_size:mdj_lovers_list > 0
+		}
+		set_variable = { name = mdj_body_count value = list_size:mdj_lovers_list }
+		if = {
+			limit = { is_alive = no }
+			set_dead_character_variable = { name = mdj_body_count value = list_size:mdj_lovers_list years = 1000 }
+		}
+	}
+	if = {
+		limit = {
+			exists = var:mdj_bastard_count
+			var:mdj_bastard_count < list_size:mdj_bastards_list
+		}
+		set_variable = { name = mdj_bastard_count value = list_size:mdj_bastards_list }
+		if = {
+			limit = { is_alive = no }
+			set_dead_character_variable = { name = mdj_bastard_count value = list_size:mdj_bastards_list years = 1000 }
+		}
+	}
+	else_if = {
+		limit = {
+			NOT = { has_variable = mdj_bastard_count }
+			list_size:mdj_bastards_list > 0
+		}
+		set_variable = { name = mdj_bastard_count value = list_size:mdj_bastards_list }
+		if = {
+			limit = { is_alive = no }
+			set_dead_character_variable = { name = mdj_bastard_count value = list_size:mdj_bastards_list years = 1000 }
+		}
+	}
+
+}

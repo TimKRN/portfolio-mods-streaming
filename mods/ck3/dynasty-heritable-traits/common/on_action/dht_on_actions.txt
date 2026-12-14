@@ -1,0 +1,12 @@
+# Append safely to vanilla on_birth_child (do not redefine its effect block).
+on_birth_child = {
+	on_actions = {
+		dht_on_birth_child
+	}
+}
+
+dht_on_birth_child = {
+	effect = {
+		dht_apply_forced_heritable_traits = yes
+	}
+}

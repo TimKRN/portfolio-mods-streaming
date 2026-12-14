@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<base xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/BUTR/Bannerlord.XmlSchemas/master/ModuleLanguage.xsd">
+  <tags>
+    <tag language="Français" />
+  </tags>
+  <strings>
+    <string id="ACR_ModName" text="Army Composition Rebalance" />
+    <string id="ACR_Group_General" text="Général" />
+    <string id="ACR_Group_Debug" text="Débogage" />
+    <string id="ACR_PreferOwnCulture" text="Privilégier les troupes de sa culture" />
+    <string id="ACR_PreferOwnCultureHint" text="Les seigneurs IA favorisent fortement le recrutement et les upgrades de leur propre culture." />
+    <string id="ACR_BlockBanditPrisoners" text="Bloquer le recrutement de prisonniers bandits" />
+    <string id="ACR_BlockBanditPrisonersHint" text="Les prisonniers bandits ne peuvent pas être recrutés dans les parties." />
+    <string id="ACR_BlockBanditTroops" text="Bloquer le recrutement de troupes bandits" />
+    <string id="ACR_BlockBanditTroopsHint" text="L'IA ne recrutera pas de volontaires bandits (occupation / culture bandit)." />
+    <string id="ACR_DebugFeed" text="Activer le flux de débogage" />
+    <string id="ACR_Culture_Vlandia" text="Vlandia" />
+    <string id="ACR_Culture_Battania" text="Battania" />
+    <string id="ACR_Culture_Sturgia" text="Sturgia" />
+    <string id="ACR_Culture_Nord" text="Nord (Nordiques)" />
+    <string id="ACR_Culture_Aserai" text="Aserai" />
+    <string id="ACR_Culture_Khuzait" text="Khuzait" />
+    <string id="ACR_Culture_Empire" text="Empire" />
+    <string id="ACR_Culture_Others" text="Autres cultures" />
+    <string id="ACR_Culture_OthersHint" text="Toute culture hors Empire / Vlandia / Battania / Sturgia / Nord / Aserai / Khuzait (mods, cultures custom). Les clans mercenaires / factions mineures (Skolderbrotva, Légion, Jawwal…) ne sont pas pilotés par ces %." />
+    <string id="ACR_Enable" text="Activer" />
+    <string id="ACR_EnableHint" text="Active les cibles de composition pour cette culture." />
+    <string id="ACR_InfantryPct" text="Infanterie %" />
+    <string id="ACR_SkirmisherPct" text="Tirailleurs %" />
+    <string id="ACR_ShockInfantryPct" text="Infanterie de choc %" />
+    <string id="ACR_ArcherPct" text="Archers %" />
+    <string id="ACR_CavalryPct" text="Cavalerie de mêlée %" />
+    <string id="ACR_SkirmisherCavalryPct" text="Cavalerie tirailleurs %" />
+    <string id="ACR_CavalryArcherPct" text="Archers montés %" />
+    <string id="ACR_TroopPctHint" text="Part cible de la party du seigneur. Modifier une valeur redistribue les autres pour rester à 100 %. Pour les cadenas, utilisez l'éditeur de composition." />
+    <string id="ACR_DebugFeedHint" text="Campagne uniquement. Suit un groupe IA au hasard par culture et écrit Documents/.../ArmyCompositionRebalance/debug_composition_report.txt toutes les 48 h de jeu." />
+    <string id="ACR_DebugFeedCampaignOnly" text="[ACR] Le flux de débogage ne peut être activé qu'en campagne." />
+    <string id="ACR_ClassificationHintLite" text="Mode léger (menu principal) : noms seulement. Lancez une campagne pour portraits, compétences et armes." />
+    <string id="ACR_ClassificationLiteNotice" text="[ACR] Classification ouverte en mode léger (menu principal). Ouvrez-la en campagne pour portraits, compétences et armes." />
+    <string id="ACR_Msg_SettingsRegistered" text="[ACR] Paramètres MCM enregistrés (Global)." />
+    <string id="ACR_Msg_Loaded" text="Army Composition Rebalance chargé !" />
+    <string id="ACR_OpenCompositionEditor" text="Éditeur de composition d'armée" />
+    <string id="ACR_OpenCompositionEditorBtn" text="Ouvrir" />
+    <string id="ACR_OpenCompositionEditorHint" text="Barres % façon Bataille personnalisée : cadenas + redistrib live à 100 %. Ferme Options d'abord." />
+    <string id="ACR_CompositionEditorTitle" text="Éditeur de composition d'armée" />
+    <string id="ACR_CompositionEditorHint" text="Glissez ou tapez un %. Verrouillez une barre pour la figer ; les autres s'ajustent pour rester à 100 %. Les changements s'appliquent seulement après Valider." />
+    <string id="ACR_CompositionReset" text="Reset preset" />
+    <string id="ACR_CompositionEnableCulture" text="Piloter l'IA pour cette culture" />
+    <string id="ACR_Confirm" text="Valider" />
+    <string id="ACR_CompositionTotal" text="Total : {TOTAL} %" />
+    <string id="ACR_CompositionEditorOpened" text="[ACR] Éditeur de composition ouvert." />
+    <string id="ACR_OpenClassification" text="Menu de classification des troupes" />
+    <string id="ACR_OpenClassificationBtn" text="Ouvrir" />
+    <string id="ACR_OpenClassificationHint" text="Ouvre le sélecteur de classification (ferme Options d'abord pour éviter un freeze). Idéal en campagne pour portraits, compétences et armes." />
+    <string id="ACR_ClassificationOverlayHint" text="[ACR] Classification ouverte (overlay campagne)." />
+    <string id="ACR_NoSkillData" text="Données de compétences indisponibles pour cette troupe." />
+    <string id="ACR_SkillsHeader" text="Compétences" />
+    <string id="ACR_WeaponsHeader" text="Armes" />
+    <string id="ACR_Wpn_Type" text="Type" />
+    <string id="ACR_Wpn_Weight" text="Poids" />
+    <string id="ACR_Wpn_SwingDmg" text="Dégâts de taille" />
+    <string id="ACR_Wpn_SwingSpd" text="Vitesse de maniement" />
+    <string id="ACR_Wpn_ThrustDmg" text="Dégâts d'estoc" />
+    <string id="ACR_Wpn_ThrustSpd" text="Vitesse d'estoc" />
+    <string id="ACR_Wpn_Length" text="Longueur de l'arme" />
+    <string id="ACR_Wpn_Handling" text="Maniement" />
+    <string id="ACR_ClassificationTitle" text="Classification des troupes" />
+    <string id="ACR_CulturesLbl" text="Culture" />
+    <string id="ACR_ClassesLbl" text="Classe" />
+    <string id="ACR_ClassificationHint" text="Choisissez une culture, puis le + d'une classe. Non classé = backlog / reprendre de 0." />
+    <string id="ACR_ChoosePrefix" text="Choisir" />
+    <string id="ACR_Close" text="Fermer" />
+    <string id="ACR_ResetCulture" text="Réinitialiser la culture (auto)" />
+    <string id="ACR_SelectAll" text="Tout sélectionner" />
+    <string id="ACR_BackToDefault" text="Réinitialiser (auto)" />
+    <string id="ACR_Done" text="Terminé" />
+    <string id="ACR_Cancel" text="Annuler" />
+    <string id="ACR_Class_Infantry" text="Infanterie" />
+    <string id="ACR_Class_ShockInfantry" text="Infanterie de choc" />
+    <string id="ACR_Class_Skirmisher" text="Tirailleur" />
+    <string id="ACR_Class_Archer" text="Archer" />
+    <string id="ACR_Class_Cavalry" text="Cavalerie de mêlée" />
+    <string id="ACR_Class_SkirmisherCavalry" text="Cavalerie tirailleurs" />
+    <string id="ACR_Class_CavalryArcher" text="Archers montés" />
+    <string id="ACR_Class_Unclassified" text="Non classé" />
+    <string id="ACR_FilterClass" text="Classe" />
+    <string id="ACR_FilterTier" text="Niveau" />
+    <string id="ACR_FilterAll" text="Tous" />
+    <string id="ACR_FilterShort_Infantry" text="Inf" />
+    <string id="ACR_FilterShort_Shock" text="Choc" />
+    <string id="ACR_FilterShort_Skirmisher" text="Tir" />
+    <string id="ACR_FilterShort_Archer" text="Arc" />
+    <string id="ACR_FilterShort_Cavalry" text="Cav" />
+    <string id="ACR_FilterShort_SkirmCav" text="CavT" />
+    <string id="ACR_FilterShort_HorseArcher" text="ArcM" />
+    <string id="ACR_FilterShort_Unclassified" text="N/C" />
+  </strings>
+</base>

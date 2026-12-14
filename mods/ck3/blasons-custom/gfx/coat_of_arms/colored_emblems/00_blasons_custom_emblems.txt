@@ -1,0 +1,4 @@
+ce_joli_coeur.dds = { colors = 3 category = nature }
+ce_bordeaux_coupe.dds = { colors = 3 category = manmade }
+ce_cuore_bello.dds = { colors = 3 category = nature }
+ce_peche_originel.dds = { colors = 3 category = nature }

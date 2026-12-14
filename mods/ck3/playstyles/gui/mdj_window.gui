@@ -1,0 +1,801 @@
+﻿window = {
+	name = "mdj_config_window"
+	layer = top
+	parentanchor = center
+	size = { 700 700 }
+	visible = "[And( GetPlayer.IsValid, GetVariableSystem.Exists( 'mdj_show_config' ) )]"
+	visible_at_creation = no
+	alwaystransparent = no
+	filter_mouse = all
+	using = Window_Background
+	using = Window_Movable
+	using = Animation_ShowHide_Standard
+
+	vbox = {
+		using = Window_Margins
+		spacing = 4
+		layoutpolicy_horizontal = expanding
+		layoutpolicy_vertical = expanding
+
+		header_pattern = {
+			layoutpolicy_horizontal = expanding
+			blockoverride "header_text" { text = "mdj_window_title" }
+			blockoverride "button_close" {
+				onclick = "[GetVariableSystem.Clear( 'mdj_show_config' )]"
+			}
+		}
+
+		text_multi = {
+			text = "mdj_window_desc"
+			tooltip = "mdj_rules_note"
+			max_width = 640
+			layoutpolicy_horizontal = expanding
+		}
+
+		hbox = {
+			layoutpolicy_horizontal = expanding
+			spacing = 8
+			margin_right = 16
+			text_single = { text = "mdj_currency_label" min_width = 100 }
+			button_standard = {
+				size = { 70 30 }
+				text = "mdj_currency_gold"
+				onclick = "[GetScriptedGui('mdj_toggle_currency').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+				enabled = "[And( Or( Or( GetPlayer.MakeScope.Var('mdj_seducer_on').IsSet, GetPlayer.MakeScope.Var('mdj_torturer_on').IsSet ), GetPlayer.MakeScope.Var('mdj_conspirator_on').IsSet ), GetPlayer.MakeScope.Var('mdj_currency_prestige').IsSet )]"
+				down = "[Not( GetPlayer.MakeScope.Var('mdj_currency_prestige').IsSet )]"
+			}
+			button_standard = {
+				size = { 90 30 }
+				text = "mdj_currency_prestige"
+				onclick = "[GetScriptedGui('mdj_toggle_currency').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+				enabled = "[And( Or( Or( GetPlayer.MakeScope.Var('mdj_seducer_on').IsSet, GetPlayer.MakeScope.Var('mdj_torturer_on').IsSet ), GetPlayer.MakeScope.Var('mdj_conspirator_on').IsSet ), Not( GetPlayer.MakeScope.Var('mdj_currency_prestige').IsSet ) )]"
+				down = "[GetPlayer.MakeScope.Var('mdj_currency_prestige').IsSet]"
+			}
+			expand = {}
+		}
+
+			hbox = {
+				layoutpolicy_horizontal = expanding
+				spacing = 8
+			margin_right = 16
+			text_single = { text = "mdj_filter_label" min_width = 100 }
+			button_standard = {
+				size = { 120 30 }
+						text = "mdj_seducer_title"
+				onclick = "[GetVariableSystem.Set( 'mdj_cfg_filter', 'seducer' )]"
+				down = "[Or( Not( GetVariableSystem.Exists( 'mdj_cfg_filter' ) ), EqualTo_string( GetVariableSystem.Get( 'mdj_cfg_filter' ), 'seducer' ) )]"
+			}
+			button_standard = {
+				size = { 120 30 }
+				text = "mdj_torturer_title"
+				onclick = "[GetVariableSystem.Set( 'mdj_cfg_filter', 'torturer' )]"
+				down = "[EqualTo_string( GetVariableSystem.Get( 'mdj_cfg_filter' ), 'torturer' )]"
+			}
+			button_standard = {
+				size = { 120 30 }
+				text = "mdj_conspirator_title"
+				onclick = "[GetVariableSystem.Set( 'mdj_cfg_filter', 'conspirator' )]"
+				down = "[EqualTo_string( GetVariableSystem.Get( 'mdj_cfg_filter' ), 'conspirator' )]"
+			}
+			expand = {}
+		}
+
+		# ===== Seducer panel =====
+		vbox = {
+			visible = "[Or( Not( GetVariableSystem.Exists( 'mdj_cfg_filter' ) ), EqualTo_string( GetVariableSystem.Get( 'mdj_cfg_filter' ), 'seducer' ) )]"
+			spacing = 4
+			layoutpolicy_horizontal = expanding
+			layoutpolicy_vertical = expanding
+
+			hbox = {
+				layoutpolicy_horizontal = expanding
+				spacing = 8
+				margin_right = 16
+				text_single = {
+					text = "mdj_seducer_title"
+					default_format = "#high"
+					min_width = 200
+				}
+				expand = {}
+				button_standard = {
+					size = { 90 30 }
+					text = "mdj_toggle_on"
+					onclick = "[GetScriptedGui('mdj_toggle_seducer').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+					visible = "[Not( GetPlayer.MakeScope.Var('mdj_seducer_on').IsSet )]"
+				}
+				button_standard = {
+					size = { 100 30 }
+					text = "mdj_toggle_off"
+					onclick = "[GetScriptedGui('mdj_toggle_seducer').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+					visible = "[GetPlayer.MakeScope.Var('mdj_seducer_on').IsSet]"
+					down = "[GetPlayer.MakeScope.Var('mdj_seducer_on').IsSet]"
+				}
+			}
+
+			hbox = {
+				layoutpolicy_horizontal = expanding
+				spacing = 8
+				margin_right = 16
+				text_single = { text = "mdj_body_count_label" tooltip = "mdj_body_count_tt" }
+				text_single = {
+					raw_text = "[GetPlayer.MakeScope.Var('mdj_body_count').GetValue]"
+					min_width = 40
+					visible = "[GetPlayer.MakeScope.Var('mdj_body_count').IsSet]"
+				}
+				text_single = {
+					text = "mdj_body_count_zero"
+					min_width = 40
+					visible = "[Not( GetPlayer.MakeScope.Var('mdj_body_count').IsSet )]"
+				}
+				button_standard = {
+					size = { 70 28 }
+					text = "mdj_open_lovers_btn"
+					tooltip = "mdj_open_lovers_tt"
+					onclick = "[GetScriptedGui('mdj_prepare_view_lists').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+					onclick = "[GetVariableSystem.Clear( 'mdj_list_use_charwindow' )]"
+					onclick = "[GetVariableSystem.Clear( 'mdj_show_bastards_list' )]"
+					onclick = "[GetVariableSystem.Clear( 'mdj_show_exec_list' )]"
+					onclick = "[GetVariableSystem.Clear( 'mdj_show_murder_list' )]"
+					onclick = "[GetVariableSystem.Clear( 'mdj_show_abduct_list' )]"
+					onclick = "[GetVariableSystem.Set( 'mdj_show_lovers_list', '1' )]"
+				}
+				spacer = { size = { 16 1 } }
+				text_single = { text = "mdj_bastard_count_label" tooltip = "mdj_bastard_count_tt" }
+				text_single = {
+					raw_text = "[GetPlayer.MakeScope.Var('mdj_bastard_count').GetValue]"
+					min_width = 40
+					visible = "[GetPlayer.MakeScope.Var('mdj_bastard_count').IsSet]"
+				}
+				text_single = {
+					text = "mdj_body_count_zero"
+					min_width = 40
+					visible = "[Not( GetPlayer.MakeScope.Var('mdj_bastard_count').IsSet )]"
+				}
+				button_standard = {
+					size = { 70 28 }
+					text = "mdj_open_bastards_btn"
+					tooltip = "mdj_open_bastards_tt"
+					onclick = "[GetScriptedGui('mdj_prepare_view_lists').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+					onclick = "[GetVariableSystem.Clear( 'mdj_list_use_charwindow' )]"
+					onclick = "[GetVariableSystem.Clear( 'mdj_show_lovers_list' )]"
+					onclick = "[GetVariableSystem.Clear( 'mdj_show_exec_list' )]"
+					onclick = "[GetVariableSystem.Clear( 'mdj_show_murder_list' )]"
+					onclick = "[GetVariableSystem.Clear( 'mdj_show_abduct_list' )]"
+					onclick = "[GetVariableSystem.Set( 'mdj_show_bastards_list', '1' )]"
+				}
+				expand = {}
+			}
+
+			scrollarea = {
+				layoutpolicy_horizontal = expanding
+				layoutpolicy_vertical = expanding
+				minimumsize = { 0 420 }
+				scrollbarpolicy_horizontal = always_off
+				scrollbarpolicy_vertical = always_on
+				scissor = yes
+				scrollbar_vertical = { using = Scrollbar_Vertical }
+
+				scrollwidget = {
+					vbox = {
+						spacing = 3
+						margin_right = 24
+						layoutpolicy_horizontal = expanding
+
+					text_single = { text = "mdj_section_base" default_format = "#high" }
+
+					hbox = {
+						spacing = 6
+						margin_right = 8
+						text_single = { text = "mdj_cfg_base_unlanded" min_width = 280 max_width = 280 }
+						button_standard = { size = { 30 26 } text = "mdj_gold_dec" onclick = "[GetScriptedGui('mdj_dec_base_unlanded').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" enabled = "[GetPlayer.MakeScope.Var('mdj_seducer_on').IsSet]" }
+						text_single = { raw_text = "[GetPlayer.MakeScope.Var('mdj_base_unlanded').GetValue]" min_width = 48 max_width = 48 align = center }
+						button_standard = { size = { 30 26 } text = "mdj_gold_inc" onclick = "[GetScriptedGui('mdj_inc_base_unlanded').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" enabled = "[GetPlayer.MakeScope.Var('mdj_seducer_on').IsSet]" }
+					}
+					hbox = {
+						spacing = 6
+						margin_right = 8
+						text_single = { text = "mdj_cfg_base_baron" min_width = 280 max_width = 280 }
+						button_standard = { size = { 30 26 } text = "mdj_gold_dec" onclick = "[GetScriptedGui('mdj_dec_base_baron').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" enabled = "[GetPlayer.MakeScope.Var('mdj_seducer_on').IsSet]" }
+						text_single = { raw_text = "[GetPlayer.MakeScope.Var('mdj_base_baron').GetValue]" min_width = 48 max_width = 48 align = center }
+						button_standard = { size = { 30 26 } text = "mdj_gold_inc" onclick = "[GetScriptedGui('mdj_inc_base_baron').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" enabled = "[GetPlayer.MakeScope.Var('mdj_seducer_on').IsSet]" }
+					}
+					hbox = {
+						spacing = 6
+						margin_right = 8
+						text_single = { text = "mdj_cfg_base_count" min_width = 280 max_width = 280 }
+						button_standard = { size = { 30 26 } text = "mdj_gold_dec" onclick = "[GetScriptedGui('mdj_dec_base_count').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" enabled = "[GetPlayer.MakeScope.Var('mdj_seducer_on').IsSet]" }
+						text_single = { raw_text = "[GetPlayer.MakeScope.Var('mdj_base_count').GetValue]" min_width = 48 max_width = 48 align = center }
+						button_standard = { size = { 30 26 } text = "mdj_gold_inc" onclick = "[GetScriptedGui('mdj_inc_base_count').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" enabled = "[GetPlayer.MakeScope.Var('mdj_seducer_on').IsSet]" }
+					}
+					hbox = {
+						spacing = 6
+						margin_right = 8
+						text_single = { text = "mdj_cfg_base_duke" min_width = 280 max_width = 280 }
+						button_standard = { size = { 30 26 } text = "mdj_gold_dec" onclick = "[GetScriptedGui('mdj_dec_base_duke').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" enabled = "[GetPlayer.MakeScope.Var('mdj_seducer_on').IsSet]" }
+						text_single = { raw_text = "[GetPlayer.MakeScope.Var('mdj_base_duke').GetValue]" min_width = 48 max_width = 48 align = center }
+						button_standard = { size = { 30 26 } text = "mdj_gold_inc" onclick = "[GetScriptedGui('mdj_inc_base_duke').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" enabled = "[GetPlayer.MakeScope.Var('mdj_seducer_on').IsSet]" }
+					}
+					hbox = {
+						spacing = 6
+						margin_right = 8
+						text_single = { text = "mdj_cfg_base_king" min_width = 280 max_width = 280 }
+						button_standard = { size = { 30 26 } text = "mdj_gold_dec" onclick = "[GetScriptedGui('mdj_dec_base_king').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" enabled = "[GetPlayer.MakeScope.Var('mdj_seducer_on').IsSet]" }
+						text_single = { raw_text = "[GetPlayer.MakeScope.Var('mdj_base_king').GetValue]" min_width = 48 max_width = 48 align = center }
+						button_standard = { size = { 30 26 } text = "mdj_gold_inc" onclick = "[GetScriptedGui('mdj_inc_base_king').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" enabled = "[GetPlayer.MakeScope.Var('mdj_seducer_on').IsSet]" }
+					}
+					hbox = {
+						spacing = 6
+						margin_right = 8
+						text_single = { text = "mdj_cfg_base_emperor" min_width = 280 max_width = 280 }
+						button_standard = { size = { 30 26 } text = "mdj_gold_dec" onclick = "[GetScriptedGui('mdj_dec_base_emperor').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" enabled = "[GetPlayer.MakeScope.Var('mdj_seducer_on').IsSet]" }
+						text_single = { raw_text = "[GetPlayer.MakeScope.Var('mdj_base_emperor').GetValue]" min_width = 48 max_width = 48 align = center }
+						button_standard = { size = { 30 26 } text = "mdj_gold_inc" onclick = "[GetScriptedGui('mdj_inc_base_emperor').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" enabled = "[GetPlayer.MakeScope.Var('mdj_seducer_on').IsSet]" }
+					}
+
+					text_single = { text = "mdj_section_bonus" default_format = "#high" }
+
+					hbox = {
+						spacing = 6
+						margin_right = 8
+						text_single = { text = "mdj_cfg_bonus_married" min_width = 280 max_width = 280 }
+						button_standard = { size = { 30 26 } text = "mdj_gold_dec" onclick = "[GetScriptedGui('mdj_dec_bonus_married').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" enabled = "[GetPlayer.MakeScope.Var('mdj_seducer_on').IsSet]" }
+						text_single = { raw_text = "[GetPlayer.MakeScope.Var('mdj_bonus_married').GetValue]" min_width = 48 max_width = 48 align = center }
+						button_standard = { size = { 30 26 } text = "mdj_gold_inc" onclick = "[GetScriptedGui('mdj_inc_bonus_married').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" enabled = "[GetPlayer.MakeScope.Var('mdj_seducer_on').IsSet]" }
+					}
+					hbox = {
+						spacing = 6
+						margin_right = 8
+						text_single = { text = "mdj_cfg_bonus_rival_spouse" min_width = 280 max_width = 280 }
+						button_standard = { size = { 30 26 } text = "mdj_gold_dec" onclick = "[GetScriptedGui('mdj_dec_bonus_rival_spouse').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" enabled = "[GetPlayer.MakeScope.Var('mdj_seducer_on').IsSet]" }
+						text_single = { raw_text = "[GetPlayer.MakeScope.Var('mdj_bonus_rival_spouse').GetValue]" min_width = 48 max_width = 48 align = center }
+						button_standard = { size = { 30 26 } text = "mdj_gold_inc" onclick = "[GetScriptedGui('mdj_inc_bonus_rival_spouse').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" enabled = "[GetPlayer.MakeScope.Var('mdj_seducer_on').IsSet]" }
+					}
+					hbox = {
+						spacing = 6
+						margin_right = 8
+						text_single = { text = "mdj_cfg_bonus_rival_close" min_width = 280 max_width = 280 }
+						button_standard = { size = { 30 26 } text = "mdj_gold_dec" onclick = "[GetScriptedGui('mdj_dec_bonus_rival_close').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" enabled = "[GetPlayer.MakeScope.Var('mdj_seducer_on').IsSet]" }
+						text_single = { raw_text = "[GetPlayer.MakeScope.Var('mdj_bonus_rival_close').GetValue]" min_width = 48 max_width = 48 align = center }
+						button_standard = { size = { 30 26 } text = "mdj_gold_inc" onclick = "[GetScriptedGui('mdj_inc_bonus_rival_close').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" enabled = "[GetPlayer.MakeScope.Var('mdj_seducer_on').IsSet]" }
+					}
+					hbox = {
+						spacing = 6
+						margin_right = 8
+						text_single = { text = "mdj_cfg_bonus_my_close_spouse" min_width = 280 max_width = 280 }
+						button_standard = { size = { 30 26 } text = "mdj_gold_dec" onclick = "[GetScriptedGui('mdj_dec_bonus_my_close_spouse').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" enabled = "[GetPlayer.MakeScope.Var('mdj_seducer_on').IsSet]" }
+						text_single = { raw_text = "[GetPlayer.MakeScope.Var('mdj_bonus_my_close_spouse').GetValue]" min_width = 48 max_width = 48 align = center }
+						button_standard = { size = { 30 26 } text = "mdj_gold_inc" onclick = "[GetScriptedGui('mdj_inc_bonus_my_close_spouse').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" enabled = "[GetPlayer.MakeScope.Var('mdj_seducer_on').IsSet]" }
+					}
+					hbox = {
+						spacing = 6
+						margin_right = 8
+						text_single = { text = "mdj_cfg_bonus_my_ext_spouse" min_width = 280 max_width = 280 }
+						button_standard = { size = { 30 26 } text = "mdj_gold_dec" onclick = "[GetScriptedGui('mdj_dec_bonus_my_ext_spouse').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" enabled = "[GetPlayer.MakeScope.Var('mdj_seducer_on').IsSet]" }
+						text_single = { raw_text = "[GetPlayer.MakeScope.Var('mdj_bonus_my_ext_spouse').GetValue]" min_width = 48 max_width = 48 align = center }
+						button_standard = { size = { 30 26 } text = "mdj_gold_inc" onclick = "[GetScriptedGui('mdj_inc_bonus_my_ext_spouse').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" enabled = "[GetPlayer.MakeScope.Var('mdj_seducer_on').IsSet]" }
+					}
+					hbox = {
+						spacing = 6
+						margin_right = 8
+						text_single = { text = "mdj_cfg_bonus_rival_direct" min_width = 280 max_width = 280 }
+						button_standard = { size = { 30 26 } text = "mdj_gold_dec" onclick = "[GetScriptedGui('mdj_dec_bonus_rival_direct').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" enabled = "[GetPlayer.MakeScope.Var('mdj_seducer_on').IsSet]" }
+						text_single = { raw_text = "[GetPlayer.MakeScope.Var('mdj_bonus_rival_direct').GetValue]" min_width = 48 max_width = 48 align = center }
+						button_standard = { size = { 30 26 } text = "mdj_gold_inc" onclick = "[GetScriptedGui('mdj_inc_bonus_rival_direct').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" enabled = "[GetPlayer.MakeScope.Var('mdj_seducer_on').IsSet]" }
+					}
+
+					text_single = { text = "mdj_section_bastard" default_format = "#high" }
+
+					hbox = {
+						spacing = 6
+						margin_right = 8
+						text_single = { text = "mdj_cfg_bast_unlanded" min_width = 280 max_width = 280 }
+						button_standard = { size = { 30 26 } text = "mdj_gold_dec" onclick = "[GetScriptedGui('mdj_dec_bast_unlanded').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" enabled = "[GetPlayer.MakeScope.Var('mdj_seducer_on').IsSet]" }
+						text_single = { raw_text = "[GetPlayer.MakeScope.Var('mdj_bast_unlanded').GetValue]" min_width = 48 max_width = 48 align = center }
+						button_standard = { size = { 30 26 } text = "mdj_gold_inc" onclick = "[GetScriptedGui('mdj_inc_bast_unlanded').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" enabled = "[GetPlayer.MakeScope.Var('mdj_seducer_on').IsSet]" }
+					}
+					hbox = {
+						spacing = 6
+						margin_right = 8
+						text_single = { text = "mdj_cfg_bast_baron" min_width = 280 max_width = 280 }
+						button_standard = { size = { 30 26 } text = "mdj_gold_dec" onclick = "[GetScriptedGui('mdj_dec_bast_baron').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" enabled = "[GetPlayer.MakeScope.Var('mdj_seducer_on').IsSet]" }
+						text_single = { raw_text = "[GetPlayer.MakeScope.Var('mdj_bast_baron').GetValue]" min_width = 48 max_width = 48 align = center }
+						button_standard = { size = { 30 26 } text = "mdj_gold_inc" onclick = "[GetScriptedGui('mdj_inc_bast_baron').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" enabled = "[GetPlayer.MakeScope.Var('mdj_seducer_on').IsSet]" }
+					}
+					hbox = {
+						spacing = 6
+						margin_right = 8
+						text_single = { text = "mdj_cfg_bast_count" min_width = 280 max_width = 280 }
+						button_standard = { size = { 30 26 } text = "mdj_gold_dec" onclick = "[GetScriptedGui('mdj_dec_bast_count').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" enabled = "[GetPlayer.MakeScope.Var('mdj_seducer_on').IsSet]" }
+						text_single = { raw_text = "[GetPlayer.MakeScope.Var('mdj_bast_count').GetValue]" min_width = 48 max_width = 48 align = center }
+						button_standard = { size = { 30 26 } text = "mdj_gold_inc" onclick = "[GetScriptedGui('mdj_inc_bast_count').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" enabled = "[GetPlayer.MakeScope.Var('mdj_seducer_on').IsSet]" }
+					}
+					hbox = {
+						spacing = 6
+						margin_right = 8
+						text_single = { text = "mdj_cfg_bast_duke" min_width = 280 max_width = 280 }
+						button_standard = { size = { 30 26 } text = "mdj_gold_dec" onclick = "[GetScriptedGui('mdj_dec_bast_duke').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" enabled = "[GetPlayer.MakeScope.Var('mdj_seducer_on').IsSet]" }
+						text_single = { raw_text = "[GetPlayer.MakeScope.Var('mdj_bast_duke').GetValue]" min_width = 48 max_width = 48 align = center }
+						button_standard = { size = { 30 26 } text = "mdj_gold_inc" onclick = "[GetScriptedGui('mdj_inc_bast_duke').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" enabled = "[GetPlayer.MakeScope.Var('mdj_seducer_on').IsSet]" }
+					}
+					hbox = {
+						spacing = 6
+						margin_right = 8
+						text_single = { text = "mdj_cfg_bast_king" min_width = 280 max_width = 280 }
+						button_standard = { size = { 30 26 } text = "mdj_gold_dec" onclick = "[GetScriptedGui('mdj_dec_bast_king').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" enabled = "[GetPlayer.MakeScope.Var('mdj_seducer_on').IsSet]" }
+						text_single = { raw_text = "[GetPlayer.MakeScope.Var('mdj_bast_king').GetValue]" min_width = 48 max_width = 48 align = center }
+						button_standard = { size = { 30 26 } text = "mdj_gold_inc" onclick = "[GetScriptedGui('mdj_inc_bast_king').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" enabled = "[GetPlayer.MakeScope.Var('mdj_seducer_on').IsSet]" }
+					}
+					hbox = {
+						spacing = 6
+						margin_right = 8
+						text_single = { text = "mdj_cfg_bast_emperor" min_width = 280 max_width = 280 }
+						button_standard = { size = { 30 26 } text = "mdj_gold_dec" onclick = "[GetScriptedGui('mdj_dec_bast_emperor').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" enabled = "[GetPlayer.MakeScope.Var('mdj_seducer_on').IsSet]" }
+						text_single = { raw_text = "[GetPlayer.MakeScope.Var('mdj_bast_emperor').GetValue]" min_width = 48 max_width = 48 align = center }
+						button_standard = { size = { 30 26 } text = "mdj_gold_inc" onclick = "[GetScriptedGui('mdj_inc_bast_emperor').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" enabled = "[GetPlayer.MakeScope.Var('mdj_seducer_on').IsSet]" }
+					}
+
+					}
+				}
+			}
+		}
+
+		# ===== Torturer panel =====
+		vbox = {
+			visible = "[EqualTo_string( GetVariableSystem.Get( 'mdj_cfg_filter' ), 'torturer' )]"
+			spacing = 4
+			layoutpolicy_horizontal = expanding
+			layoutpolicy_vertical = expanding
+
+			hbox = {
+				layoutpolicy_horizontal = expanding
+				spacing = 8
+				margin_right = 16
+				text_single = {
+					text = "mdj_torturer_title"
+					default_format = "#high"
+					min_width = 200
+				}
+				expand = {}
+				button_standard = {
+					size = { 90 30 }
+					text = "mdj_toggle_on"
+					onclick = "[GetScriptedGui('mdj_toggle_torturer').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+					visible = "[Not( GetPlayer.MakeScope.Var('mdj_torturer_on').IsSet )]"
+				}
+				button_standard = {
+					size = { 100 30 }
+					text = "mdj_toggle_off"
+					onclick = "[GetScriptedGui('mdj_toggle_torturer').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+					visible = "[GetPlayer.MakeScope.Var('mdj_torturer_on').IsSet]"
+					down = "[GetPlayer.MakeScope.Var('mdj_torturer_on').IsSet]"
+				}
+			}
+
+			hbox = {
+				layoutpolicy_horizontal = expanding
+				spacing = 8
+				margin_right = 16
+				text_single = { text = "mdj_exec_count_label" tooltip = "mdj_exec_count_tt" }
+				text_single = {
+					raw_text = "[GetPlayer.MakeScope.Var('mdj_exec_count').GetValue]"
+					min_width = 40
+					visible = "[GetPlayer.MakeScope.Var('mdj_exec_count').IsSet]"
+				}
+				text_single = {
+					text = "mdj_body_count_zero"
+					min_width = 40
+					visible = "[Not( GetPlayer.MakeScope.Var('mdj_exec_count').IsSet )]"
+				}
+				button_standard = {
+					size = { 90 28 }
+					text = "mdj_open_exec_btn"
+					tooltip = "mdj_open_exec_tt"
+					onclick = "[GetScriptedGui('mdj_prepare_view_lists').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+					onclick = "[GetVariableSystem.Clear( 'mdj_list_use_charwindow' )]"
+					onclick = "[GetVariableSystem.Clear( 'mdj_show_lovers_list' )]"
+					onclick = "[GetVariableSystem.Clear( 'mdj_show_bastards_list' )]"
+					onclick = "[GetVariableSystem.Clear( 'mdj_show_murder_list' )]"
+					onclick = "[GetVariableSystem.Clear( 'mdj_show_abduct_list' )]"
+					onclick = "[GetVariableSystem.Set( 'mdj_show_exec_list', '1' )]"
+				}
+				expand = {}
+			}
+
+			scrollarea = {
+				layoutpolicy_horizontal = expanding
+				layoutpolicy_vertical = expanding
+				minimumsize = { 0 420 }
+				scrollbarpolicy_horizontal = always_off
+				scrollbarpolicy_vertical = always_on
+				scissor = yes
+				scrollbar_vertical = { using = Scrollbar_Vertical }
+
+				scrollwidget = {
+					vbox = {
+						spacing = 3
+						margin_right = 24
+						layoutpolicy_horizontal = expanding
+
+					text_single = { text = "mdj_section_tx_base" default_format = "#high" }
+
+					hbox = {
+						spacing = 6
+						margin_right = 8
+						text_single = { text = "mdj_cfg_tx_base_unlanded" min_width = 280 max_width = 280 }
+						button_standard = { size = { 30 26 } text = "mdj_gold_dec" onclick = "[GetScriptedGui('mdj_dec_tx_base_unlanded').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" enabled = "[GetPlayer.MakeScope.Var('mdj_torturer_on').IsSet]" }
+						text_single = { raw_text = "[GetPlayer.MakeScope.Var('mdj_tx_base_unlanded').GetValue]" min_width = 48 max_width = 48 align = center }
+						button_standard = { size = { 30 26 } text = "mdj_gold_inc" onclick = "[GetScriptedGui('mdj_inc_tx_base_unlanded').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" enabled = "[GetPlayer.MakeScope.Var('mdj_torturer_on').IsSet]" }
+					}
+					hbox = {
+						spacing = 6
+						margin_right = 8
+						text_single = { text = "mdj_cfg_tx_base_baron" min_width = 280 max_width = 280 }
+						button_standard = { size = { 30 26 } text = "mdj_gold_dec" onclick = "[GetScriptedGui('mdj_dec_tx_base_baron').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" enabled = "[GetPlayer.MakeScope.Var('mdj_torturer_on').IsSet]" }
+						text_single = { raw_text = "[GetPlayer.MakeScope.Var('mdj_tx_base_baron').GetValue]" min_width = 48 max_width = 48 align = center }
+						button_standard = { size = { 30 26 } text = "mdj_gold_inc" onclick = "[GetScriptedGui('mdj_inc_tx_base_baron').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" enabled = "[GetPlayer.MakeScope.Var('mdj_torturer_on').IsSet]" }
+					}
+					hbox = {
+						spacing = 6
+						margin_right = 8
+						text_single = { text = "mdj_cfg_tx_base_count" min_width = 280 max_width = 280 }
+						button_standard = { size = { 30 26 } text = "mdj_gold_dec" onclick = "[GetScriptedGui('mdj_dec_tx_base_count').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" enabled = "[GetPlayer.MakeScope.Var('mdj_torturer_on').IsSet]" }
+						text_single = { raw_text = "[GetPlayer.MakeScope.Var('mdj_tx_base_count').GetValue]" min_width = 48 max_width = 48 align = center }
+						button_standard = { size = { 30 26 } text = "mdj_gold_inc" onclick = "[GetScriptedGui('mdj_inc_tx_base_count').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" enabled = "[GetPlayer.MakeScope.Var('mdj_torturer_on').IsSet]" }
+					}
+					hbox = {
+						spacing = 6
+						margin_right = 8
+						text_single = { text = "mdj_cfg_tx_base_duke" min_width = 280 max_width = 280 }
+						button_standard = { size = { 30 26 } text = "mdj_gold_dec" onclick = "[GetScriptedGui('mdj_dec_tx_base_duke').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" enabled = "[GetPlayer.MakeScope.Var('mdj_torturer_on').IsSet]" }
+						text_single = { raw_text = "[GetPlayer.MakeScope.Var('mdj_tx_base_duke').GetValue]" min_width = 48 max_width = 48 align = center }
+						button_standard = { size = { 30 26 } text = "mdj_gold_inc" onclick = "[GetScriptedGui('mdj_inc_tx_base_duke').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" enabled = "[GetPlayer.MakeScope.Var('mdj_torturer_on').IsSet]" }
+					}
+					hbox = {
+						spacing = 6
+						margin_right = 8
+						text_single = { text = "mdj_cfg_tx_base_king" min_width = 280 max_width = 280 }
+						button_standard = { size = { 30 26 } text = "mdj_gold_dec" onclick = "[GetScriptedGui('mdj_dec_tx_base_king').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" enabled = "[GetPlayer.MakeScope.Var('mdj_torturer_on').IsSet]" }
+						text_single = { raw_text = "[GetPlayer.MakeScope.Var('mdj_tx_base_king').GetValue]" min_width = 48 max_width = 48 align = center }
+						button_standard = { size = { 30 26 } text = "mdj_gold_inc" onclick = "[GetScriptedGui('mdj_inc_tx_base_king').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" enabled = "[GetPlayer.MakeScope.Var('mdj_torturer_on').IsSet]" }
+					}
+					hbox = {
+						spacing = 6
+						margin_right = 8
+						text_single = { text = "mdj_cfg_tx_base_emperor" min_width = 280 max_width = 280 }
+						button_standard = { size = { 30 26 } text = "mdj_gold_dec" onclick = "[GetScriptedGui('mdj_dec_tx_base_emperor').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" enabled = "[GetPlayer.MakeScope.Var('mdj_torturer_on').IsSet]" }
+						text_single = { raw_text = "[GetPlayer.MakeScope.Var('mdj_tx_base_emperor').GetValue]" min_width = 48 max_width = 48 align = center }
+						button_standard = { size = { 30 26 } text = "mdj_gold_inc" onclick = "[GetScriptedGui('mdj_inc_tx_base_emperor').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" enabled = "[GetPlayer.MakeScope.Var('mdj_torturer_on').IsSet]" }
+					}
+
+					text_single = { text = "mdj_section_tx_bonus" default_format = "#high" }
+
+					hbox = {
+						spacing = 6
+						margin_right = 8
+						text_single = { text = "mdj_cfg_tx_bonus_rival" min_width = 280 max_width = 280 }
+						button_standard = { size = { 30 26 } text = "mdj_gold_dec" onclick = "[GetScriptedGui('mdj_dec_tx_bonus_rival').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" enabled = "[GetPlayer.MakeScope.Var('mdj_torturer_on').IsSet]" }
+						text_single = { raw_text = "[GetPlayer.MakeScope.Var('mdj_tx_bonus_rival').GetValue]" min_width = 48 max_width = 48 align = center }
+						button_standard = { size = { 30 26 } text = "mdj_gold_inc" onclick = "[GetScriptedGui('mdj_inc_tx_bonus_rival').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" enabled = "[GetPlayer.MakeScope.Var('mdj_torturer_on').IsSet]" }
+					}
+					hbox = {
+						spacing = 6
+						margin_right = 8
+						text_single = { text = "mdj_cfg_tx_bonus_rival_spouse" min_width = 280 max_width = 280 }
+						button_standard = { size = { 30 26 } text = "mdj_gold_dec" onclick = "[GetScriptedGui('mdj_dec_tx_bonus_rival_spouse').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" enabled = "[GetPlayer.MakeScope.Var('mdj_torturer_on').IsSet]" }
+						text_single = { raw_text = "[GetPlayer.MakeScope.Var('mdj_tx_bonus_rival_spouse').GetValue]" min_width = 48 max_width = 48 align = center }
+						button_standard = { size = { 30 26 } text = "mdj_gold_inc" onclick = "[GetScriptedGui('mdj_inc_tx_bonus_rival_spouse').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" enabled = "[GetPlayer.MakeScope.Var('mdj_torturer_on').IsSet]" }
+					}
+					hbox = {
+						spacing = 6
+						margin_right = 8
+						text_single = { text = "mdj_cfg_tx_bonus_rival_close" min_width = 280 max_width = 280 }
+						button_standard = { size = { 30 26 } text = "mdj_gold_dec" onclick = "[GetScriptedGui('mdj_dec_tx_bonus_rival_close').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" enabled = "[GetPlayer.MakeScope.Var('mdj_torturer_on').IsSet]" }
+						text_single = { raw_text = "[GetPlayer.MakeScope.Var('mdj_tx_bonus_rival_close').GetValue]" min_width = 48 max_width = 48 align = center }
+						button_standard = { size = { 30 26 } text = "mdj_gold_inc" onclick = "[GetScriptedGui('mdj_inc_tx_bonus_rival_close').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" enabled = "[GetPlayer.MakeScope.Var('mdj_torturer_on').IsSet]" }
+					}
+					hbox = {
+						spacing = 6
+						margin_right = 8
+						text_single = { text = "mdj_cfg_tx_bonus_torture" min_width = 280 max_width = 280 }
+						button_standard = { size = { 30 26 } text = "mdj_gold_dec" onclick = "[GetScriptedGui('mdj_dec_tx_bonus_torture').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" enabled = "[GetPlayer.MakeScope.Var('mdj_torturer_on').IsSet]" }
+						text_single = { raw_text = "[GetPlayer.MakeScope.Var('mdj_tx_bonus_torture').GetValue]" min_width = 48 max_width = 48 align = center }
+						button_standard = { size = { 30 26 } text = "mdj_gold_inc" onclick = "[GetScriptedGui('mdj_inc_tx_bonus_torture').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" enabled = "[GetPlayer.MakeScope.Var('mdj_torturer_on').IsSet]" }
+					}
+
+					}
+				}
+			}
+		}
+
+		
+		# ===== Conspirator panel =====
+		vbox = {
+			visible = "[EqualTo_string( GetVariableSystem.Get( 'mdj_cfg_filter' ), 'conspirator' )]"
+			spacing = 4
+			layoutpolicy_horizontal = expanding
+			layoutpolicy_vertical = expanding
+
+			hbox = {
+				layoutpolicy_horizontal = expanding
+				spacing = 8
+				margin_right = 16
+				text_single = {
+					text = "mdj_conspirator_title"
+					default_format = "#high"
+					min_width = 200
+				}
+				expand = {}
+				button_standard = {
+					size = { 90 30 }
+					text = "mdj_toggle_on"
+					onclick = "[GetScriptedGui('mdj_toggle_conspirator').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+					visible = "[Not( GetPlayer.MakeScope.Var('mdj_conspirator_on').IsSet )]"
+				}
+				button_standard = {
+					size = { 100 30 }
+					text = "mdj_toggle_off"
+					onclick = "[GetScriptedGui('mdj_toggle_conspirator').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+					visible = "[GetPlayer.MakeScope.Var('mdj_conspirator_on').IsSet]"
+					down = "[GetPlayer.MakeScope.Var('mdj_conspirator_on').IsSet]"
+				}
+			}
+
+			hbox = {
+				layoutpolicy_horizontal = expanding
+				spacing = 8
+				margin_right = 16
+				text_single = { text = "mdj_murder_count_label" tooltip = "mdj_murder_count_tt" }
+				text_single = {
+					raw_text = "[GetPlayer.MakeScope.Var('mdj_murder_count').GetValue]"
+					min_width = 40
+					visible = "[GetPlayer.MakeScope.Var('mdj_murder_count').IsSet]"
+				}
+				text_single = {
+					text = "mdj_body_count_zero"
+					min_width = 40
+					visible = "[Not( GetPlayer.MakeScope.Var('mdj_murder_count').IsSet )]"
+				}
+				button_standard = {
+					size = { 80 28 }
+					text = "mdj_open_murder_btn"
+					tooltip = "mdj_open_murder_tt"
+					onclick = "[GetScriptedGui('mdj_prepare_view_lists').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+					onclick = "[GetVariableSystem.Clear( 'mdj_list_use_charwindow' )]"
+					onclick = "[GetVariableSystem.Clear( 'mdj_show_lovers_list' )]"
+					onclick = "[GetVariableSystem.Clear( 'mdj_show_bastards_list' )]"
+					onclick = "[GetVariableSystem.Clear( 'mdj_show_exec_list' )]"
+					onclick = "[GetVariableSystem.Clear( 'mdj_show_abduct_list' )]"
+					onclick = "[GetVariableSystem.Set( 'mdj_show_murder_list', '1' )]"
+				}
+				spacer = { size = { 16 1 } }
+				text_single = { text = "mdj_abduct_count_label" tooltip = "mdj_abduct_count_tt" }
+				text_single = {
+					raw_text = "[GetPlayer.MakeScope.Var('mdj_abduct_count').GetValue]"
+					min_width = 40
+					visible = "[GetPlayer.MakeScope.Var('mdj_abduct_count').IsSet]"
+				}
+				text_single = {
+					text = "mdj_body_count_zero"
+					min_width = 40
+					visible = "[Not( GetPlayer.MakeScope.Var('mdj_abduct_count').IsSet )]"
+				}
+				button_standard = {
+					size = { 90 28 }
+					text = "mdj_open_abduct_btn"
+					tooltip = "mdj_open_abduct_tt"
+					onclick = "[GetScriptedGui('mdj_prepare_view_lists').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+					onclick = "[GetVariableSystem.Clear( 'mdj_list_use_charwindow' )]"
+					onclick = "[GetVariableSystem.Clear( 'mdj_show_lovers_list' )]"
+					onclick = "[GetVariableSystem.Clear( 'mdj_show_bastards_list' )]"
+					onclick = "[GetVariableSystem.Clear( 'mdj_show_exec_list' )]"
+					onclick = "[GetVariableSystem.Clear( 'mdj_show_murder_list' )]"
+					onclick = "[GetVariableSystem.Set( 'mdj_show_abduct_list', '1' )]"
+				}
+				expand = {}
+			}
+
+			scrollarea = {
+				layoutpolicy_horizontal = expanding
+				layoutpolicy_vertical = expanding
+				minimumsize = { 0 420 }
+				scrollbarpolicy_horizontal = always_off
+				scrollbarpolicy_vertical = always_on
+				scissor = yes
+				scrollbar_vertical = { using = Scrollbar_Vertical }
+
+				scrollwidget = {
+					vbox = {
+						spacing = 3
+						margin_right = 24
+						layoutpolicy_horizontal = expanding
+
+					text_single = { text = "mdj_section_cp_mur" default_format = "#high" }
+					hbox = {
+						spacing = 6
+						margin_right = 8
+						text_single = { text = "mdj_cfg_cp_mur_unlanded" min_width = 280 max_width = 280 }
+						button_standard = { size = { 30 26 } text = "mdj_gold_dec" onclick = "[GetScriptedGui('mdj_dec_cp_mur_unlanded').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" enabled = "[GetPlayer.MakeScope.Var('mdj_conspirator_on').IsSet]" }
+						text_single = { raw_text = "[GetPlayer.MakeScope.Var('mdj_cp_mur_unlanded').GetValue]" min_width = 48 max_width = 48 align = center }
+						button_standard = { size = { 30 26 } text = "mdj_gold_inc" onclick = "[GetScriptedGui('mdj_inc_cp_mur_unlanded').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" enabled = "[GetPlayer.MakeScope.Var('mdj_conspirator_on').IsSet]" }
+					}
+					hbox = {
+						spacing = 6
+						margin_right = 8
+						text_single = { text = "mdj_cfg_cp_mur_baron" min_width = 280 max_width = 280 }
+						button_standard = { size = { 30 26 } text = "mdj_gold_dec" onclick = "[GetScriptedGui('mdj_dec_cp_mur_baron').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" enabled = "[GetPlayer.MakeScope.Var('mdj_conspirator_on').IsSet]" }
+						text_single = { raw_text = "[GetPlayer.MakeScope.Var('mdj_cp_mur_baron').GetValue]" min_width = 48 max_width = 48 align = center }
+						button_standard = { size = { 30 26 } text = "mdj_gold_inc" onclick = "[GetScriptedGui('mdj_inc_cp_mur_baron').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" enabled = "[GetPlayer.MakeScope.Var('mdj_conspirator_on').IsSet]" }
+					}
+					hbox = {
+						spacing = 6
+						margin_right = 8
+						text_single = { text = "mdj_cfg_cp_mur_count" min_width = 280 max_width = 280 }
+						button_standard = { size = { 30 26 } text = "mdj_gold_dec" onclick = "[GetScriptedGui('mdj_dec_cp_mur_count').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" enabled = "[GetPlayer.MakeScope.Var('mdj_conspirator_on').IsSet]" }
+						text_single = { raw_text = "[GetPlayer.MakeScope.Var('mdj_cp_mur_count').GetValue]" min_width = 48 max_width = 48 align = center }
+						button_standard = { size = { 30 26 } text = "mdj_gold_inc" onclick = "[GetScriptedGui('mdj_inc_cp_mur_count').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" enabled = "[GetPlayer.MakeScope.Var('mdj_conspirator_on').IsSet]" }
+					}
+					hbox = {
+						spacing = 6
+						margin_right = 8
+						text_single = { text = "mdj_cfg_cp_mur_duke" min_width = 280 max_width = 280 }
+						button_standard = { size = { 30 26 } text = "mdj_gold_dec" onclick = "[GetScriptedGui('mdj_dec_cp_mur_duke').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" enabled = "[GetPlayer.MakeScope.Var('mdj_conspirator_on').IsSet]" }
+						text_single = { raw_text = "[GetPlayer.MakeScope.Var('mdj_cp_mur_duke').GetValue]" min_width = 48 max_width = 48 align = center }
+						button_standard = { size = { 30 26 } text = "mdj_gold_inc" onclick = "[GetScriptedGui('mdj_inc_cp_mur_duke').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" enabled = "[GetPlayer.MakeScope.Var('mdj_conspirator_on').IsSet]" }
+					}
+					hbox = {
+						spacing = 6
+						margin_right = 8
+						text_single = { text = "mdj_cfg_cp_mur_king" min_width = 280 max_width = 280 }
+						button_standard = { size = { 30 26 } text = "mdj_gold_dec" onclick = "[GetScriptedGui('mdj_dec_cp_mur_king').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" enabled = "[GetPlayer.MakeScope.Var('mdj_conspirator_on').IsSet]" }
+						text_single = { raw_text = "[GetPlayer.MakeScope.Var('mdj_cp_mur_king').GetValue]" min_width = 48 max_width = 48 align = center }
+						button_standard = { size = { 30 26 } text = "mdj_gold_inc" onclick = "[GetScriptedGui('mdj_inc_cp_mur_king').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" enabled = "[GetPlayer.MakeScope.Var('mdj_conspirator_on').IsSet]" }
+					}
+					hbox = {
+						spacing = 6
+						margin_right = 8
+						text_single = { text = "mdj_cfg_cp_mur_emperor" min_width = 280 max_width = 280 }
+						button_standard = { size = { 30 26 } text = "mdj_gold_dec" onclick = "[GetScriptedGui('mdj_dec_cp_mur_emperor').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" enabled = "[GetPlayer.MakeScope.Var('mdj_conspirator_on').IsSet]" }
+						text_single = { raw_text = "[GetPlayer.MakeScope.Var('mdj_cp_mur_emperor').GetValue]" min_width = 48 max_width = 48 align = center }
+						button_standard = { size = { 30 26 } text = "mdj_gold_inc" onclick = "[GetScriptedGui('mdj_inc_cp_mur_emperor').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" enabled = "[GetPlayer.MakeScope.Var('mdj_conspirator_on').IsSet]" }
+					}
+					text_single = { text = "mdj_section_cp_abd" default_format = "#high" }
+					hbox = {
+						spacing = 6
+						margin_right = 8
+						text_single = { text = "mdj_cfg_cp_abd_unlanded" min_width = 280 max_width = 280 }
+						button_standard = { size = { 30 26 } text = "mdj_gold_dec" onclick = "[GetScriptedGui('mdj_dec_cp_abd_unlanded').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" enabled = "[GetPlayer.MakeScope.Var('mdj_conspirator_on').IsSet]" }
+						text_single = { raw_text = "[GetPlayer.MakeScope.Var('mdj_cp_abd_unlanded').GetValue]" min_width = 48 max_width = 48 align = center }
+						button_standard = { size = { 30 26 } text = "mdj_gold_inc" onclick = "[GetScriptedGui('mdj_inc_cp_abd_unlanded').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" enabled = "[GetPlayer.MakeScope.Var('mdj_conspirator_on').IsSet]" }
+					}
+					hbox = {
+						spacing = 6
+						margin_right = 8
+						text_single = { text = "mdj_cfg_cp_abd_baron" min_width = 280 max_width = 280 }
+						button_standard = { size = { 30 26 } text = "mdj_gold_dec" onclick = "[GetScriptedGui('mdj_dec_cp_abd_baron').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" enabled = "[GetPlayer.MakeScope.Var('mdj_conspirator_on').IsSet]" }
+						text_single = { raw_text = "[GetPlayer.MakeScope.Var('mdj_cp_abd_baron').GetValue]" min_width = 48 max_width = 48 align = center }
+						button_standard = { size = { 30 26 } text = "mdj_gold_inc" onclick = "[GetScriptedGui('mdj_inc_cp_abd_baron').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" enabled = "[GetPlayer.MakeScope.Var('mdj_conspirator_on').IsSet]" }
+					}
+					hbox = {
+						spacing = 6
+						margin_right = 8
+						text_single = { text = "mdj_cfg_cp_abd_count" min_width = 280 max_width = 280 }
+						button_standard = { size = { 30 26 } text = "mdj_gold_dec" onclick = "[GetScriptedGui('mdj_dec_cp_abd_count').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" enabled = "[GetPlayer.MakeScope.Var('mdj_conspirator_on').IsSet]" }
+						text_single = { raw_text = "[GetPlayer.MakeScope.Var('mdj_cp_abd_count').GetValue]" min_width = 48 max_width = 48 align = center }
+						button_standard = { size = { 30 26 } text = "mdj_gold_inc" onclick = "[GetScriptedGui('mdj_inc_cp_abd_count').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" enabled = "[GetPlayer.MakeScope.Var('mdj_conspirator_on').IsSet]" }
+					}
+					hbox = {
+						spacing = 6
+						margin_right = 8
+						text_single = { text = "mdj_cfg_cp_abd_duke" min_width = 280 max_width = 280 }
+						button_standard = { size = { 30 26 } text = "mdj_gold_dec" onclick = "[GetScriptedGui('mdj_dec_cp_abd_duke').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" enabled = "[GetPlayer.MakeScope.Var('mdj_conspirator_on').IsSet]" }
+						text_single = { raw_text = "[GetPlayer.MakeScope.Var('mdj_cp_abd_duke').GetValue]" min_width = 48 max_width = 48 align = center }
+						button_standard = { size = { 30 26 } text = "mdj_gold_inc" onclick = "[GetScriptedGui('mdj_inc_cp_abd_duke').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" enabled = "[GetPlayer.MakeScope.Var('mdj_conspirator_on').IsSet]" }
+					}
+					hbox = {
+						spacing = 6
+						margin_right = 8
+						text_single = { text = "mdj_cfg_cp_abd_king" min_width = 280 max_width = 280 }
+						button_standard = { size = { 30 26 } text = "mdj_gold_dec" onclick = "[GetScriptedGui('mdj_dec_cp_abd_king').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" enabled = "[GetPlayer.MakeScope.Var('mdj_conspirator_on').IsSet]" }
+						text_single = { raw_text = "[GetPlayer.MakeScope.Var('mdj_cp_abd_king').GetValue]" min_width = 48 max_width = 48 align = center }
+						button_standard = { size = { 30 26 } text = "mdj_gold_inc" onclick = "[GetScriptedGui('mdj_inc_cp_abd_king').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" enabled = "[GetPlayer.MakeScope.Var('mdj_conspirator_on').IsSet]" }
+					}
+					hbox = {
+						spacing = 6
+						margin_right = 8
+						text_single = { text = "mdj_cfg_cp_abd_emperor" min_width = 280 max_width = 280 }
+						button_standard = { size = { 30 26 } text = "mdj_gold_dec" onclick = "[GetScriptedGui('mdj_dec_cp_abd_emperor').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" enabled = "[GetPlayer.MakeScope.Var('mdj_conspirator_on').IsSet]" }
+						text_single = { raw_text = "[GetPlayer.MakeScope.Var('mdj_cp_abd_emperor').GetValue]" min_width = 48 max_width = 48 align = center }
+						button_standard = { size = { 30 26 } text = "mdj_gold_inc" onclick = "[GetScriptedGui('mdj_inc_cp_abd_emperor').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" enabled = "[GetPlayer.MakeScope.Var('mdj_conspirator_on').IsSet]" }
+					}
+					text_single = { text = "mdj_section_cp_bonus" default_format = "#high" }
+					hbox = {
+						spacing = 6
+						margin_right = 8
+						text_single = { text = "mdj_cfg_cp_mur_rival" min_width = 280 max_width = 280 }
+						button_standard = { size = { 30 26 } text = "mdj_gold_dec" onclick = "[GetScriptedGui('mdj_dec_cp_mur_rival').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" enabled = "[GetPlayer.MakeScope.Var('mdj_conspirator_on').IsSet]" }
+						text_single = { raw_text = "[GetPlayer.MakeScope.Var('mdj_cp_mur_rival').GetValue]" min_width = 48 max_width = 48 align = center }
+						button_standard = { size = { 30 26 } text = "mdj_gold_inc" onclick = "[GetScriptedGui('mdj_inc_cp_mur_rival').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" enabled = "[GetPlayer.MakeScope.Var('mdj_conspirator_on').IsSet]" }
+					}
+					hbox = {
+						spacing = 6
+						margin_right = 8
+						text_single = { text = "mdj_cfg_cp_mur_rival_spouse" min_width = 280 max_width = 280 }
+						button_standard = { size = { 30 26 } text = "mdj_gold_dec" onclick = "[GetScriptedGui('mdj_dec_cp_mur_rival_spouse').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" enabled = "[GetPlayer.MakeScope.Var('mdj_conspirator_on').IsSet]" }
+						text_single = { raw_text = "[GetPlayer.MakeScope.Var('mdj_cp_mur_rival_spouse').GetValue]" min_width = 48 max_width = 48 align = center }
+						button_standard = { size = { 30 26 } text = "mdj_gold_inc" onclick = "[GetScriptedGui('mdj_inc_cp_mur_rival_spouse').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" enabled = "[GetPlayer.MakeScope.Var('mdj_conspirator_on').IsSet]" }
+					}
+					hbox = {
+						spacing = 6
+						margin_right = 8
+						text_single = { text = "mdj_cfg_cp_mur_rival_close" min_width = 280 max_width = 280 }
+						button_standard = { size = { 30 26 } text = "mdj_gold_dec" onclick = "[GetScriptedGui('mdj_dec_cp_mur_rival_close').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" enabled = "[GetPlayer.MakeScope.Var('mdj_conspirator_on').IsSet]" }
+						text_single = { raw_text = "[GetPlayer.MakeScope.Var('mdj_cp_mur_rival_close').GetValue]" min_width = 48 max_width = 48 align = center }
+						button_standard = { size = { 30 26 } text = "mdj_gold_inc" onclick = "[GetScriptedGui('mdj_inc_cp_mur_rival_close').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" enabled = "[GetPlayer.MakeScope.Var('mdj_conspirator_on').IsSet]" }
+					}
+					hbox = {
+						spacing = 6
+						margin_right = 8
+						text_single = { text = "mdj_cfg_cp_mur_secret" min_width = 280 max_width = 280 }
+						button_standard = { size = { 30 26 } text = "mdj_gold_dec" onclick = "[GetScriptedGui('mdj_dec_cp_mur_secret').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" enabled = "[GetPlayer.MakeScope.Var('mdj_conspirator_on').IsSet]" }
+						text_single = { raw_text = "[GetPlayer.MakeScope.Var('mdj_cp_mur_secret').GetValue]" min_width = 48 max_width = 48 align = center }
+						button_standard = { size = { 30 26 } text = "mdj_gold_inc" onclick = "[GetScriptedGui('mdj_inc_cp_mur_secret').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" enabled = "[GetPlayer.MakeScope.Var('mdj_conspirator_on').IsSet]" }
+					}
+					hbox = {
+						spacing = 6
+						margin_right = 8
+						text_single = { text = "mdj_cfg_cp_abd_rival" min_width = 280 max_width = 280 }
+						button_standard = { size = { 30 26 } text = "mdj_gold_dec" onclick = "[GetScriptedGui('mdj_dec_cp_abd_rival').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" enabled = "[GetPlayer.MakeScope.Var('mdj_conspirator_on').IsSet]" }
+						text_single = { raw_text = "[GetPlayer.MakeScope.Var('mdj_cp_abd_rival').GetValue]" min_width = 48 max_width = 48 align = center }
+						button_standard = { size = { 30 26 } text = "mdj_gold_inc" onclick = "[GetScriptedGui('mdj_inc_cp_abd_rival').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" enabled = "[GetPlayer.MakeScope.Var('mdj_conspirator_on').IsSet]" }
+					}
+					hbox = {
+						spacing = 6
+						margin_right = 8
+						text_single = { text = "mdj_cfg_cp_abd_rival_spouse" min_width = 280 max_width = 280 }
+						button_standard = { size = { 30 26 } text = "mdj_gold_dec" onclick = "[GetScriptedGui('mdj_dec_cp_abd_rival_spouse').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" enabled = "[GetPlayer.MakeScope.Var('mdj_conspirator_on').IsSet]" }
+						text_single = { raw_text = "[GetPlayer.MakeScope.Var('mdj_cp_abd_rival_spouse').GetValue]" min_width = 48 max_width = 48 align = center }
+						button_standard = { size = { 30 26 } text = "mdj_gold_inc" onclick = "[GetScriptedGui('mdj_inc_cp_abd_rival_spouse').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" enabled = "[GetPlayer.MakeScope.Var('mdj_conspirator_on').IsSet]" }
+					}
+					hbox = {
+						spacing = 6
+						margin_right = 8
+						text_single = { text = "mdj_cfg_cp_abd_rival_close" min_width = 280 max_width = 280 }
+						button_standard = { size = { 30 26 } text = "mdj_gold_dec" onclick = "[GetScriptedGui('mdj_dec_cp_abd_rival_close').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" enabled = "[GetPlayer.MakeScope.Var('mdj_conspirator_on').IsSet]" }
+						text_single = { raw_text = "[GetPlayer.MakeScope.Var('mdj_cp_abd_rival_close').GetValue]" min_width = 48 max_width = 48 align = center }
+						button_standard = { size = { 30 26 } text = "mdj_gold_inc" onclick = "[GetScriptedGui('mdj_inc_cp_abd_rival_close').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" enabled = "[GetPlayer.MakeScope.Var('mdj_conspirator_on').IsSet]" }
+					}
+					hbox = {
+						spacing = 6
+						margin_right = 8
+						text_single = { text = "mdj_cfg_cp_abd_secret" min_width = 280 max_width = 280 }
+						button_standard = { size = { 30 26 } text = "mdj_gold_dec" onclick = "[GetScriptedGui('mdj_dec_cp_abd_secret').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" enabled = "[GetPlayer.MakeScope.Var('mdj_conspirator_on').IsSet]" }
+						text_single = { raw_text = "[GetPlayer.MakeScope.Var('mdj_cp_abd_secret').GetValue]" min_width = 48 max_width = 48 align = center }
+						button_standard = { size = { 30 26 } text = "mdj_gold_inc" onclick = "[GetScriptedGui('mdj_inc_cp_abd_secret').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" enabled = "[GetPlayer.MakeScope.Var('mdj_conspirator_on').IsSet]" }
+					}
+					hbox = {
+						spacing = 6
+						margin_right = 8
+						text_single = { text = "mdj_cfg_cp_court_pct" min_width = 280 max_width = 280 }
+						button_standard = { size = { 30 26 } text = "mdj_gold_dec" onclick = "[GetScriptedGui('mdj_dec_cp_court_pct').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" enabled = "[GetPlayer.MakeScope.Var('mdj_conspirator_on').IsSet]" }
+						text_single = { raw_text = "[GetPlayer.MakeScope.Var('mdj_cp_court_pct').GetValue]" min_width = 48 max_width = 48 align = center }
+						button_standard = { size = { 30 26 } text = "mdj_gold_inc" onclick = "[GetScriptedGui('mdj_inc_cp_court_pct').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" enabled = "[GetPlayer.MakeScope.Var('mdj_conspirator_on').IsSet]" }
+					}
+					hbox = {
+						spacing = 6
+						margin_right = 8
+						text_single = { text = "mdj_cfg_cp_exposed_pct" min_width = 280 max_width = 280 }
+						button_standard = { size = { 30 26 } text = "mdj_gold_dec" onclick = "[GetScriptedGui('mdj_dec_cp_exposed_pct').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" enabled = "[GetPlayer.MakeScope.Var('mdj_conspirator_on').IsSet]" }
+						text_single = { raw_text = "[GetPlayer.MakeScope.Var('mdj_cp_exposed_pct').GetValue]" min_width = 48 max_width = 48 align = center }
+						button_standard = { size = { 30 26 } text = "mdj_gold_inc" onclick = "[GetScriptedGui('mdj_inc_cp_exposed_pct').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" enabled = "[GetPlayer.MakeScope.Var('mdj_conspirator_on').IsSet]" }
+					}
+					}
+				}
+			}
+		}
+		text_single = {
+			text = "mdj_window_footer"
+			default_format = "#low"
+			layoutpolicy_horizontal = expanding
+		}
+	}
+}

@@ -1,0 +1,1 @@
+﻿# add banned words, one per line

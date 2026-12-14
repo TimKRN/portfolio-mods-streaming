@@ -1,0 +1,7 @@
+﻿gui/mdj_hud.gui = mdj_hud_open_button
+gui/mdj_window.gui = mdj_config_window
+gui/mdj_lists.gui = mdj_lovers_list_window
+gui/mdj_lists.gui = mdj_bastards_list_window
+gui/mdj_lists.gui = mdj_exec_list_window
+gui/mdj_lists.gui = mdj_murder_list_window
+gui/mdj_lists.gui = mdj_abduct_list_window

@@ -1,0 +1,71 @@
+# Default seducer reward amounts (copied onto player vars when enabling / first use).
+# 0.6.3: +1/3 vs prior defaults (×4/3, rounded).
+
+mdj_def_base_unlanded = 13
+mdj_def_base_baron = 20
+mdj_def_base_count = 33
+mdj_def_base_duke = 67
+mdj_def_base_king = 107
+mdj_def_base_emperor = 160
+
+mdj_def_bonus_married = 20
+mdj_def_bonus_rival_spouse = 133
+mdj_def_bonus_rival_close = 100
+mdj_def_bonus_my_close_spouse = 60
+mdj_def_bonus_my_ext_spouse = 40
+mdj_def_bonus_rival_direct = 333
+
+mdj_def_bast_unlanded = 27
+mdj_def_bast_baron = 47
+mdj_def_bast_count = 67
+mdj_def_bast_duke = 133
+mdj_def_bast_king = 267
+mdj_def_bast_emperor = 533
+
+# Repeat lover multiplier as percent (50 = x0.5)
+mdj_def_repeat_pct = 50
+
+# One-time bump multiplier for existing character configs
+mdj_seducer_pay_bump_mult = 1.333
+
+# Torturer (execution / torture only)
+mdj_def_tx_base_unlanded = 15
+mdj_def_tx_base_baron = 25
+mdj_def_tx_base_count = 40
+mdj_def_tx_base_duke = 75
+mdj_def_tx_base_king = 150
+mdj_def_tx_base_emperor = 300
+
+mdj_def_tx_bonus_rival = 150
+mdj_def_tx_bonus_rival_spouse = 80
+mdj_def_tx_bonus_rival_close = 60
+mdj_def_tx_bonus_torture = 30
+
+# Conspirator — murder
+mdj_def_cp_mur_unlanded = 25
+mdj_def_cp_mur_baron = 40
+mdj_def_cp_mur_count = 70
+mdj_def_cp_mur_duke = 120
+mdj_def_cp_mur_king = 220
+mdj_def_cp_mur_emperor = 400
+
+# Conspirator — abduction
+mdj_def_cp_abd_unlanded = 10
+mdj_def_cp_abd_baron = 15
+mdj_def_cp_abd_count = 30
+mdj_def_cp_abd_duke = 55
+mdj_def_cp_abd_king = 100
+mdj_def_cp_abd_emperor = 180
+
+# Conspirator bonuses
+mdj_def_cp_mur_rival = 200
+mdj_def_cp_mur_rival_spouse = 100
+mdj_def_cp_mur_rival_close = 70
+mdj_def_cp_mur_secret = 50
+mdj_def_cp_abd_rival = 80
+mdj_def_cp_abd_rival_spouse = 50
+mdj_def_cp_abd_rival_close = 35
+mdj_def_cp_abd_secret = 25
+# Percent multipliers (50 = half)
+mdj_def_cp_court_pct = 50
+mdj_def_cp_exposed_pct = 50
